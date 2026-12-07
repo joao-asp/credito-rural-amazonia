@@ -12,7 +12,13 @@ Consulta documental inicial em 07/12/2026. A p. 3 do enunciado enumera as altern
 | Estban, original e tratado | O BCB descreve saldos mensais de balancete por instituição e município. O PDF indica `br_bcb_estban` e cobertura declarada de 1988 a jun/2026. Saldos de agência e valores de operações contratadas medem grandezas distintas. [Documentação do BCB](https://www.bcb.gov.br/estatisticas/estatisticabancariamunicipios). | Utilidade como contexto institucional e compatibilidade de chaves, caso necessária. |
 | CPI/PUC-Rio, referência externa | O estudo relata 36% de R$ 567,7 bilhões em crédito rural subsidiado com CAR identificado entre 2020 e 2024, para imóveis com desmatamento registrado desde 2009. O desenho é por imóvel e abrange os biomas do país. [Publicação da CPI](https://www.climatepolicyinitiative.org/publication/credit-where-its-due-financial-institutions-and-credit-for-deforested-properties/). | Para a interpretação, comparar janela, limiar, período, universo, unidade e agregação. |
 
-**Acesso efetivo nesta sessão.** Enunciado local, páginas públicas, documentação e catálogos das fontes acima. Consultas de dados, downloads integrais, amostragem e profiling por executar. Nenhuma cobertura anunciada foi testada linha a linha.
+**Acesso efetivo na inicialização.** Enunciado local, páginas públicas, documentação e catálogos das fontes acima. Consultas de dados, downloads integrais, amostragem e profiling por executar. Nenhuma cobertura anunciada foi testada linha a linha.
+
+## Investigação por fonte
+
+- [Triagem dos catálogos e escolhas provisórias](logs/2026-12-07-triagem-fontes.md), com os caminhos para conferir Sicor, Prodes, IBGE e MDCR.
+
+- **Sicor.** [Esquemas e modelos](schemas/sicor.md) e [diagnóstico com amostras oficiais](profiling/sicor.md). A análise da cobertura de município e a comparação empírica com a BD estão pendentes.
 
 ## Protocolo de investigação
 
@@ -38,3 +44,5 @@ Consulta documental inicial em 07/12/2026. A p. 3 do enunciado enumera as altern
 - Antes de operações volumosas, estime bytes de transferência, tamanho descomprimido e armazenamento local. Analise os arquivos com ferramentas computacionais e compartilhe no contexto do agente apenas resultados, esquemas ou exemplos necessários.
 - No BigQuery, use projeção de colunas, filtros por ano e pela partição verificada, dry run e limite de bytes faturáveis. Registre região, estimativa, orçamento e bytes reais. O limite de linhas por si só pode não reduzir a leitura. Peça aprovação antes de qualquer operação potencialmente paga. [Controles de custo do BigQuery](https://docs.cloud.google.com/bigquery/docs/best-practices-costs).
 - Registre em cada sessão o que foi consultado de fato, distinguindo metadados, amostras e validações em todo o recorte. Preserve os scripts e o procedimento de obtenção.
+
+A comparação histórica da lista municipal está documentada no [log do IBGE](logs/2026-12-07-ibge.md).

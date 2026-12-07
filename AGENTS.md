@@ -22,6 +22,13 @@ Aplicável a Codex, DeepSeek Harness, Qwen Code, Qoder, Antigravity, GitHub Copi
 
 Siga o [protocolo de investigação](docs/fontes.md#protocolo-de-investigação) antes de escolher fontes ou tecnologias. A análise do case é descritiva.
 
+## Links e backlinks
+
+- Use links relativos em Markdown, com textos descritivos. Aponte para a seção exata quando ela ajudar a localizar a informação.
+- Ligue cada decisão da [metodologia](docs/metodologia.md) ao ADR correspondente. No ADR, inclua o caminho de volta e os links para o log, a evidência e os scripts pertinentes.
+- Ligue o log aos ADRs, à metodologia, aos resultados e ao código citados. Quando um documento descreve um script ou uma consulta, inclua um link direto para o arquivo. No cabeçalho do código, indique o documento que explica como reproduzir o trabalho.
+- Ao mover ou renomear arquivos, atualize os links de ida e volta e verifique os caminhos e as âncoras afetadas.
+
 ## Ao concluir ou interromper uma sessão
 
 - Atualize `.agents/STATE.md` com o estado verificado e `.agents/TASKS.md` com o andamento das tarefas concluídas, pendentes e bloqueadas.

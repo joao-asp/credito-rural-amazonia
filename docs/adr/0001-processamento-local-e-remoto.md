@@ -7,7 +7,7 @@
 
 ## Contexto e problema
 
-O case exige uma cadeia reproduzível da aquisição à atualização do painel. A investigação deve decidir por etapa onde executar e qual versão de fonte usar. O ambiente local de referência é macOS com Apple Silicon.
+O case exige uma cadeia reproduzível da aquisição à atualização do painel. A investigação deve decidir por etapa onde executar e qual versão de fonte usar. O ambiente local de referência é macOS com Apple Silicon. A [metodologia](../metodologia.md#processamento-e-fontes) acompanha esta proposta.
 
 ## Alternativas consideradas
 
@@ -29,7 +29,11 @@ Se houver filtros efetivos e dimensão de agregação suficiente, processar pert
 
 ## Evidências utilizadas
 
-O PDF admite originais e tratadas. Os [catálogos consultados](../fontes.md) confirmam a existência de arquivos e de conjuntos tratáveis remotamente. A documentação oficial descreve dry run e teto de bytes. A sessão de 07/12/2026 ainda não produziu medições, esquemas diretamente inspecionados ou amostras.
+O PDF admite originais e tratadas. Os [catálogos consultados](../fontes.md) confirmam a existência de arquivos e de conjuntos tratáveis remotamente. A documentação oficial descreve dry run e teto de bytes. Na [sessão de inicialização](../logs/2026-12-07-inicializacao.md), a proposta ainda não se apoiava em medições, esquemas diretamente inspecionados ou amostras.
+
+## Evidências posteriores
+
+Em 07/12/2026, a [investigação do Sicor](../logs/2026-12-07-sicor.md) registrou tamanhos e amostras do BCB. A [triagem das fontes](../logs/2026-12-07-triagem-fontes.md) localizou as opções de extração. O [diagnóstico do Sicor](../profiling/sicor.md) liga essas evidências ao [script amostral](../../src/exploration/sicor_amostras.py) e à [consulta de cobertura municipal](../../sql/exploration/sicor_cobertura_municipal.sql), que aguarda execução.
 
 ## Consequências e riscos
 

@@ -8,3 +8,30 @@
 - **Revisão humana.** Validar os requisitos extraídos e as prioridades, revisar a redação da seção final de limitações e registrar quais contribuições foram aceitas sem alteração ou corrigidas pelo candidato. Decisões metodológicas e resultados permanecem em aberto.
 
 Para cada nova sessão, registre ferramenta, etapa, contribuição aceita sem alteração, correções, evidência de verificação de erros e revisão do candidato. O candidato responde pelo código e pelos textos na arguição.
+
+## 07/12/2026 — Investigação do Sicor
+
+- **Ferramenta usada.** Codex para verificar a documentação do BCB e os modelos dbt da BD, obter amostras limitadas, automatizar a inspeção e preparar a consulta exploratória.
+- **Preservado na proposta.** Os nomes dos campos foram conferidos nos cabeçalhos recebidos e nos modelos obtidos. A aceitação pelo candidato está pendente.
+- **Correção.** A primeira tentativa usou para `CategoriaEmitente.csv` o mesmo diretório dos microdados e retornou HTTP 404. A URL foi conferida e corrigida para a pasta de domínios do BCB. O CSV de 565 bytes foi lido com sucesso.
+- **Revisão humana.** Validar o tratamento futuro de contratos em múltiplos recortes, os limites do universo municipal e a divisão do processamento. As decisões estão abertas.
+
+## 07/12/2026 — Triagem conjunta das fontes
+
+Codex navegou nos catálogos públicos e localizou as opções de extração, as tabelas e os campos que precisam ser testados. As escolhas de fonte são sugestões para revisão do candidato. A leitura do catálogo do Prodes identificou que a semântica de `desmatado` ainda não está confirmada. A sessão não alterou o código de análise.
+
+## 07/12/2026 — Comparação territorial do IBGE
+
+Codex obteve seis listas temáticas e as DTBs de 2013 e 2023 e verificou a composição por código IBGE em Python. Corrigiu uma falha de acesso com `urllib` usando o `curl` do sistema com validação de certificado. A recomendação de usar a edição de 2022 aguarda revisão humana.
+
+## 07/12/2026 — Registro da escolha da lista municipal
+
+A pedido do candidato, Codex registrou a escolha da edição de 2022, a evidência por código e uma síntese para a apresentação no ADR-0002.
+
+## 07/12/2026 — Organização dos commits
+
+Codex examinou o estado do índice e da árvore de trabalho e agrupou as alterações em commits temáticos. A pedido do candidato, reescreveu as mensagens dos quatro commits locais em português brasileiro, preservando o conteúdo dos commits. A revisão humana dos commits e dos registros permanece pendente.
+
+## 07/12/2026 — Links entre os registros do case
+
+Codex ligou decisões, metodologia, logs e scripts a pedido do candidato e verificou os caminhos e âncoras locais. [Registro da sessão](docs/logs/2026-12-07-hiperlinks.md).

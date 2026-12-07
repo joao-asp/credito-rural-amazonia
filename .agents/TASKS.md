@@ -5,9 +5,9 @@ Prazo externo: **10/12/2026, às 12h, horário de Brasília**. As prioridades in
 | ID | Pri. | Estado | Tarefa e critério de conclusão |
 | --- | --- | --- | --- |
 | T00 | P0 | Concluída | Extrair requisitos, inicializar Git, documentar continuidade e preparar o índice para revisão humana. |
-| T01 | P0 | Pendente | Completar a fase A. Versionar inventário de tabelas, esquemas, metodologia, transformações, cobertura anunciada, volume e particionamento em `docs/schemas/`. Verificar acesso e custo de metadados BigQuery. |
-| T02 | P0 | Pendente | Executar a fase B após T01. Obter amostras públicas pequenas com origem, filtro, anos, categorias, método e tamanho registrados. Comparar tipos, chaves e granularidade das versões candidatas. |
-| T03 | P0 | Pendente | Executar a fase C após T02. Versionar consultas em `sql/exploration/`, métricas em `docs/profiling/` e comparar originais e tratadas por cobertura, mapeamentos e reconciliação monetária. |
+| T01 | P0 | Em andamento | Completar a fase A. Versionar inventário de tabelas, esquemas, metodologia, transformações, cobertura anunciada, volume e particionamento em `docs/schemas/`. Verificar acesso e custo de metadados BigQuery. |
+| T02 | P0 | Em andamento | Executar a fase B após T01. Obter amostras públicas pequenas com origem, filtro, anos, categorias, método e tamanho registrados. Comparar tipos, chaves e granularidade das versões candidatas. |
+| T03 | P0 | Em andamento | Executar a fase C após T02. Versionar consultas em `sql/exploration/`, métricas em `docs/profiling/` e comparar originais e tratadas por cobertura, mapeamentos e reconciliação monetária. |
 | T04 | P0 | Bloqueada por T01–T03 e aprovação | Propor ADRs sobre fontes, universo, chaves, porte, instituição e exposição principal/alternativa. Comparar etapas locais e remotas com volumes e estimativas verificados. Registrar a aprovação aplicável e declarar o ambiente escolhido. |
 | T05 | P0 | Bloqueada por T04 | Automatizar aquisição e geração da base município-ano com valor, contratos, finalidade e desmatamento, preservando recortes de porte e instituição. Rodar testes de chaves, totais, categorias e cobertura. |
 | T06 | P0 | Bloqueada por T05 | Calcular parcelas, série anual e recortes, executar sensibilidade, confrontar com a CPI e documentar achados, universo, dicionário e limitações. |
@@ -15,5 +15,20 @@ Prazo externo: **10/12/2026, às 12h, horário de Brasília**. As prioridades in
 | T08 | P0 | Bloqueada por T06–T07 | Preparar `apresentacao.pdf` e ensaiar a arguição. Verificar limite de slides, diagrama, capturas, link, resultados, comparação com a CPI e ambiente para a demonstração de código. |
 | T09 | P0 | Pendente | Revisar com o candidato as limitações escritas por ele e o uso de IA. Reproduzir do zero, registrar duração e saídas, revisar material público, publicar o repositório e enviar seu link dentro do prazo. |
 | T10 | P2 | Opcional | Aprofundar fonte de recurso, Proagro, concentração ou glebas somente após assegurar os entregáveis centrais. |
+| T11 | P1 | Concluída | Organizar as alterações da investigação em commits temáticos com títulos e descrições em português brasileiro; preservar o conteúdo e verificar o estado final do índice e da árvore de trabalho. |
 
 A confirmação do cadastro do projeto BigQuery, da franquia disponível e do orçamento é necessária antes das consultas. Se uma operação puder gerar cobrança, aguarde autorização humana. A investigação documental pública pode seguir enquanto isso.
+
+## Sicor
+
+| ID | Pri. | Estado | Critério |
+| --- | --- | --- | --- |
+| T01-SICOR | P0 | Parcial | Cabeçalhos, volumes do BCB e modelos públicos da BD registrados. Confirmar metadados implantados e acesso ao recorte 2013–2023. |
+| T02-SICOR | P0 | Parcial | Inspecionados prefixos do BCB em três anos, complemento e domínios. Obter amostra alinhada da BD por ano, UF e ordens com e sem complemento. |
+| T03-SICOR | P0 | Parcial | Verificações amostrais concluídas. Executar diagnóstico de cobertura municipal, cardinalidades, totais monetários e mapeamentos em recortes equivalentes. |
+
+Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmou os pontos de acesso. T02 e T03 passam a testar em paralelo o incremento anual do Prodes, a lista do IBGE e a cobertura municipal do Sicor em 2023.
+
+- **T01-IBGE, comparação concluída.** Inventariadas seis edições temáticas e cruzados os códigos com as DTBs de 2013 e 2023. A lista de 2022 foi definida no [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). O tratamento dos municípios parciais permanece em T04. [Comparação](../docs/logs/2026-12-07-ibge.md).
+
+- **Navegação documental, concluída.** Ligados metodologia, decisões, registros e scripts. O padrão está no [AGENTS.md](../AGENTS.md#links-e-backlinks).
