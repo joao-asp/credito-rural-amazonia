@@ -43,3 +43,7 @@ Codex consultou os quadros do GitHub em modo de leitura e organizou a fila de cu
 ## 07/12/2026 — Mapa do painel
 
 Codex conferiu o requisito do painel e registrou a sequência definida pelo candidato: validar extração e análise, preparar os campos para visualização e implementar a interface na etapa de painel. [Registro da sessão](docs/logs/2026-12-07-mapa-do-painel.md).
+
+## 07/12/2026 — Pipeline municipal e commits semânticos
+
+Codex implementou a etapa municipal reutilizando a leitura do IBGE já conferida, verificou a saída em macOS e Linux e documentou a reprodução. A regra de commits semânticos foi solicitada pelo candidato. [Registro da sessão](docs/logs/2026-12-07-pipeline-municipal.md).

@@ -29,10 +29,17 @@ Siga o [protocolo de investigação](docs/fontes.md#protocolo-de-investigação)
 - Ligue o log aos ADRs, à metodologia, aos resultados e ao código citados. Quando um documento descreve um script ou uma consulta, inclua um link direto para o arquivo. No cabeçalho do código, indique o documento que explica como reproduzir o trabalho.
 - Ao mover ou renomear arquivos, atualize os links de ida e volta e verifique os caminhos e as âncoras afetadas.
 
+## Commits semânticos
+
+- Registre cada tarefa que alterar o repositório em um commit local com formato `tipo(escopo opcional): resumo`. Escreva o resumo em português brasileiro. Exemplos: `feat(dados): gerar a lista municipal`, `fix(sicor): preservar códigos municipais`, `docs: registrar a fonte do Prodes`.
+- Faça commits por mudança verificável. Revise as diferenças, execute as verificações aplicáveis e inclua apenas arquivos da tarefa. Preserve o trabalho de terceiros e o histórico anterior.
+- Informe no encerramento quais commits foram criados. Uma consulta sem alterações dispensa commit vazio.
+
 ## Ao concluir ou interromper uma sessão
 
 - Atualize `.agents/STATE.md` com o estado verificado e `.agents/TASKS.md` com o andamento das tarefas concluídas, pendentes e bloqueadas.
 - Atualize `.agents/HANDOFF.md` com o próximo passo executável, suas dependências e os pontos de atenção.
 - Registre a sessão em `docs/logs/`. Inclua data real, escopo, arquivos modificados, comandos executados, resultados de testes, fontes ou dados acessados e decisões que dependem de aprovação.
 - Atualize `USO_DE_IA.md` com as contribuições relevantes e a revisão humana disponível.
+- Depois das atualizações e verificações, crie o commit semântico da tarefa.
 - Apresente para revisão humana um resumo técnico com as evidências principais, as alterações e as decisões abertas.

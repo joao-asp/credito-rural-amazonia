@@ -52,3 +52,5 @@ João Augusto de Souza Paranhos solicitou em 07/12/2026 o registro desta escolha
 ## Para a apresentação
 
 > Usamos uma lista fixa de 772 municípios da Amazônia Legal para 2013–2023. Comparamos as cinco edições históricas disponíveis de 2014 a 2022 e encontramos os mesmos códigos em todas. Os 772 municípios também constam nas divisões territoriais de 2013 e 2023.
+
+A [pipeline central](../../pipeline.py) implementa a geração do CSV de referência. Consulte os [comandos de reprodução](../../README.md#reprodução) e o [registro de validação](../logs/2026-12-07-pipeline-municipal.md).

@@ -4,7 +4,7 @@
 - Estrutura inicial registrada no commit `2b9d156`. A investigação do Sicor constitui a próxima mudança para revisão.
 - Sicor em investigação. O [inventário](../docs/schemas/sicor.md) registra os cabeçalhos e volumes do BCB e o particionamento e as transformações declarados no código público da BD.
 - O [diagnóstico amostral do Sicor](../docs/profiling/sicor.md) cobre prefixos de 2013, 2018 e 2023, prefixo do complemento e três domínios oficiais. O BigQuery ainda aguarda confirmação de acesso. Cobertura municipal, validade histórica dos segmentos e reconciliação integral seguem abertas.
-- Pipeline, painel, ambiente declarado, resultados e apresentação pendentes. O script de amostragem foi executado e teve saídas conferidas contra os trechos recebidos.
+- A [pipeline central](../pipeline.py) gera a referência municipal de 2022. Integração com Prodes e Sicor, painel, resultados e apresentação pendentes. O script de amostragem foi executado e teve saídas conferidas contra os trechos recebidos.
 - Aguardam aprovação humana: tratamento territorial dos municípios parciais, universo de crédito, tratamento de ausências, regras de exposição, mapeamento de porte e instituições, chaves e critérios de junção. A tecnologia e a divisão local/remota aguardam a investigação.
 
 - [Triagem conjunta das fontes](../docs/logs/2026-12-07-triagem-fontes.md) concluída nos catálogos. O teste de 2023 prioriza Sicor tratado, incrementos do INPE, lista do IBGE e conferência com a MDCR. Sem escolha definitiva ou acesso novo a arquivos de dados nesta triagem.
