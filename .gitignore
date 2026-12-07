@@ -1,0 +1,42 @@
+# Referências privadas e correspondência
+/references/*
+!/references/.gitkeep
+/[Pp]rivado/
+/[Cc]orrespondencias/
+/[Cc]orrespondências/
+*.[eE][mM][lL]
+*.[mM][sS][gG]
+*.[mM][bB][oO][xX]
+/case_final_PS_estagio_candidatos.pdf
+
+# Dados obtidos ou gerados ficam locais. Amostras públicas pequenas
+# podem ser incluídas intencionalmente após revisão de conteúdo e tamanho.
+/data/*
+!/data/.gitkeep
+!/data/samples/
+/data/samples/*
+!/data/samples/.gitkeep
+
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+.aws/
+.gcloud/
+credentials*.json
+*service-account*.json
+*service_account*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# macOS e caches locais
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
