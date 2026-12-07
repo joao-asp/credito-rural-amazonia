@@ -48,3 +48,5 @@ Consulta documental inicial em 07/12/2026. A p. 3 do enunciado enumera as altern
 A comparação histórica da lista municipal está documentada no [log do IBGE](logs/2026-12-07-ibge.md).
 
 - [Conferência municipal do Prodes em 2023](logs/2026-12-07-prodes-painel.md), com exemplos e limitações da tabela do TerraBrasilis.
+
+- [Prodes Digital e Base dos Dados](profiling/prodes-digital.md), com comparação do código público, cobertura por bioma e reprodução.

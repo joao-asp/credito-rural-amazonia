@@ -20,3 +20,5 @@
 - A [extração e a análise](TASKS.md#próximas-entregas) têm prioridade. A primeira base registra os campos úteis à visualização, e o [mapa](../README.md#painel-e-mapa) fica para a implementação do painel.
 
 - A [conferência inicial do Prodes](../docs/logs/2026-12-07-prodes-painel.md) encontrou 805 grupos com dado exibido em 2023, incluindo nomes repetidos. A tentativa de exportar um CSV do Maranhão no painel retornou erro.
+
+- O [Prodes Digital de 2023](../docs/profiling/prodes-digital.md) contém campos explícitos de incremento anual e cobre os 772 códigos nas tabelas verificadas. A definição do perímetro aplicável aos municípios parciais permanece aberta.

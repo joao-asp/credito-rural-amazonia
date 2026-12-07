@@ -17,3 +17,5 @@ Ao avançar as investigações, parta da [metodologia](../docs/metodologia.md) e
 Ao montar a primeira base, preserve as chaves, dimensões e regras de medida descritas em [Painel e mapa](../README.md#painel-e-mapa). Valide a análise antes de implementar a interface.
 
 Para o Prodes, veja a [conferência do painel municipal](../docs/logs/2026-12-07-prodes-painel.md). Priorize obter uma fonte tabular com chave territorial verificável antes de integrar à [pipeline](../README.md#reprodução).
+
+Para o Prodes, parta dos [CSVs do Prodes Digital](../docs/profiling/prodes-digital.md) e confira a agregação dos biomas e os casos parciais antes de propor a medida no município-ano.

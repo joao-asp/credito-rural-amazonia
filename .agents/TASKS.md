@@ -49,3 +49,5 @@ Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmo
 - **Navegação documental, concluída.** Ligados metodologia, decisões, registros e scripts. O padrão está no [AGENTS.md](../AGENTS.md#links-e-backlinks).
 
 A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) confirmou a presença de dados municipais de 2023 no painel. A extração oficial por estado falhou. Ainda é necessário confirmar código, perímetro e cobertura com dados tabulares.
+
+- **Prodes, chave e cobertura conferidas.** Os CSVs oficiais cobrem a referência municipal. Falta validar o perímetro e a agregação por bioma antes de integrar a tabela à pipeline. [Diagnóstico](../docs/profiling/prodes-digital.md).
