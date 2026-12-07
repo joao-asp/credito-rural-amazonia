@@ -8,7 +8,7 @@ Leia a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md), o [invent�
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 
-**Recorte até o momento.** Use a edição de 2022 do IBGE conforme o [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). Confira o perímetro do Prodes antes de decidir como tratar municípios parcialmente incluídos.
+**Recorte até o momento.** Use a edição de 2022 do IBGE conforme o [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). Valide que o Prodes cobre o município inteiro para aplicar o [tratamento aprovado](../docs/adr/0003-municipios-parcialmente-incluidos.md).
 
 **Checkpoint Git.** A comparação territorial, a investigação do Sicor e a consolidação documental estão em commits temáticos com títulos e descrições em português brasileiro. O conteúdo foi preservado; consulte o [registro da sessão](../docs/logs/2026-12-07-commits.md).
 
@@ -18,4 +18,4 @@ Ao montar a primeira base, preserve as chaves, dimensões e regras de medida des
 
 Para o Prodes, veja a [conferência do painel municipal](../docs/logs/2026-12-07-prodes-painel.md). Priorize obter uma fonte tabular com chave territorial verificável antes de integrar à [pipeline](../README.md#reprodução).
 
-Para o Prodes, parta dos [CSVs do Prodes Digital](../docs/profiling/prodes-digital.md) e confira a agregação dos biomas e os casos parciais antes de propor a medida no município-ano.
+Para o Prodes, parta dos [CSVs do Prodes Digital](../docs/profiling/prodes-digital.md) e confira a agregação dos biomas e os casos parciais antes de usar a medida na análise município-ano.

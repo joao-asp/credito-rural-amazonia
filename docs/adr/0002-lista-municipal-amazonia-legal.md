@@ -47,7 +47,7 @@ Rever a lista se aparecer uma edição histórica com entradas ou saídas dentro
 
 ## Aprovação humana
 
-João Augusto de Souza Paranhos solicitou em 07/12/2026 o registro desta escolha técnica após a conferência dos códigos. A aprovação abrange a composição da lista. O tratamento analítico dos municípios parcialmente incluídos permanece em aberto.
+João Augusto de Souza Paranhos solicitou em 07/12/2026 o registro desta escolha técnica após a conferência dos códigos. A aprovação abrange a composição da lista. O tratamento analítico foi aprovado em decisão própria. [ADR-0003](0003-municipios-parcialmente-incluidos.md).
 
 ## Para a apresentação
 

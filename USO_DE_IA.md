@@ -55,3 +55,7 @@ Codex contou os grupos e inspecionou exemplos diretamente na tabela pública do 
 ## 07/12/2026 — Prodes Digital e Base dos Dados
 
 Codex conferiu a transformação pública da BD, obteve as tabelas do INPE e calculou cobertura e presença de campos anuais. A seleção metodológica segue para revisão humana. [Registro da sessão](docs/logs/2026-12-07-prodes-base-dos-dados.md).
+
+## 07/12/2026 — Regra territorial
+
+Codex documentou e conferiu a decisão aprovada por João Augusto de Souza Paranhos sobre os 21 municípios parcialmente incluídos. [ADR-0003](docs/adr/0003-municipios-parcialmente-incluidos.md) · [Log da sessão](docs/logs/2026-12-07-tratamento-municipios-parciais.md).

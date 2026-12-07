@@ -1,0 +1,5 @@
+# 07/12/2026 — Aprovação da regra para municípios parcialmente incluídos
+
+João Augusto de Souza Paranhos aprovou medir crédito e desmatamento no município inteiro para os 772 municípios da lista, condicionado à cobertura espacial correspondente do Prodes. A análise será repetida com os 751 municípios integralmente incluídos. [ADR-0003](../adr/0003-municipios-parcialmente-incluidos.md) · [Metodologia](../metodologia.md#tratamento-dos-municípios-parcialmente-incluídos).
+
+**Verificações e alterações.** Conferidos com Python os 772 códigos distintos e as contagens 21 e 751 no CSV já gerado pela [pipeline do IBGE](../../README.md#reprodução). Executado `git diff --check` e verificadas as âncoras dos links relativos. Atualizados o [ADR da lista municipal](../adr/0002-lista-municipal-amazonia-legal.md), as [limitações](../limitacoes.md), o [diagnóstico do Prodes](../profiling/prodes-digital.md), os arquivos de continuidade e o registro de IA. A sessão documentou a decisão, sem baixar dados ou calcular a exposição. A cobertura espacial e a agregação dos biomas seguem por validar.

@@ -25,7 +25,7 @@ A união cobre **772 de 772 códigos**, incluindo os 21 parcialmente inseridos. 
 
 O Prodes Digital organiza os dados por limites município–bioma. Por exemplo, em Buriti Bravo, o arquivo Cerrado informa `AreaKm2` de 1.570,12 km², próxima da área total do IBGE de 1.582,55 km². O IBGE registra apenas 95,69 km² do município na Amazônia Legal. Em 2023, o Prodes Digital informa 37,9 km² de incremento no recorte município–bioma, enquanto o [painel de incrementos da Amazônia Legal](../logs/2026-12-07-prodes-painel.md) exibe 0,38 km². O exemplo evidencia a diferença entre os produtos. O efeito da geometria e o de possíveis diferenças de edição ou metodologia ainda precisam ser discriminados.
 
-**Proposta.** Usar **o Prodes Digital original** como rota candidata principal para obter incrementos anuais por município, preservando a dimensão de bioma até validar sua agregação. Delimitar o tratamento dos 21 casos parciais antes de ligar o incremento ao Sicor. A comparação com o TerraBrasilis segue útil para investigar diferenças de perímetro.
+**Proposta.** Usar **o Prodes Digital original** como rota candidata principal para obter incrementos anuais por município, preservando a dimensão de bioma até validar sua agregação. Validar o perímetro municipal do Prodes antes da junção com o Sicor, conforme o [tratamento aprovado dos 21 casos parciais](../adr/0003-municipios-parcialmente-incluidos.md). A comparação com o TerraBrasilis segue útil para investigar diferenças de perímetro.
 
 ## Reprodução
 

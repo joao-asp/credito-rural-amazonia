@@ -6,13 +6,17 @@ O alvo do case é uma descrição por município e ano de contratação na Amaz�
 
 **A lista permaneceu a mesma nas edições verificadas.** O recorte usa os 772 códigos do IBGE da edição 2022 para a série de 2013 a 2023. As cinco edições de 2014 a 2022 comparadas têm os mesmos códigos, e todos constam nas DTBs de 2013 e 2023. [ADR e texto para a apresentação](adr/0002-lista-municipal-amazonia-legal.md#para-a-apresentação) · [Comparação e reprodução](logs/2026-12-07-ibge.md#reprodução) · [Script de comparação](../src/exploration/ibge_municipios.py).
 
+## Tratamento dos municípios parcialmente incluídos
+
+A análise principal usa crédito e desmatamento do município inteiro nos 772 municípios, após validar que o Prodes cobre o mesmo perímetro. O teste de sensibilidade mantém a definição de exposição e recalcula o indicador para os 751 municípios integralmente incluídos. Serão apresentados os dois resultados, seus denominadores e a diferença em pontos percentuais. O filtro usa a marca de inclusão parcial da lista do IBGE. [Decisão e justificativa](adr/0003-municipios-parcialmente-incluidos.md).
+
 ## Processamento e fontes
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).
 
 ## Pontos a validar e aprovar
 
-- **Território.** Verificar a compatibilidade do recorte do Prodes com a lista de referência. Definir como medir os 21 municípios parcialmente inseridos e os casos em que o desmatamento está disponível por município e bioma. Distinguir Amazônia Legal e bioma Amazônia.
+- **Território.** Verificar se o produto do Prodes e a agregação por bioma cobrem o município inteiro, conforme o [recorte aprovado](#tratamento-dos-municípios-parcialmente-incluídos). Distinguir Amazônia Legal e bioma Amazônia.
 - **Crédito.** Comparar o universo de operações contratadas com o efetivamente geocodificável. Estudar recursos públicos e privados, definição de contrato, eventuais linhas repetidas e completude de finalidade, porte e instituição. Documentar diferenças de acesso a informações complementares.
 - **Tempo e exposição.** Verificar o calendário Prodes e o de contratação. Propor janela, limiar absoluto ou relativo e regra para os primeiros anos com histórico insuficiente. Testar pelo menos uma definição alternativa. Registrar as consequências de usar ano corrente ou anos anteriores.
 - **Junções.** Medir chaves, cardinalidades, órfãos, duplicidades, perda de cobertura e conservação de valores e contratos. Considerar como lidar com operações associadas a mais de um município e categorias ausentes.
