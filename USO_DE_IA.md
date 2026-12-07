@@ -47,3 +47,7 @@ Codex conferiu o requisito do painel e registrou a sequência definida pelo cand
 ## 07/12/2026 — Pipeline municipal e commits semânticos
 
 Codex implementou a etapa municipal reutilizando a leitura do IBGE já conferida, verificou a saída em macOS e Linux e documentou a reprodução. A regra de commits semânticos foi solicitada pelo candidato. [Registro da sessão](docs/logs/2026-12-07-pipeline-municipal.md).
+
+## 07/12/2026 — Conferência inicial do Prodes
+
+Codex contou os grupos e inspecionou exemplos diretamente na tabela pública do TerraBrasilis. Os nomes de exemplo foram conferidos na referência do IBGE e a falha da exportação foi registrada. [Evidência e pendências](docs/logs/2026-12-07-prodes-painel.md).

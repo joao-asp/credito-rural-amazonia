@@ -15,3 +15,5 @@ Leia a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md), o [invent�
 Ao avançar as investigações, parta da [metodologia](../docs/metodologia.md) e siga o [padrão de links e backlinks](../AGENTS.md#links-e-backlinks).
 
 Ao montar a primeira base, preserve as chaves, dimensões e regras de medida descritas em [Painel e mapa](../README.md#painel-e-mapa). Valide a análise antes de implementar a interface.
+
+Para o Prodes, veja a [conferência do painel municipal](../docs/logs/2026-12-07-prodes-painel.md). Priorize obter uma fonte tabular com chave territorial verificável antes de integrar à [pipeline](../README.md#reprodução).

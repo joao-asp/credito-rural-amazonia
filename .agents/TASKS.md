@@ -23,7 +23,7 @@ A confirmação do cadastro do projeto BigQuery, da franquia disponível e do or
 
 | Cartão | Prioridade | Estado | Pronto quando |
 | --- | --- | --- | --- |
-| Confirmar incremento municipal do Prodes para 2023 | P0 | Pronta | Uma exportação pequena do INPE mostra os campos de município, ano e km². Está documentado o perímetro da medida e como identificar zero, ausência e cobertura dos municípios parciais. Ver [triagem do Prodes](../docs/logs/2026-12-07-triagem-fontes.md). |
+| Confirmar incremento municipal do Prodes para 2023 | P0 | Em andamento | Uma exportação pequena do INPE mostra os campos de município, ano e km². Está documentado o perímetro da medida e como identificar zero, ausência e cobertura dos municípios parciais. Ver [triagem do Prodes](../docs/logs/2026-12-07-triagem-fontes.md). |
 | Preparar a referência municipal de 2022 | P0 | Concluída | A tabela de referência tem código IBGE único, nome, UF e indicador de inclusão parcial para os 772 municípios do [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). Gerada pela [pipeline](../pipeline.py). |
 | Medir localização municipal no Sicor em 2023 | P0 | Pendente de acesso | Estão documentados valor e referências com código municipal único, sem código e com códigos ambíguos. Ver [consulta de cobertura](../sql/exploration/sicor_cobertura_municipal.sql) e [controles de acesso e custo](../docs/fontes.md#controles-operacionais). |
 | Gerar o primeiro arquivo município-ano | P0 | Depende das três tarefas anteriores | A prova de 2023 tem checagens de cobertura, unicidade e preservação do valor. Os dados preservam código IBGE, ano e os recortes exigidos. As medidas têm fonte, unidade e regra de agregação documentadas. A distinção entre zero e ausência está explícita. |
@@ -47,3 +47,5 @@ Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmo
 - **T01-IBGE, comparação concluída.** Inventariadas seis edições temáticas e cruzados os códigos com as DTBs de 2013 e 2023. A lista de 2022 foi definida no [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). O tratamento dos municípios parciais permanece em T04. [Comparação](../docs/logs/2026-12-07-ibge.md).
 
 - **Navegação documental, concluída.** Ligados metodologia, decisões, registros e scripts. O padrão está no [AGENTS.md](../AGENTS.md#links-e-backlinks).
+
+A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) confirmou a presença de dados municipais de 2023 no painel. A extração oficial por estado falhou. Ainda é necessário confirmar código, perímetro e cobertura com dados tabulares.

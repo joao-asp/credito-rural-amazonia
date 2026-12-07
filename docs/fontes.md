@@ -46,3 +46,5 @@ Consulta documental inicial em 07/12/2026. A p. 3 do enunciado enumera as altern
 - Registre em cada sessão o que foi consultado de fato, distinguindo metadados, amostras e validações em todo o recorte. Preserve os scripts e o procedimento de obtenção.
 
 A comparação histórica da lista municipal está documentada no [log do IBGE](logs/2026-12-07-ibge.md).
+
+- [Conferência municipal do Prodes em 2023](logs/2026-12-07-prodes-painel.md), com exemplos e limitações da tabela do TerraBrasilis.
