@@ -53,3 +53,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, chave e cobertura conferidas.** Os CSVs oficiais cobrem a referência municipal. Falta validar o perímetro e a agregação por bioma antes de integrar a tabela à pipeline. [Diagnóstico](../docs/profiling/prodes-digital.md).
 
 - **Prodes, triagem territorial concluída.** A [lista de discrepâncias](../docs/profiling/prodes-perimetro.md#casos-prioritários) orienta a validação do produto e da agregação antes da junção. A validação dos incrementos segue aberta.
+
+- **Prodes, piloto em um município parcial concluído.** O [cruzamento em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) resolveu o caso local. Para concluir o cartão de 2023, testar um município com múltiplos biomas e os casos de discrepância persistente.

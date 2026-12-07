@@ -63,3 +63,7 @@ Codex documentou e conferiu a decisão aprovada por João Augusto de Souza Paran
 ## 07/12/2026 — Validação territorial do Prodes
 
 Codex consultou a documentação oficial e conferiu as áreas dos 772 códigos em duas edições do IBGE. [Registro da sessão](docs/logs/2026-12-07-prodes-perimetro.md).
+
+## 07/12/2026 — Prodes em Buriti Bravo
+
+Codex consultou as fontes oficiais, executou e documentou um cruzamento espacial com dados de 2023 entre o INPE e o IBGE. O resultado local e a proposta de ampliar a validação estão disponíveis para revisão humana. [Log da sessão](docs/logs/2026-12-07-prodes-buriti-bravo.md).

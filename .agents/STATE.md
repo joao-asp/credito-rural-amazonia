@@ -24,3 +24,5 @@
 - O [Prodes Digital de 2023](../docs/profiling/prodes-digital.md) contém campos explícitos de incremento anual e cobre os 772 códigos nas tabelas verificadas. A cobertura do município inteiro pelo produto do Prodes segue por validar.
 
 - [Conferência das áreas do Prodes](../docs/profiling/prodes-perimetro.md) concluída para os 772 municípios. Documentação indica sobreposição entre produtos e 17 áreas diferem mais de 10% da referência IBGE 2022, com quatro casos persistentes frente a 2019. O recorte dos incrementos segue por confirmar.
+
+- O [piloto em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) encontrou 37,8934 km² no município inteiro e 0,4134 km² dentro da Amazônia Legal em 2023. A tabela do Cerrado coincide com o valor inteiro à precisão publicada. A validação geral continua aberta.

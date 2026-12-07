@@ -1,0 +1,7 @@
+# 07/12/2026 — Conferência do Prodes em Buriti Bravo
+
+Revisamos o guia do Prodes Digital e as notas de cobertura, consultamos os metadados do GeoServer e obtivemos as geometrias oficiais. Usamos `curl` para consultar os serviços, incluindo `resultType=hits` e uma extração por ano e caixa de coordenadas. As três entradas do cálculo somam 3.132.202 bytes. O serviço de recorte raster (WCS) devolveu erro de limite de leitura. Um mapa renderizado foi inspecionado à parte. A evidência quantitativa veio da camada vetorial do Cerrado. [Fontes, filtros e hashes](../profiling/prodes-buriti-bravo.md#reprodução).
+
+O [script](../../src/exploration/prodes_buriti.py) foi executado duas vezes com as mesmas entradas e saída idêntica. Retornou 355 feições e calculou 37,8934 km² no município inteiro e 0,4134 km² na sua parte na Amazônia Legal. Também conferimos `git diff --check`, os links locais novos e a exclusão dos recortes do versionamento. [Resultado e interpretação](../profiling/prodes-buriti-bravo.md).
+
+Atualizamos a [metodologia](../metodologia.md), o [ADR-0003](../adr/0003-municipios-parcialmente-incluidos.md), o [diagnóstico territorial](../profiling/prodes-perimetro.md), os registros [STATE](../../.agents/STATE.md), [TASKS](../../.agents/TASKS.md) e [HANDOFF](../../.agents/HANDOFF.md) e o [uso de IA](../../USO_DE_IA.md). A decisão sobre a fonte da série completa segue aberta para revisão humana.

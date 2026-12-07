@@ -10,6 +10,8 @@ O alvo do case é uma descrição por município e ano de contratação na Amaz�
 
 A análise principal usa crédito e desmatamento do município inteiro nos 772 municípios, após validar que o Prodes cobre o mesmo perímetro. O teste de sensibilidade mantém a definição de exposição e recalcula o indicador para os 751 municípios integralmente incluídos. Serão apresentados os dois resultados, seus denominadores e a diferença em pontos percentuais. O filtro usa a marca de inclusão parcial da lista do IBGE. [Decisão e justificativa](adr/0003-municipios-parcialmente-incluidos.md).
 
+Em Buriti Bravo, o cruzamento espacial reproduziu o valor do Prodes Digital para o município inteiro em 2023. O piloto orienta a validação dos outros municípios e das combinações de biomas. [Resultado e reprodução](profiling/prodes-buriti-bravo.md).
+
 ## Processamento e fontes
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).

@@ -33,6 +33,7 @@ O [complemento do Sicor](../schemas/sicor.md) permite localizar a operação por
 
 - [Comparação da lista do IBGE](../logs/2026-12-07-ibge.md) e [pipeline municipal](../../README.md#reprodução) para conferir a composição do recorte e a marca de inclusão parcial.
 - [Diagnóstico do Prodes Digital](../profiling/prodes-digital.md#municípios-parcialmente-incluídos) e [conferência do TerraBrasilis](../logs/2026-12-07-prodes-painel.md) para o contraste observado em Buriti Bravo (MA).
+- [Piloto espacial em Buriti Bravo em 2023](../profiling/prodes-buriti-bravo.md) para conferir o incremento no município inteiro e na parte dentro da Amazônia Legal.
 - [Registro da aprovação e da verificação](../logs/2026-12-07-tratamento-municipios-parciais.md).
 
 ## Consequências e riscos
