@@ -59,3 +59,7 @@ Codex conferiu a transformação pública da BD, obteve as tabelas do INPE e cal
 ## 07/12/2026 — Regra territorial
 
 Codex documentou e conferiu a decisão aprovada por João Augusto de Souza Paranhos sobre os 21 municípios parcialmente incluídos. [ADR-0003](docs/adr/0003-municipios-parcialmente-incluidos.md) · [Log da sessão](docs/logs/2026-12-07-tratamento-municipios-parciais.md).
+
+## 07/12/2026 — Validação territorial do Prodes
+
+Codex consultou a documentação oficial e conferiu as áreas dos 772 códigos em duas edições do IBGE. [Registro da sessão](docs/logs/2026-12-07-prodes-perimetro.md).

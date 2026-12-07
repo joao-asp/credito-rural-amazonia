@@ -51,3 +51,5 @@ Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmo
 A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) confirmou a presença de dados municipais de 2023 no painel. A extração oficial por estado falhou. Ainda é necessário confirmar código, perímetro e cobertura com dados tabulares.
 
 - **Prodes, chave e cobertura conferidas.** Os CSVs oficiais cobrem a referência municipal. Falta validar o perímetro e a agregação por bioma antes de integrar a tabela à pipeline. [Diagnóstico](../docs/profiling/prodes-digital.md).
+
+- **Prodes, triagem territorial concluída.** A [lista de discrepâncias](../docs/profiling/prodes-perimetro.md#casos-prioritários) orienta a validação do produto e da agregação antes da junção. A validação dos incrementos segue aberta.

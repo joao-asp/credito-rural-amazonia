@@ -22,3 +22,5 @@
 - A [conferência inicial do Prodes](../docs/logs/2026-12-07-prodes-painel.md) encontrou 805 grupos com dado exibido em 2023, incluindo nomes repetidos. A tentativa de exportar um CSV do Maranhão no painel retornou erro.
 
 - O [Prodes Digital de 2023](../docs/profiling/prodes-digital.md) contém campos explícitos de incremento anual e cobre os 772 códigos nas tabelas verificadas. A cobertura do município inteiro pelo produto do Prodes segue por validar.
+
+- [Conferência das áreas do Prodes](../docs/profiling/prodes-perimetro.md) concluída para os 772 municípios. Documentação indica sobreposição entre produtos e 17 áreas diferem mais de 10% da referência IBGE 2022, com quatro casos persistentes frente a 2019. O recorte dos incrementos segue por confirmar.

@@ -1,0 +1,5 @@
+# 07/12/2026 — Documentação e discrepâncias territoriais do Prodes
+
+João Augusto de Souza Paranhos pediu a verificação da documentação oficial e uma lista dos municípios com discrepâncias. A [comparação de perímetro](../profiling/prodes-perimetro.md) reúne os links oficiais, o método e o resultado. Os [CSVs oficiais de 2023](../profiling/prodes-digital.md#reprodução) foram reaproveitados. A planilha IBGE de 2019, obtida na [sessão da lista municipal](2026-12-07-ibge.md#reprodução), foi guardada fora do Git junto à edição de 2022.
+
+**Verificações.** Executado o [script de comparação](../../src/exploration/prodes_perimetro.py), com conferência de contagens, códigos, casos marcados, identidade de duas saídas, hashes de fontes, links locais e `git diff --check`. O CSV detalhado permanece em `data/processed/prodes_discrepancias_area_2023.csv`. Atualizados diagnóstico, continuidade e uso de IA. Nenhum incremento de desmatamento foi agregado nesta sessão. A equivalência territorial ainda precisa de evidência explícita para a exportação de 2023.

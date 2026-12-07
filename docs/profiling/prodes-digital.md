@@ -43,3 +43,5 @@ O endpoint de origem é `https://www.dpi.inpe.br/prodesdigital/tabelatxt.php`. U
 | `mata_atlantica.csv` | `625dad84749509412ad3eb5fe7455a9bc31abe68ec0de15a9716f952ddef398d` |
 | `pampa.csv` | `5cb0e1076de12cdc306bc7236af96ddd10043a2302365287ef9f6cc4ccabab81` |
 | `pantanal.csv` | `67816e4203b4cdbe8bde5e89f7f00e55997eada0b1e0d527526b07760cc2802e` |
+
+**Validação territorial posterior.** Consulte a [comparação das áreas dos 772 municípios, com a lista de discrepâncias](prodes-perimetro.md).
