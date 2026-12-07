@@ -1,0 +1,7 @@
+# 07/12/2026 — Backlog, aquisição e ambiente
+
+- **Pedido.** Definir o próximo conjunto a investigar, onde guardar os dados, quando usar Docker e como aproveitar um quadro do GitHub Projects.
+- **Encaminhamento.** O [backlog de curto prazo](../../.agents/TASKS.md#próximas-entregas) começa por um CSV pequeno de incrementos municipais do Prodes em 2023. O [README](../../README.md#aquisição-e-armazenamento) descreve as rotas candidatas por fonte e as pastas locais. Docker ficou agendado após o primeiro comando local reproduzível. A divisão entre execução local e remota continua em avaliação no [ADR-0001](../adr/0001-processamento-local-e-remoto.md).
+- **GitHub Projects.** A listagem do proprietário mostrou quatro projetos abertos. A consulta de vínculos mostrou zero quadros associados ao repositório. A inspeção do quadro sem título encontrou oito itens e nenhum título ou repositório correspondente ao case. A associação de um quadro existente permanece pendente de identificação.
+- **Arquivos.** Atualizados o README, a fila de tarefas, o estado, o próximo passo e o registro de IA. Criado este log.
+- **Verificações.** Usados `git status`, `git log`, `docker --version`, `gh project list`, `gh api graphql`, `gh project item-list`, `git check-ignore` e `git diff --check`. Conferidos os links e as âncoras locais. Nenhuma imagem foi construída e nenhum arquivo de dados foi baixado nesta sessão.

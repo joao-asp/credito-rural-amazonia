@@ -17,6 +17,26 @@ Qual parcela do crédito rural contratado na Amazônia Legal entre 2013 e 2023 f
 
 Fonte normativa: *Case final — Crédito rural e desmatamento na Amazônia Legal*, Impacta Finanças Sustentáveis, 2026. O calendário do PDF conta oito dias corridos da comunicação da trilha, até 12h de Brasília. A escolha é comunicada em até 48 horas após receber o case. A data absoluta acima veio do candidato.
 
+## Painel e mapa
+
+A prioridade é extrair, juntar e validar os dados. Já na primeira base, preserve código IBGE e ano, os recortes de finalidade, porte e tipo de instituição e os campos necessários para distinguir zero de ausência. Documente a unidade, a fonte e a regra de agregação de cada medida, incluindo o denominador da exposição e a contagem de contratos. Isso permite usar a mesma base em séries temporais, gráficos, tabelas e no mapa. [Metodologia](docs/metodologia.md) · [Backlog da primeira base](.agents/TASKS.md#próximas-entregas).
+
+O mapa do painel final mostrará os **772 municípios** da lista de referência de 2022, com busca por nome, filtro por UF e identificação por código IBGE. A validação compara os códigos da malha com os da lista e marca os 21 municípios parcialmente incluídos. A legenda deve esclarecer se o destaque representa o território municipal ou a parte dentro da Amazônia Legal. [Decisão sobre a lista municipal](docs/adr/0002-lista-municipal-amazonia-legal.md) · [Mapa oficial do IBGE, edição 2022](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2022/Mapa_da_Amazonia_Legal_2022_sem_sedes.pdf).
+
+Depois de validar a extração e a análise, escolha as visualizações conforme a pergunta. Séries mostram evolução, gráficos de barras comparam recortes e o mapa mostra a distribuição por município. Cada camada deve indicar a medida, o ano, a fonte e o sentido da legenda, distinguindo zero de dado ausente. A página **Fontes e metodologia** pode ligar o painel ao [inventário de fontes](docs/fontes.md), à [metodologia](docs/metodologia.md) e às decisões documentadas. [Tarefa do mapa no backlog](.agents/TASKS.md#próximas-entregas).
+
+## Aquisição e armazenamento
+
+O acesso depende da fonte. A primeira aquisição a testar é a exportação CSV de incrementos municipais do [TerraBrasilis](https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/increments). Para o IBGE, use a planilha oficial indicada na [decisão sobre a lista municipal](docs/adr/0002-lista-municipal-amazonia-legal.md). Para o Sicor tratado, a rota candidata é consultar no BigQuery com filtro por ano e exportar apenas o recorte necessário. Os arquivos oficiais do BCB são a alternativa local. Para reconciliar agregados, a MDCR oferece uma API OData. [Comparação das rotas de acesso](docs/logs/2026-12-07-triagem-fontes.md).
+
+| Caminho | O que guardar |
+| --- | --- |
+| `data/raw/<fonte>/` | Arquivos de origem ou exportações sem transformação, separados por edição ou data de extração. |
+| `data/samples/<fonte>/` | Recortes pequenos para inspeção e testes exploratórios. |
+| `data/processed/` | Arquivos gerados pelo código, incluindo a base município-ano. |
+
+Os dados nesses caminhos ficam fora do Git por padrão. Registre no repositório os scripts, consultas e metadados para refazer a aquisição, como URL ou tabela, versão, filtros e data. O [backlog](.agents/TASKS.md#próximas-entregas) agenda Docker para quando a primeira extração local tiver um comando e dependências conhecidos. A necessidade de computação remota será avaliada com volume e tempos medidos. [Proposta de processamento](docs/adr/0001-processamento-local-e-remoto.md).
+
 ## Estado e execução
 
 O repositório contém a estrutura, documentação de partida e backlog. O ambiente principal previsto é macOS com Apple Silicon. A declaração de dependências, os comandos de reprodução, os tempos medidos e os caminhos dos artefatos finais entram após a investigação e a escolha do ambiente de execução.

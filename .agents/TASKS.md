@@ -19,6 +19,21 @@ Prazo externo: **10/12/2026, às 12h, horário de Brasília**. As prioridades in
 
 A confirmação do cadastro do projeto BigQuery, da franquia disponível e do orçamento é necessária antes das consultas. Se uma operação puder gerar cobrança, aguarde autorização humana. A investigação documental pública pode seguir enquanto isso.
 
+## Próximas entregas
+
+| Cartão | Prioridade | Estado | Pronto quando |
+| --- | --- | --- | --- |
+| Confirmar incremento municipal do Prodes para 2023 | P0 | Pronta | Uma exportação pequena do INPE mostra os campos de município, ano e km². Está documentado o perímetro da medida e como identificar zero, ausência e cobertura dos municípios parciais. Ver [triagem do Prodes](../docs/logs/2026-12-07-triagem-fontes.md). |
+| Preparar a referência municipal de 2022 | P0 | Pronta | A tabela de referência tem código IBGE único, nome, UF e indicador de inclusão parcial para os 772 municípios do [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). |
+| Medir localização municipal no Sicor em 2023 | P0 | Pendente de acesso | Estão documentados valor e referências com código municipal único, sem código e com códigos ambíguos. Ver [consulta de cobertura](../sql/exploration/sicor_cobertura_municipal.sql) e [controles de acesso e custo](../docs/fontes.md#controles-operacionais). |
+| Gerar o primeiro arquivo município-ano | P0 | Depende das três tarefas anteriores | A prova de 2023 tem checagens de cobertura, unicidade e preservação do valor. Os dados preservam código IBGE, ano e os recortes exigidos. As medidas têm fonte, unidade e regra de agregação documentadas. A distinção entre zero e ausência está explícita. |
+| Empacotar a extração em Docker | P1 | Após um comando local reproduzível | O mesmo comando funciona em uma imagem ARM64 com dependências fixas e grava resultados no diretório de dados montado. |
+| Vincular o quadro do GitHub Projects | P1 | Pendente de identificar o quadro | O quadro confirmado aponta para este repositório e os cartões espelham as prioridades e têm links para a evidência. O quadro serve para acompanhar o fluxo e o backlog versionado reúne os critérios. |
+
+O mapa será implementado como parte de **T07**, após a validação dos dados. Os campos necessários à visualização entram nos critérios da primeira base. [Painel e mapa](../README.md#painel-e-mapa).
+
+O quadro, quando vinculado, pode usar **A fazer → Em andamento → Em revisão → Concluído**, com prioridade P0/P1 e bloqueios registrados no cartão. [Plano de aquisição e ambiente](../README.md#aquisição-e-armazenamento).
+
 ## Sicor
 
 | ID | Pri. | Estado | Critério |

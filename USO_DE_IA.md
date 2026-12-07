@@ -35,3 +35,11 @@ Codex examinou o estado do índice e da árvore de trabalho e agrupou as altera�
 ## 07/12/2026 — Links entre os registros do case
 
 Codex ligou decisões, metodologia, logs e scripts a pedido do candidato e verificou os caminhos e âncoras locais. [Registro da sessão](docs/logs/2026-12-07-hiperlinks.md).
+
+## 07/12/2026 — Priorização e aquisição
+
+Codex consultou os quadros do GitHub em modo de leitura e organizou a fila de curto prazo, os locais de armazenamento e o momento de empacotar a execução. [Registro da sessão](docs/logs/2026-12-07-backlog-e-aquisicao.md).
+
+## 07/12/2026 — Mapa do painel
+
+Codex conferiu o requisito do painel e registrou a sequência definida pelo candidato: validar extração e análise, preparar os campos para visualização e implementar a interface na etapa de painel. [Registro da sessão](docs/logs/2026-12-07-mapa-do-painel.md).

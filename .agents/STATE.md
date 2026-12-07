@@ -14,3 +14,7 @@
 - A comparação territorial, a investigação do Sicor e a consolidação documental estão em commits temáticos com títulos e descrições em português brasileiro. As mensagens dos quatro commits locais foram ajustadas sem alterar seus conteúdos. Ver [registro da sessão](../docs/logs/2026-12-07-commits.md).
 
 - Links e backlinks de metodologia, ADRs, registros e código revisados. Consulte o [registro da sessão](../docs/logs/2026-12-07-hiperlinks.md).
+
+- O [backlog de curto prazo](TASKS.md#próximas-entregas) prioriza o Prodes e a primeira junção de 2023. As rotas de aquisição e os caminhos locais estão no [README](../README.md#aquisição-e-armazenamento). O repositório não tem quadro GitHub Projects vinculado nesta verificação.
+
+- A [extração e a análise](TASKS.md#próximas-entregas) têm prioridade. A primeira base registra os campos úteis à visualização, e o [mapa](../README.md#painel-e-mapa) fica para a implementação do painel.
