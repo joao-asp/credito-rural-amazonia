@@ -51,3 +51,5 @@ python3 -m src.exploration.prodes_roraima \
   --tabelas data/raw/prodes/2023 \
   --saida data/processed/prodes_roraima_discrepancias_2023.csv
 ```
+
+O [piloto de exposição de 2023](prodes-exposicao-2023.md) usa as perdas de 2020 a 2022 para medir como a escolha de vegetação afeta a classificação.

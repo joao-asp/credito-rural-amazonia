@@ -26,6 +26,8 @@ A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remo
 
 O [guia de ETL](etl.md) descreve a aquisição verificável e a execução portátil do diagnóstico do Prodes, preservando a granularidade das tabelas candidatas.
 
+O [piloto de exposição de 2023 em Roraima](profiling/prodes-exposicao-2023.md) testa a janela 2020–2022 e o limiar de 1 km². Mantendo esses parâmetros, a inclusão da vegetação não florestal mudou a classificação de Normandia. A regra e a cobertura municipal ainda estão em revisão.
+
 ## Pontos a validar e aprovar
 
 - **Território.** Verificar se o produto do Prodes e a agregação por bioma cobrem o município inteiro, conforme o [recorte aprovado](#tratamento-dos-municípios-parcialmente-incluídos). Distinguir Amazônia Legal e bioma Amazônia.

@@ -69,3 +69,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, explicação dos três maiores desvios documentada.** As [medidas por camada](../docs/profiling/prodes-roraima.md) sustentam um diagnóstico para Bonfim, Boa Vista e Alto Alegre. A decisão sobre a inclusão de vegetação não florestal na série exige tratar os anos com mapeamento bienal e revisar outros casos.
 
 - **Aquisição e teste leve do Prodes implementados.** O [guia de ETL](../docs/etl.md) cobre os comandos e as dependências. Sicor, escolha de fonte e regra de exposição seguem como tarefas próprias.
+
+- **Prodes, piloto de classificação de exposição concluído em Roraima.** [Resultados e regra provisória](../docs/profiling/prodes-exposicao-2023.md). Pendente verificar a cobertura por município, comparar com o crédito de 2023 e aprovar a regra definitiva.

@@ -95,3 +95,7 @@ Codex mediu a coincidência do raster com as camadas florestais, não florestais
 ## 08/12/2026 — Extração reproduzível e container
 
 Codex integrou downloads verificados do IBGE e do Prodes à pipeline, preparou o ambiente portátil e testou as entradas de uma pasta vazia e offline. A seleção de fontes e a definição analítica continuam em revisão. [Registro da sessão](docs/logs/2026-12-08-etl.md).
+
+## 08/12/2026 — Piloto de exposição de 2023
+
+Codex extraiu as camadas públicas de 2020 a 2022, cruzou os contornos municipais e testou a classificação com e sem o componente não florestal. A escolha da regra definitiva segue para revisão humana. [Registro](docs/logs/2026-12-08-prodes-exposicao.md).

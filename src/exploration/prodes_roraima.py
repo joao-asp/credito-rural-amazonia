@@ -23,13 +23,15 @@ ANO = 2023
 EDICAO = "v20261119"
 
 
-def ler_geojson(arquivo, reprojetar):
+def ler_geojson(arquivo, reprojetar, ano=ANO, uf=None):
     dados = json.loads(arquivo.read_text(encoding="utf-8"))
     feicoes = dados["features"]
     if dados["type"] != "FeatureCollection" or dados["numberMatched"] != len(feicoes):
         raise ValueError(f"Resposta WFS incompleta: {arquivo}")
-    if any(f["properties"]["year"] != ANO for f in feicoes):
+    if any(f["properties"]["year"] != ano for f in feicoes):
         raise ValueError(f"Resposta WFS com ano inesperado: {arquivo}")
+    if uf is not None and any(f["properties"]["state"] != uf for f in feicoes):
+        raise ValueError(f"Resposta WFS com UF inesperada: {arquivo}")
     return [transform(make_valid(shape(f["geometry"])), reprojetar, interleaved=False)
             for f in feicoes]
 
