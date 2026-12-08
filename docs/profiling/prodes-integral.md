@@ -4,35 +4,47 @@ O [script](../../src/exploration/prodes_integral.py) mede o incremento de desmat
 
 ## Dados necessários
 
-- Lista `data/processed/municipios_amazonia_legal.csv`, gerada por `python pipeline.py`. [Reprodução da referência](../../README.md#reprodução).
+- Lista `data/processed/municipios_amazonia_legal.csv`, gerada por `python3 pipeline.py`. [Reprodução da referência](../../README.md#reprodução).
 - [Malha IBGE 2022](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2022/Mun_Amazonia_Legal_2022_shp.zip). Extraia os arquivos em `data/raw/ibge/malha-2022/`. Conferimos os 772 códigos na malha e a geometria do território inteiro de Buriti Bravo.
 - [GeoTIFF e legenda do Prodes Brasil](https://terrabrasilis.dpi.inpe.br/download/dataset/brasil-prodes/raster/prodes_brasil_2025_v20261020.zip). Extraia `prodes_brasil_2025_v20261020.tif` e o `.qml` da mesma edição em `data/raw/prodes/brasil/`. O ZIP tem cerca de 2,03 GB e o TIFF extraído cerca de 2,78 GB. O cabeçalho do arquivo oficial confirma banda de oito bits, SIRGAS 2000 e armazenamento por linhas.
 - Seis CSVs do [Prodes Digital em `data/raw/prodes/2023/`](prodes-digital.md#reprodução), obtidos do INPE.
 
 ## Execução
 
-Em Python 3.11, instale as dependências do diagnóstico no seu ambiente virtual:
+No macOS e no Linux, use `python3`. No Windows, use `py -3` no lugar de `python3`. Se o ambiente Python 3.11 ainda precisar das dependências:
 
 ```sh
-python -m pip install numpy==2.4.6 pyproj==3.7.2 rasterio==1.4.4 shapely==2.2.0 pyshp==3.1.11
+python3 -m pip install numpy==2.4.6 pyproj==3.7.2 rasterio==1.4.4 shapely==2.2.0 pyshp==3.1.11
 ```
 
-Com os dados nos caminhos acima, rode na raiz do projeto:
+Para baixar e extrair o GeoTIFF no macOS ou no Linux, execute na raiz do projeto:
 
 ```sh
-python -m src.exploration.prodes_integral
+pasta=data/raw/prodes/brasil
+edicao=prodes_brasil_2025_v20261020
+mkdir -p "$pasta"
+curl -fL -C - -o "$pasta/$edicao.zip.part" \
+  "https://terrabrasilis.dpi.inpe.br/download/dataset/brasil-prodes/raster/$edicao.zip" &&
+  mv "$pasta/$edicao.zip.part" "$pasta/$edicao.zip" &&
+  unzip -n "$pasta/$edicao.zip" "$edicao.tif" "$edicao.qml" -d "$pasta"
+```
+
+O parâmetro `-C -` usa o trecho já gravado se o download for interrompido. Com os dados nos caminhos acima, rode na raiz do projeto:
+
+```sh
+python3 -m src.exploration.prodes_integral
 ```
 
 Para conferir primeiro Buriti Bravo e os três municípios sinalizados, use uma pasta separada para preservar o resultado integral:
 
 ```sh
-python -m src.exploration.prodes_integral --municipio 2102309 5100805 2109106 2109205 --saida data/processed/prodes_integral_piloto
+python3 -m src.exploration.prodes_integral --municipio 2102309 5100805 2109106 2109205 --saida data/processed/prodes_integral_piloto
 ```
 
 Para verificar toda a série em uma leitura do mosaico:
 
 ```sh
-python -m src.exploration.prodes_integral --anos 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 --saida data/processed/prodes_integral_serie
+python3 -m src.exploration.prodes_integral --anos 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 --saida data/processed/prodes_integral_serie
 ```
 
 O comando aceita caminhos alternativos por `--referencia`, `--malha`, `--raster`, `--legenda`, `--tabelas` e `--saida`. Consulte `--help`.
