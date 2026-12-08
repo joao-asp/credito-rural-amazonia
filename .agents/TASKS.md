@@ -61,3 +61,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, ampliação da amostra concluída.** A [triagem de incrementos](../docs/profiling/prodes-amostra-2023.md) sinalizou Apiacás, Presidente Dutra e Presidente Juscelino. Pendente medir os incrementos para os 772 com os valores originais do GeoTIFF e registrar os casos que excedem uma tolerância aprovada.
 
 - **Prodes, script integral implementado e testado.** O [comando](../docs/profiling/prodes-integral.md#execução) exporta todos os resultados, discrepâncias e pendências. Falta executar com o mosaico nacional e revisar Buriti Bravo e os três casos da amostra.
+
+- **Prodes, transferência do arquivo nacional iniciada.** A [execução](../docs/logs/2026-12-08-prodes-download.md) usa o ZIP oficial. O piloto de quatro municípios segue pendente até a extração e a conferência do TIFF.

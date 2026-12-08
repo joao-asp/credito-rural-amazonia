@@ -32,3 +32,5 @@
 - A [amostra aleatória](../docs/profiling/prodes-amostra-2023.md) comparou 12 municípios sorteados e Buriti Bravo com o mapa consolidado. Três casos sinalizados. O teste integral de incremento aguarda uso local do GeoTIFF. A comparação de área territorial dos 772 segue disponível.
 
 - O [script de comparação integral](../docs/profiling/prodes-integral.md) foi implementado. Foram conferidos 772 códigos na malha oficial, 8.492 pares município–ano das tabelas e a execução de ponta a ponta com raster sintético. A medição integral com o TIFF nacional segue pendente.
+
+- O [download retomável do GeoTIFF nacional](../docs/logs/2026-12-08-prodes-download.md) foi iniciado com `curl`. Na última verificação desta sessão, o ZIP ainda era parcial. A rotina confere tamanho, extrai e abre o TIFF quando a transferência termina.

@@ -79,3 +79,7 @@ Codex implementou o sorteio reproduzível, comparou o mapa com a tabela em duas 
 ## 08/12/2026 — Script integral de discrepâncias do Prodes
 
 Codex implementou e testou o cruzamento por município e ano com o GeoTIFF e a tabela, conferiu a malha e a legenda oficiais e documentou os limites exploratórios. [Registro da sessão](docs/logs/2026-12-08-prodes-integral.md).
+
+## 08/12/2026 — Download do GeoTIFF oficial
+
+Codex iniciou a transferência retomável, conferiu a configuração de extração e atualizou o guia para o comando `python3` no macOS. [Estado da transferência](docs/logs/2026-12-08-prodes-download.md).
