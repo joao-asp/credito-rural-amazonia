@@ -39,6 +39,8 @@ Os dados nesses caminhos ficam fora do Git por padrão. Registre no repositório
 
 ## Reprodução
 
+O [diagnóstico integral do Prodes](docs/profiling/prodes-integral.md) tem um comando próprio para medir discrepâncias entre o GeoTIFF e as tabelas para todos os municípios.
+
 A [pipeline central](pipeline.py) tem um comando para macOS, Linux e Windows. A etapa atual gera a tabela de referência municipal do IBGE. Prodes, Sicor, integração município-ano e cálculo dos indicadores entram no mesmo comando à medida que cada etapa for validada.
 
 Requisitos para esta etapa: Python 3.11 ou superior e `curl` no PATH para o primeiro download. No Windows, use o comando com o inicializador `py`. Execute da raiz do repositório.

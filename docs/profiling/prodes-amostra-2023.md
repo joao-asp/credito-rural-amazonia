@@ -39,3 +39,5 @@ python -m src.exploration.prodes_amostra \
 ```
 
 A saída `data/processed/prodes_amostra_2023.csv` mantém todos os municípios, os valores das duas resoluções, as diferenças, a tolerância e os status. A saída `data/processed/prodes_amostra_2023_discrepancias.csv` contém somente as linhas sinalizadas, ordenadas pela diferença absoluta.
+
+O [diagnóstico integral](prodes-integral.md) permite conferir os três casos sinalizados com o GeoTIFF original e ampliar a checagem aos 772.

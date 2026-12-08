@@ -16,6 +16,8 @@ A [checagem da soma por bioma](profiling/prodes-biomas-2023.md) encontrou, em Ca
 
 Uma [amostra aleatória com o mapa consolidado](profiling/prodes-amostra-2023.md) sinalizou três divergências de incremento em 2023. O resultado serve para triagem. A conferência integral depende do GeoTIFF e da validação de cobertura.
 
+O [diagnóstico integral do Prodes](profiling/prodes-integral.md) permite conferir a grade original na malha de 2022. Os limites de discrepância e cobertura são parâmetros exploratórios.
+
 ## Processamento e fontes
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).

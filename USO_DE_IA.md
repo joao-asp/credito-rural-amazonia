@@ -75,3 +75,7 @@ Codex selecionou três municípios, consultou recortes públicos e mediu a área
 ## 08/12/2026 — Amostra aleatória do Prodes consolidado
 
 Codex implementou o sorteio reproduzível, comparou o mapa com a tabela em duas resoluções e registrou os casos sinalizados e as limitações. A validação definitiva e a escolha metodológica seguem abertas. [Log da sessão](docs/logs/2026-12-08-prodes-amostra.md).
+
+## 08/12/2026 — Script integral de discrepâncias do Prodes
+
+Codex implementou e testou o cruzamento por município e ano com o GeoTIFF e a tabela, conferiu a malha e a legenda oficiais e documentou os limites exploratórios. [Registro da sessão](docs/logs/2026-12-08-prodes-integral.md).

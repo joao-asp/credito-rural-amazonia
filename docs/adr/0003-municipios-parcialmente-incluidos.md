@@ -36,6 +36,7 @@ O [complemento do Sicor](../schemas/sicor.md) permite localizar a operação por
 - [Piloto espacial em Buriti Bravo em 2023](../profiling/prodes-buriti-bravo.md) para conferir o incremento no município inteiro e na parte dentro da Amazônia Legal.
 - [Conferência espacial da soma por bioma](../profiling/prodes-biomas-2023.md) para verificar diferenças entre malhas e a presença de dupla contagem nas amostras.
 - [Amostra aleatória com o mapa consolidado](../profiling/prodes-amostra-2023.md) para priorizar diferenças de incremento que precisam de conferência na malha de 2022.
+- [Diagnóstico integral do Prodes](../profiling/prodes-integral.md), preparado para comparar as duas fontes em toda a lista municipal.
 - [Registro da aprovação e da verificação](../logs/2026-12-07-tratamento-municipios-parciais.md).
 
 ## Consequências e riscos

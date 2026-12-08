@@ -30,3 +30,5 @@
 - A [checagem de 2023 por bioma](../docs/profiling/prodes-biomas-2023.md) encontrou área de interseção zero nas três amostras. Em Cachoeira Grande, a soma tabular de 2,5 km² ficou acima dos 2,0153 km² medidos com a malha IBGE 2022. A checagem com a malha de 2019 explicou 0,3080 km² dessa diferença.
 
 - A [amostra aleatória](../docs/profiling/prodes-amostra-2023.md) comparou 12 municípios sorteados e Buriti Bravo com o mapa consolidado. Três casos sinalizados. O teste integral de incremento aguarda uso local do GeoTIFF. A comparação de área territorial dos 772 segue disponível.
+
+- O [script de comparação integral](../docs/profiling/prodes-integral.md) foi implementado. Foram conferidos 772 códigos na malha oficial, 8.492 pares município–ano das tabelas e a execução de ponta a ponta com raster sintético. A medição integral com o TIFF nacional segue pendente.
