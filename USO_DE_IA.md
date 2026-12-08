@@ -103,3 +103,7 @@ Codex extraiu as camadas públicas de 2020 a 2022, cruzou os contornos municipai
 ## 08/12/2026 — Registro de qualidade dos dados
 
 Codex consolidou evidências, efeitos possíveis e pendências no [registro de qualidade e limitações](docs/limitacoes.md). O documento serve de base para a revisão e a redação final do candidato. [Log](docs/logs/2026-12-08-registro-limitacoes.md).
+
+## 08/12/2026 — Linguagem do registro de limitações
+
+Codex simplificou a redação do [documento](docs/limitacoes.md) a pedido de João, preservando números e referências. [Registro da revisão](docs/logs/2026-12-08-linguagem-limitacoes.md).

@@ -44,3 +44,5 @@
 - O [piloto de exposição de 2023](../docs/profiling/prodes-exposicao-2023.md) classificou as perdas mapeadas de 2020–2022 nos 15 municípios de Roraima. Normandia passou de baixo do limiar de 1 km² para exposto com a inclusão de vegetação não florestal. A vinculação ao crédito e a investigação da cobertura municipal seguem abertas.
 
 - O [Registro de qualidade dos dados e limitações da análise](../docs/limitacoes.md) foi consolidado a partir das investigações. Reúne evidências, possíveis efeitos e verificações pendentes, incluindo perdas ainda sem quantificação.
+
+- O [registro de limitações](../docs/limitacoes.md) foi reescrito em linguagem acessível, com exemplos e explicação do efeito de cada problema.
