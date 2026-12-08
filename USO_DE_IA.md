@@ -99,3 +99,7 @@ Codex integrou downloads verificados do IBGE e do Prodes à pipeline, preparou o
 ## 08/12/2026 — Piloto de exposição de 2023
 
 Codex extraiu as camadas públicas de 2020 a 2022, cruzou os contornos municipais e testou a classificação com e sem o componente não florestal. A escolha da regra definitiva segue para revisão humana. [Registro](docs/logs/2026-12-08-prodes-exposicao.md).
+
+## 08/12/2026 — Registro de qualidade dos dados
+
+Codex consolidou evidências, efeitos possíveis e pendências no [registro de qualidade e limitações](docs/limitacoes.md). O documento serve de base para a revisão e a redação final do candidato. [Log](docs/logs/2026-12-08-registro-limitacoes.md).

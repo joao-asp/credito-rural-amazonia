@@ -1,0 +1,5 @@
+# 08/12/2026 — Registro de qualidade dos dados e limitações da análise
+
+Consolidamos o [registro](../limitacoes.md) com as evidências existentes do [Sicor](../profiling/sicor.md), do [Prodes](../profiling/prodes-integral.md), do [piloto de exposição](../profiling/prodes-exposicao-2023.md) e da [decisão territorial](../adr/0003-municipios-parcialmente-incluidos.md). Cada ponto descreve a evidência, seu possível efeito na análise e a checagem ou tratamento pendente.
+
+Atualizamos o [README](../../README.md), a [metodologia](../metodologia.md), o [protocolo dos agentes](../../AGENTS.md), [STATE](../../.agents/STATE.md), [TASKS](../../.agents/TASKS.md), [HANDOFF](../../.agents/HANDOFF.md) e o [uso de IA](../../USO_DE_IA.md). Verificamos os caminhos e as âncoras dos links novos e executamos `git diff --check`. A alteração é documental. Os resultados de execução já registrados sustentam as informações consolidadas. A quantificação das perdas na junção e a revisão final do candidato seguem pendentes.

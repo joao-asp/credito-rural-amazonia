@@ -62,4 +62,4 @@ A ordem prevista é inventariar as fontes, inspecionar amostras, fazer profiling
 | `references/`, `data/` | Enunciado local, dados locais e futuras amostras. |
 | `sql/`, `src/`, `tests/`, `app/` | Consultas, código de dados, testes e painel. |
 
-Consulte a [metodologia e as decisões do case](docs/metodologia.md) para navegar das escolhas às evidências e aos scripts. Próximo passo em [.agents/HANDOFF.md](.agents/HANDOFF.md).
+Consulte a [metodologia e as decisões do case](docs/metodologia.md) e o [Registro de qualidade dos dados e limitações da análise](docs/limitacoes.md) para chegar às evidências e às verificações pendentes. Próximo passo em [.agents/HANDOFF.md](.agents/HANDOFF.md).

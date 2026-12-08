@@ -71,3 +71,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Aquisição e teste leve do Prodes implementados.** O [guia de ETL](../docs/etl.md) cobre os comandos e as dependências. Sicor, escolha de fonte e regra de exposição seguem como tarefas próprias.
 
 - **Prodes, piloto de classificação de exposição concluído em Roraima.** [Resultados e regra provisória](../docs/profiling/prodes-exposicao-2023.md). Pendente verificar a cobertura por município, comparar com o crédito de 2023 e aprovar a regra definitiva.
+
+- **Registro de qualidade, consolidado como documento de trabalho.** Atualizar as [limitações e os efeitos](../docs/limitacoes.md) a cada investigação. Na revisão final de T09, quantificar o impacto sobre cobertura e exposição e validar a redação com João.

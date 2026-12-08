@@ -39,3 +39,5 @@ A [investigação dos três maiores desvios](../docs/profiling/prodes-roraima.md
 Para reproduzir a aquisição do IBGE e Prodes, use o [guia de ETL](../docs/etl.md). O modo tabular é leve, e o integral reaproveita o GeoTIFF local. A próxima etapa de integração analítica exige decidir a regra de exposição e a extração do Sicor.
 
 O [piloto de exposição](../docs/profiling/prodes-exposicao-2023.md) está disponível para Roraima. Para a primeira junção, obtenha o crédito de 2023 por código municipal e reconciliado com a fonte. Meça a variação associada a Normandia no piloto antes de expandir a regra e tratar a cobertura histórica.
+
+Ao validar a junção com o Sicor, atualize o [registro de qualidade](../docs/limitacoes.md#crédito-e-junções) com a parcela em reais e contratos sem localização e com os efeitos sobre a exposição. Use esse registro para selecionar as limitações da nota analítica e da apresentação.

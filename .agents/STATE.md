@@ -42,3 +42,5 @@
 - A [pipeline de ETL](../docs/etl.md) automatiza a aquisição do IBGE e do Prodes, produz a tabela tabular com 9.911 linhas e integra o diagnóstico espacial. O teste leve foi reproduzido de uma pasta vazia e offline, e o piloto espacial reproduziu Buriti Bravo no macOS. O container Linux ARM64 reproduziu os dois CSVs tabulares e a linha de Buriti Bravo.
 
 - O [piloto de exposição de 2023](../docs/profiling/prodes-exposicao-2023.md) classificou as perdas mapeadas de 2020–2022 nos 15 municípios de Roraima. Normandia passou de baixo do limiar de 1 km² para exposto com a inclusão de vegetação não florestal. A vinculação ao crédito e a investigação da cobertura municipal seguem abertas.
+
+- O [Registro de qualidade dos dados e limitações da análise](../docs/limitacoes.md) foi consolidado a partir das investigações. Reúne evidências, possíveis efeitos e verificações pendentes, incluindo perdas ainda sem quantificação.

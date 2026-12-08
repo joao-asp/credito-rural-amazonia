@@ -37,4 +37,4 @@ O [piloto de exposição de 2023 em Roraima](profiling/prodes-exposicao-2023.md)
 - **Indicador.** A proposta a avaliar é relacionar o valor contratado em municípios classificados como expostos ao valor contratado no universo elegível para cada recorte. Documentar numerador, denominador, peso da cobertura desconhecida e tratamento de denominadores nulos. As regras dependem da investigação e da revisão humana.
 - **Comparabilidade.** Confrontar com os 36% da CPI para crédito subsidiado entre 2020 e 2024 com CAR identificado, medido por imóvel. Explicitar universo, período, unidade espacial, janela e definição de desmatamento e efeito da agregação municipal sobre a interpretação.
 
-Registre as escolhas aprovadas em ADRs com evidência e links para suas verificações. O [dicionário](dicionario.md) consolida as definições operacionais após a aprovação.
+Registre as escolhas aprovadas em ADRs com evidência e links para suas verificações. Atualize o [Registro de qualidade dos dados e limitações da análise](limitacoes.md) com os efeitos observados e as verificações pendentes. O [dicionário](dicionario.md) consolida as definições operacionais após a aprovação.

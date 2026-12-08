@@ -40,6 +40,7 @@ Siga o [protocolo de investigação](docs/fontes.md#protocolo-de-investigação)
 - Atualize `.agents/STATE.md` com o estado verificado e `.agents/TASKS.md` com o andamento das tarefas concluídas, pendentes e bloqueadas.
 - Atualize `.agents/HANDOFF.md` com o próximo passo executável, suas dependências e os pontos de atenção.
 - Registre a sessão em `docs/logs/`. Inclua data real, escopo, arquivos modificados, comandos executados, resultados de testes, fontes ou dados acessados e decisões que dependem de aprovação.
+- Atualize o [Registro de qualidade dos dados e limitações da análise](docs/limitacoes.md) quando identificar ou medir perdas de informação, inconsistências ou dificuldades que afetem o resultado ou sua reprodução. Registre evidência, abrangência, efeito e tratamento pendente.
 - Atualize `USO_DE_IA.md` com as contribuições relevantes e a revisão humana disponível.
 - Depois das atualizações e verificações, crie o commit semântico da tarefa.
 - Apresente para revisão humana um resumo técnico com as evidências principais, as alterações e as decisões abertas.
