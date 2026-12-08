@@ -82,4 +82,4 @@ Codex implementou e testou o cruzamento por município e ano com o GeoTIFF e a t
 
 ## 08/12/2026 — Download do GeoTIFF oficial
 
-Codex iniciou a transferência retomável, conferiu a configuração de extração e atualizou o guia para o comando `python3` no macOS. [Estado da transferência](docs/logs/2026-12-08-prodes-download.md).
+Codex retomou e completou a transferência, extraiu e verificou a leitura do GeoTIFF e atualizou o guia para o comando `python3` no macOS. [Estado da transferência](docs/logs/2026-12-08-prodes-download.md).

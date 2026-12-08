@@ -62,4 +62,4 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 
 - **Prodes, script integral implementado e testado.** O [comando](../docs/profiling/prodes-integral.md#execução) exporta todos os resultados, discrepâncias e pendências. Falta executar com o mosaico nacional e revisar Buriti Bravo e os três casos da amostra.
 
-- **Prodes, transferência do arquivo nacional iniciada.** A [execução](../docs/logs/2026-12-08-prodes-download.md) usa o ZIP oficial. O piloto de quatro municípios segue pendente até a extração e a conferência do TIFF.
+- **Prodes, transferência do arquivo nacional concluída.** A [execução](../docs/logs/2026-12-08-prodes-download.md) confirmou o tamanho do ZIP, extraiu o GeoTIFF e leu um pixel. O piloto de quatro municípios pode usar o arquivo oficial.

@@ -33,4 +33,4 @@
 
 - O [script de comparação integral](../docs/profiling/prodes-integral.md) foi implementado. Foram conferidos 772 códigos na malha oficial, 8.492 pares município–ano das tabelas e a execução de ponta a ponta com raster sintético. A medição integral com o TIFF nacional segue pendente.
 
-- O [download retomável do GeoTIFF nacional](../docs/logs/2026-12-08-prodes-download.md) foi iniciado com `curl`. Na última verificação desta sessão, o ZIP ainda era parcial. A rotina confere tamanho, extrai e abre o TIFF quando a transferência termina.
+- O [download retomável do GeoTIFF nacional](../docs/logs/2026-12-08-prodes-download.md) foi iniciado com `curl`. O ZIP foi retomado e concluído. O GeoTIFF foi extraído e aberto com sucesso.

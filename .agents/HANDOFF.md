@@ -30,4 +30,4 @@ A [amostra com o mapa consolidado](../docs/profiling/prodes-amostra-2023.md) já
 
 Use o [script integral](../docs/profiling/prodes-integral.md#execução) quando o GeoTIFF estiver disponível. A malha oficial e a legenda já foram conferidas. Comece pelo comando dos quatro municípios, registre a edição e as diferenças em relação à amostra e rode os 772 após validar os controles.
 
-Antes de rodar o piloto, confira se `data/raw/prodes/brasil/prodes_brasil_2025_v20261020.tif` existe. Se só houver `.zip.part` e o processo anterior tiver terminado, retome pelos [comandos documentados](../docs/profiling/prodes-integral.md#execução).
+O GeoTIFF oficial já está em `data/raw/prodes/brasil/prodes_brasil_2025_v20261020.tif`. O próximo passo é rodar o [piloto de quatro municípios](../docs/profiling/prodes-integral.md#execução) sobre esse arquivo.
