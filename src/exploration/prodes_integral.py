@@ -22,7 +22,7 @@ from rasterio.windows import Window
 from shapely import STRtree, get_parts, make_valid, prepare, total_bounds, transform
 from shapely.geometry import box, shape
 
-from pipeline import write_atomic
+from src.aquisicao import write_atomic
 from src.exploration.prodes_digital import BIOMAS
 
 ALTURA_FAIXA = 128
@@ -284,7 +284,7 @@ def executar(args):
     print(dict(Counter(linha[-1] for linha in resultados)))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--referencia", type=Path, default=DADOS / "processed/municipios_amazonia_legal.csv",
                         help="CSV com os códigos do recorte.")
@@ -303,7 +303,7 @@ def main():
     parser.add_argument("--limite-km2", type=float, default=0.1)
     parser.add_argument("--limite-pct", type=float, default=10.0)
     parser.add_argument("--cobertura-min-pct", type=float, default=99.0)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if (any(not math.isfinite(v) or v < 0 for v in (args.limite_km2, args.limite_pct))
             or not 0 <= args.cobertura_min_pct <= 100):
         parser.error("Os limites devem ser finitos e não negativos. Cobertura deve estar entre 0 e 100.")

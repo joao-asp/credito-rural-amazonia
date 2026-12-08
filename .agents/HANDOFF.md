@@ -35,3 +35,5 @@ O GeoTIFF oficial já está em `data/raw/prodes/brasil/prodes_brasil_2025_v20261
 O [diagnóstico real de 2023](../docs/profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) está pronto. Comece por Bonfim, Boa Vista e Alto Alegre ao comparar classes, datas e versões. Confira as 19 pendências de cobertura antes da escolha da fonte. Os CSVs locais estão em `data/processed/prodes_integral/`.
 
 A [investigação dos três maiores desvios](../docs/profiling/prodes-roraima.md) já separou floresta e vegetação não florestal. Para propor a fonte e a definição de exposição, avalie a comparabilidade anual de 2013–2023, em especial o mapeamento não florestal até 2018. Os demais desvios e as pendências de cobertura seguem em aberto.
+
+Para reproduzir a aquisição do IBGE e Prodes, use o [guia de ETL](../docs/etl.md). O modo tabular é leve, e o integral reaproveita o GeoTIFF local. A próxima etapa de integração analítica exige decidir a regra de exposição e a extração do Sicor.

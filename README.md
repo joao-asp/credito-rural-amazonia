@@ -35,31 +35,23 @@ O acesso depende da fonte. A primeira aquisição a testar é a exportação CSV
 | `data/samples/<fonte>/` | Recortes pequenos para inspeção e testes exploratórios. |
 | `data/processed/` | Arquivos gerados pelo código, incluindo a base município-ano. |
 
-Os dados nesses caminhos ficam fora do Git por padrão. Registre no repositório os scripts, consultas e metadados para refazer a aquisição, como URL ou tabela, versão, filtros e data. O [backlog](.agents/TASKS.md#próximas-entregas) agenda Docker para quando a primeira extração local tiver um comando e dependências conhecidos. A necessidade de computação remota será avaliada com volume e tempos medidos. [Proposta de processamento](docs/adr/0001-processamento-local-e-remoto.md).
+Os dados nesses caminhos ficam fora do Git por padrão. Registre no repositório os scripts, consultas e metadados para refazer a aquisição, como URL ou tabela, versão, filtros e data. O [guia de ETL](docs/etl.md#execução-em-uma-máquina-na-nuvem) descreve a execução opcional em Docker. A necessidade de computação remota será avaliada com volume e tempos medidos. [Proposta de processamento](docs/adr/0001-processamento-local-e-remoto.md).
 
 ## Reprodução
 
-O [diagnóstico integral do Prodes](docs/profiling/prodes-integral.md) tem um comando próprio para medir discrepâncias entre o GeoTIFF e as tabelas para todos os municípios.
+Para testar em um clone sem dados, rode da raiz:
 
-A [pipeline central](pipeline.py) tem um comando para macOS, Linux e Windows. A etapa atual gera a tabela de referência municipal do IBGE. Prodes, Sicor, integração município-ano e cálculo dos indicadores entram no mesmo comando à medida que cada etapa for validada.
-
-Requisitos para esta etapa: Python 3.11 ou superior e `curl` no PATH para o primeiro download. No Windows, use o comando com o inicializador `py`. Execute da raiz do repositório.
-
-```text
-python3 pipeline.py
+```sh
+python3 pipeline.py --etapa prodes-tabular
 ```
 
-```text
-py -3 pipeline.py
-```
+No Windows, use `py -3 pipeline.py --etapa prodes-tabular`. São cerca de 1,34 MB de fontes públicas. A [pipeline central](pipeline.py) gera a referência dos 772 municípios e a tabela de incrementos do Prodes Digital por município, bioma e ano. O comando `python3 pipeline.py` continua disponível para gerar só a referência do IBGE.
 
-A execução baixa a [planilha oficial do IBGE de 2022](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2022/Municipios_da_Amazonia_Legal_2022.ods) para `data/raw/ibge/` e verifica seu SHA-256. Nas próximas execuções, a mesma planilha local é reutilizada. O arquivo pode ser colocado nessa pasta manualmente para execução offline. Use `--dados` para escolher outra pasta de trabalho.
-
-A saída `data/processed/municipios_amazonia_legal.csv` contém código IBGE, município, UF e indicador de inclusão parcial (1 para parcial, 0 para integral). Use o CSV para conferência em planilha. Ele serve de referência para o mapa na etapa do painel. [Decisão da lista municipal](docs/adr/0002-lista-municipal-amazonia-legal.md) · [Verificações da pipeline](docs/logs/2026-12-07-pipeline-municipal.md).
+O [guia de ETL](docs/etl.md) explica como trabalhar offline, baixar o GeoTIFF sob demanda e executar o mesmo código em Docker. O [diagnóstico integral do Prodes](docs/profiling/prodes-integral.md) explica as saídas espaciais e as limitações.
 
 ## Estado e execução
 
-O repositório contém a estrutura, documentação, backlog e a etapa municipal da pipeline. A base analítica, os indicadores e o painel aguardam a integração com o Prodes e o Sicor.
+O repositório contém a estrutura, documentação, backlog e as etapas de aquisição e diagnóstico do IBGE e do Prodes. A base analítica, os indicadores e o painel aguardam a integração com o Prodes e o Sicor.
 
 A ordem prevista é inventariar as fontes, inspecionar amostras, fazer profiling, aprovar as decisões metodológicas, construir a base, calcular os resultados, publicar o painel e preparar a apresentação.
 

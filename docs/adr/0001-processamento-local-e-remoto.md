@@ -35,6 +35,8 @@ O PDF admite originais e tratadas. Os [catálogos consultados](../fontes.md) con
 
 Em 07/12/2026, a [investigação do Sicor](../logs/2026-12-07-sicor.md) registrou tamanhos e amostras do BCB. A [triagem das fontes](../logs/2026-12-07-triagem-fontes.md) localizou as opções de extração. O [diagnóstico do Sicor](../profiling/sicor.md) liga essas evidências ao [script amostral](../../src/exploration/sicor_amostras.py) e à [consulta de cobertura municipal](../../sql/exploration/sicor_cobertura_municipal.sql), que aguarda execução.
 
+A [pipeline de aquisição e diagnóstico](../etl.md) mantém os dados em um diretório de trabalho e oferece uma execução tabular leve e outra espacial. O container pode ler um disco local ou remoto sem exigir uma integração com um provedor. A divisão de processamento das fontes de crédito segue em avaliação.
+
 ## Consequências e riscos
 
 A opção híbrida pode exigir compatibilidade entre ambientes e versões, além de controle de custo remoto. Uma agregação prematura pode perder dimensões, ocultar duplicidades ou causar divergência monetária. Preserve o SQL e as versões e valide o recorte antes de reduzir o grão.

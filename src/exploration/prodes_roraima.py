@@ -13,7 +13,7 @@ from pyproj import CRS, Transformer
 from shapely import make_valid, total_bounds, transform, union_all
 from shapely.geometry import box, shape
 
-from pipeline import write_atomic
+from src.aquisicao import write_atomic
 from src.exploration.prodes_integral import (
     ler_legenda, ler_malha, ler_tabela, medir_municipios, pesos_por_linha,
 )

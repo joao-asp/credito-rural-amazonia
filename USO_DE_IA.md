@@ -91,3 +91,7 @@ Codex executou os quatro controles e mediu os 772 municípios com o GeoTIFF ofic
 ## 08/12/2026 — Discrepâncias do Prodes em Roraima
 
 Codex mediu a coincidência do raster com as camadas florestais, não florestais e de polígonos pequenos e testou a malha municipal de 2019. Consultou a documentação histórica do INPE e registrou a diferença de frequência da série. [Registro da investigação](docs/logs/2026-12-08-prodes-roraima.md).
+
+## 08/12/2026 — Extração reproduzível e container
+
+Codex integrou downloads verificados do IBGE e do Prodes à pipeline, preparou o ambiente portátil e testou as entradas de uma pasta vazia e offline. A seleção de fontes e a definição analítica continuam em revisão. [Registro da sessão](docs/logs/2026-12-08-etl.md).

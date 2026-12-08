@@ -38,3 +38,5 @@
 - A [execução integral do Prodes em 2023](../docs/profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) mediu os 772 municípios com o GeoTIFF oficial. Foram 626 dentro da tolerância, 127 com discrepância e 19 com pendência de cobertura. A seleção da fonte e a revisão de 2013–2023 seguem abertas.
 
 - A [investigação de Roraima](../docs/profiling/prodes-roraima.md) mostrou que os pixels sobre a camada não florestal explicam pelo menos 99,46% da diferença nos três maiores desvios de 2023. A malha de 2019 alterou cada medida em menos de 0,005 km². A frequência histórica e os demais casos ainda exigem avaliação.
+
+- A [pipeline de ETL](../docs/etl.md) automatiza a aquisição do IBGE e do Prodes, produz a tabela tabular com 9.911 linhas e integra o diagnóstico espacial. O teste leve foi reproduzido de uma pasta vazia e offline, e o piloto espacial reproduziu Buriti Bravo no macOS. O container Linux ARM64 reproduziu os dois CSVs tabulares e a linha de Buriti Bravo.

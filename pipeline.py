@@ -2,54 +2,22 @@
 
 import argparse
 import csv
-from decimal import Decimal
-from hashlib import sha256
+from decimal import Decimal, InvalidOperation
 from io import StringIO
 from pathlib import Path
-import shutil
 import subprocess
-from tempfile import TemporaryDirectory
+from zipfile import BadZipFile
 
-from src.exploration.ibge_municipios import municipal_codes, ods_rows
-
-
-IBGE_FILE = "Municipios_da_Amazonia_Legal_2022.ods"
-IBGE_URL = (
-    "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/"
-    f"amazonia_legal/2022/{IBGE_FILE}"
+from src.aquisicao import (
+    IBGE, IBGE_FILE, baixar, preparar_espacial, preparar_tabelas_prodes, write_atomic,
 )
-IBGE_SHA256 = "700d24accfa5839073ef124a6c328b874d8ee7688de41bc32b80109cb171f3a7"
+from src.exploration.ibge_municipios import municipal_codes, ods_rows
+from src.exploration.prodes_digital import BIOMAS, INCREMENTOS
 
 
-def write_atomic(path, content):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=path.parent) as temporary:
-        pending = Path(temporary) / path.name
-        pending.write_bytes(content)
-        pending.replace(path)
-
-
-def read_ibge(path):
-    cached = path.is_file()
-    if cached:
-        data = path.read_bytes()
-    else:
-        curl = shutil.which("curl")
-        if curl is None:
-            raise ValueError(f"Instale o curl ou disponibilize a planilha em {path}.")
-        data = subprocess.check_output(
-            [
-                curl, "--fail", "--location", "--silent", "--show-error",
-                "--max-time", "30", "--max-filesize", "150000", IBGE_URL,
-            ]
-        )
-
-    if sha256(data).hexdigest() != IBGE_SHA256:
-        raise ValueError("A planilha do IBGE diverge da edição de 2022 verificada.")
-
-    if not cached:
-        write_atomic(path, data)
-    return data
+def read_ibge(path, offline=False):
+    baixar(path, IBGE, offline)
+    return path.read_bytes()
 
 
 def build_municipalities(data):
@@ -77,24 +45,97 @@ def build_municipalities(data):
     return sorted(records)
 
 
+def gravar_csv(caminho, colunas, linhas):
+    content = StringIO(newline="")
+    writer = csv.writer(content, lineterminator="\n")
+    writer.writerow(colunas)
+    writer.writerows(linhas)
+    write_atomic(caminho, content.getvalue().encode("utf-8"))
+
+
+def normalizar_prodes(diretorio, municipios):
+    linhas = []
+    for bioma in BIOMAS:
+        codigos = set()
+        with (diretorio / f"{bioma}.csv").open(encoding="utf-8-sig", newline="") as entrada:
+            leitor = csv.DictReader(entrada)
+            if not {"CodIbge", *INCREMENTOS} <= set(leitor.fieldnames or []):
+                raise ValueError(f"Campos obrigatórios ausentes em {bioma}.csv")
+            for linha in leitor:
+                codigo = linha["CodIbge"].strip()
+                if codigo not in municipios:
+                    continue
+                if codigo in codigos:
+                    raise ValueError(f"Código repetido em {bioma}.csv: {codigo}")
+                codigos.add(codigo)
+                for coluna in INCREMENTOS:
+                    texto = (linha[coluna] or "").strip()
+                    area = Decimal(texto) if texto else None
+                    if area is not None and (not area.is_finite() or area < 0):
+                        raise ValueError(f"Incremento inválido: {codigo}, {bioma}, {coluna}")
+                    linhas.append((codigo, int(coluna.removeprefix("incremento")), bioma, area))
+    cobertura = {linha[0] for linha in linhas}
+    if cobertura != municipios:
+        raise ValueError(f"Códigos do IBGE ausentes nas tabelas do Prodes: {sorted(municipios - cobertura)}")
+    return sorted(linhas)
+
+
+def executar(args):
+    brutos = args.dados / "raw"
+    processados = args.dados / "processed"
+    dados_ibge = read_ibge(brutos / "ibge" / IBGE_FILE, args.offline)
+    tabelas = brutos / "prodes/2023"
+    if args.etapa != "ibge":
+        preparar_tabelas_prodes(tabelas, args.offline)
+    if args.etapa == "prodes-integral":
+        malha, raster, legenda = preparar_espacial(brutos, args.offline, args.baixar_raster)
+    if args.somente_extrair:
+        print(f"Entradas verificadas em {brutos}")
+        return
+
+    municipios = build_municipalities(dados_ibge)
+    referencia = processados / "municipios_amazonia_legal.csv"
+    gravar_csv(referencia, ("id_municipio", "municipio", "uf", "inclusao_parcial"), municipios)
+    print(f"{len(municipios)} municípios gravados em {referencia}", flush=True)
+
+    if args.etapa in ("prodes-tabular", "prodes-integral"):
+        linhas = normalizar_prodes(tabelas, {linha[0] for linha in municipios})
+        saida = processados / "prodes_digital_municipio_bioma_ano.csv"
+        gravar_csv(saida, ("id_municipio", "ano", "bioma", "incremento_km2"), linhas)
+        print(f"{len(linhas)} linhas município–bioma–ano gravadas em {saida}", flush=True)
+
+    if args.etapa == "prodes-integral":
+        from src.exploration.prodes_integral import main as comparar
+
+        comando = [
+            "--referencia", str(referencia), "--malha", str(malha), "--raster", str(raster),
+            "--legenda", str(legenda), "--tabelas", str(tabelas),
+            "--saida", str(processados / ("prodes_integral_piloto_etl" if args.municipio else "prodes_integral")),
+        ]
+        if args.municipio:
+            comando.extend(("--municipio", *args.municipio))
+        comparar(comando)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--dados", type=Path, default=Path(__file__).resolve().parent / "data",
-                     help="Pasta de fontes e resultados (padrão: data/ na raiz do repositório).")
+                     help="Pasta de fontes e resultados (padrão: data/).")
+    cli.add_argument("--etapa", choices=("ibge", "prodes-tabular", "prodes-integral"), default="ibge")
+    cli.add_argument("--offline", action="store_true", help="Usa apenas arquivos já baixados.")
+    cli.add_argument("--somente-extrair", action="store_true", help="Prepara as entradas sem calcular os CSVs.")
+    cli.add_argument("--baixar-raster", action="store_true", help="Autoriza o download do ZIP de 2,03 GB.")
+    cli.add_argument("--municipio", nargs="+", help="Códigos IBGE para testar o Prodes integral em um recorte.")
     args = cli.parse_args()
+    if args.etapa != "prodes-integral" and (args.baixar_raster or args.municipio):
+        cli.error("--baixar-raster e --municipio se aplicam a --etapa prodes-integral.")
+    if args.offline and args.baixar_raster:
+        cli.error("Escolha --offline ou --baixar-raster.")
 
     try:
-        source = args.dados / "raw" / "ibge" / IBGE_FILE
-        records = build_municipalities(read_ibge(source))
-        target = args.dados / "processed" / "municipios_amazonia_legal.csv"
-        content = StringIO(newline="")
-        writer = csv.writer(content, lineterminator="\n")
-        writer.writerow(("id_municipio", "municipio", "uf", "inclusao_parcial"))
-        writer.writerows(records)
-        write_atomic(target, content.getvalue().encode("utf-8"))
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        cli.exit(1, f"Erro na etapa municipal: {error}\n")
-    print(f"{len(records)} municípios gravados em {target}")
+        executar(args)
+    except (OSError, ValueError, ImportError, InvalidOperation, BadZipFile, subprocess.CalledProcessError) as error:
+        cli.exit(1, f"Erro na etapa {args.etapa}: {error}\n")
 
 
 if __name__ == "__main__":

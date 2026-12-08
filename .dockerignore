@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!pipeline.py
+!requirements-prodes.txt
+!src/
+!src/**
+src/**/__pycache__/

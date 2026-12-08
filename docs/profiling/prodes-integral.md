@@ -49,6 +49,8 @@ python3 -m src.exploration.prodes_integral --anos 2013 2014 2015 2016 2017 2018 
 
 O comando aceita caminhos alternativos por `--referencia`, `--malha`, `--raster`, `--legenda`, `--tabelas` e `--saida`. Consulte `--help`.
 
+Para automatizar aquisição e diagnóstico em um só comando, use a [etapa integral da pipeline](../etl.md#diagnóstico-integral-de-2023).
+
 ## Como ler o resultado
 
 O script varre faixas do TIFF e atribui a área dos pixels pelo centro dentro do contorno municipal, com pesos de área em EPSG:6933. Lê a classe anual `dAAAA` da legenda do arquivo e mantém a comparação com o Prodes Digital como referência. A legenda oficial da edição registra `d2023 = 23`. Resíduos `rAAAA` ficam fora do incremento. A atribuição nos limites segue a resolução nativa.

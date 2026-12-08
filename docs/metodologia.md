@@ -24,6 +24,8 @@ A [investigação de Roraima](profiling/prodes-roraima.md) mostrou que a perda d
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).
 
+O [guia de ETL](etl.md) descreve a aquisição verificável e a execução portátil do diagnóstico do Prodes, preservando a granularidade das tabelas candidatas.
+
 ## Pontos a validar e aprovar
 
 - **Território.** Verificar se o produto do Prodes e a agregação por bioma cobrem o município inteiro, conforme o [recorte aprovado](#tratamento-dos-municípios-parcialmente-incluídos). Distinguir Amazônia Legal e bioma Amazônia.

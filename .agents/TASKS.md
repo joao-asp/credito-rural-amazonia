@@ -27,7 +27,7 @@ A confirmação do cadastro do projeto BigQuery, da franquia disponível e do or
 | Preparar a referência municipal de 2022 | P0 | Concluída | A tabela de referência tem código IBGE único, nome, UF e indicador de inclusão parcial para os 772 municípios do [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). Gerada pela [pipeline](../pipeline.py). |
 | Medir localização municipal no Sicor em 2023 | P0 | Pendente de acesso | Estão documentados valor e referências com código municipal único, sem código e com códigos ambíguos. Ver [consulta de cobertura](../sql/exploration/sicor_cobertura_municipal.sql) e [controles de acesso e custo](../docs/fontes.md#controles-operacionais). |
 | Gerar o primeiro arquivo município-ano | P0 | Depende das três tarefas anteriores | A prova de 2023 tem checagens de cobertura, unicidade e preservação do valor. Os dados preservam código IBGE, ano e os recortes exigidos. As medidas têm fonte, unidade e regra de agregação documentadas. A distinção entre zero e ausência está explícita. |
-| Empacotar a extração em Docker | P1 | Após um comando local reproduzível | O mesmo comando funciona em uma imagem ARM64 com dependências fixas e grava resultados no diretório de dados montado. |
+| Empacotar a extração em Docker | P1 | Concluída para o Prodes | Teste leve de pasta vazia, offline e piloto espacial validados em Linux ARM64, com os dados gravados em diretório montado. [Guia](../docs/etl.md#execução-em-uma-máquina-na-nuvem). |
 | Vincular o quadro do GitHub Projects | P1 | Pendente de identificar o quadro | O quadro confirmado aponta para este repositório e os cartões espelham as prioridades e têm links para a evidência. O quadro serve para acompanhar o fluxo e o backlog versionado reúne os critérios. |
 
 O mapa será implementado como parte de **T07**, após a validação dos dados. Os campos necessários à visualização entram nos critérios da primeira base. [Painel e mapa](../README.md#painel-e-mapa).
@@ -67,3 +67,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, diagnóstico integral de 2023 concluído.** As [três planilhas](../docs/profiling/prodes-integral.md#como-ler-o-resultado) incluem 772 resultados, 127 divergências e 19 pendências. Para concluir a validação metodológica, verificar os grandes desvios em Roraima, as pendências de cobertura e a série histórica.
 
 - **Prodes, explicação dos três maiores desvios documentada.** As [medidas por camada](../docs/profiling/prodes-roraima.md) sustentam um diagnóstico para Bonfim, Boa Vista e Alto Alegre. A decisão sobre a inclusão de vegetação não florestal na série exige tratar os anos com mapeamento bienal e revisar outros casos.
+
+- **Aquisição e teste leve do Prodes implementados.** O [guia de ETL](../docs/etl.md) cobre os comandos e as dependências. Sicor, escolha de fonte e regra de exposição seguem como tarefas próprias.
