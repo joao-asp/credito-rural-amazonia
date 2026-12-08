@@ -54,3 +54,5 @@ python3 -m src.exploration.prodes_perimetro data/raw/prodes/2023 data/raw/ibge/M
 O [script](../../src/exploration/prodes_perimetro.py) gera um CSV com 772 linhas, da maior para a menor diferença absoluta frente ao IBGE 2022. Filtre por `revisar_acima_de_5pct_2022 = 1` para ver os 39 casos prioritários ou por `revisar_acima_de_10pct_ambas = 1` para ver os quatro acima de 10% frente a ambas as edições. A coluna `inclusao_parcial` isola os 21 casos territoriais. [Registro da sessão](../logs/2026-12-07-prodes-perimetro.md).
 
 O [piloto espacial de Buriti Bravo](prodes-buriti-bravo.md) reproduziu o valor tabular do Cerrado para o município inteiro em 2023. O teste ainda precisa ser estendido a municípios com múltiplos biomas e aos casos de discrepância persistente.
+
+A [checagem da soma por bioma](prodes-biomas-2023.md) verificou a sobreposição em três municípios e comparou a área desmatada com as malhas de Cachoeira Grande de 2019 e de 2022.

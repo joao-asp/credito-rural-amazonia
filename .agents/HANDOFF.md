@@ -1,4 +1,4 @@
-# Próximo passo em 07/12/2026
+# Próximo passo em 08/12/2026
 
 Leia a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md), o [inventário](../docs/schemas/sicor.md) e o [diagnóstico amostral do Sicor](../docs/profiling/sicor.md).
 
@@ -23,3 +23,5 @@ Para o Prodes, parta dos [CSVs do Prodes Digital](../docs/profiling/prodes-digit
 Na [verificação de perímetro](../docs/profiling/prodes-perimetro.md), confira primeiro os quatro municípios com maior discrepância persistente e os 21 parciais. Identifique a malha e as sobreposições do produto antes de somar os incrementos por bioma.
 
 O [piloto de Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md#reprodução) mostrou como medir incrementos no território inteiro e na parte interna com uma consulta pública e pequena. Replique o método em Lago do Junco e em um caso com múltiplos biomas. Para o segundo caso, compare soma das partes com área da união para investigar dupla contagem.
+
+A [checagem de 2023](../docs/profiling/prodes-biomas-2023.md) mostrou que usar os mesmos polígonos com duas malhas muda o resultado em Cachoeira Grande. Antes de integrar à pipeline, compare o recorte vetorial com uma extração do produto consolidado Prodes Brasil, verifique cobertura e anos da série e estime o volume. Se a rota consolidada não estiver acessível, faça o piloto vetorial de 2023 com a malha de 2022, uma regra de cobertura e união de geometrias, para avaliar com João.

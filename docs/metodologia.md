@@ -12,6 +12,8 @@ A análise principal usa crédito e desmatamento do município inteiro nos 772 m
 
 Em Buriti Bravo, o cruzamento espacial reproduziu o valor do Prodes Digital para o município inteiro em 2023. O piloto orienta a validação dos outros municípios e das combinações de biomas. [Resultado e reprodução](profiling/prodes-buriti-bravo.md).
 
+A [checagem da soma por bioma](profiling/prodes-biomas-2023.md) encontrou, em Cachoeira Grande, um total tabular acima da área medida com a malha de 2022. A adoção de uma fonte para a base ainda depende de verificar o recorte e a série histórica.
+
 ## Processamento e fontes
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).

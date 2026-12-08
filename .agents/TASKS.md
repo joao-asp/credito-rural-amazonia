@@ -55,3 +55,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, triagem territorial concluída.** A [lista de discrepâncias](../docs/profiling/prodes-perimetro.md#casos-prioritários) orienta a validação do produto e da agregação antes da junção. A validação dos incrementos segue aberta.
 
 - **Prodes, piloto em um município parcial concluído.** O [cruzamento em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) resolveu o caso local. Para concluir o cartão de 2023, testar um município com múltiplos biomas e os casos de discrepância persistente.
+
+- **Prodes, checagem de biomas em 2023 concluída nas três amostras.** O [diagnóstico](../docs/profiling/prodes-biomas-2023.md) identificou diferença entre a soma tabular e a malha de referência. O cartão de 2023 passa a priorizar uma rota espacial com cobertura verificada e teste de viabilidade para 2013–2023.

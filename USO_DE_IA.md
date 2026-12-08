@@ -67,3 +67,7 @@ Codex consultou a documentação oficial e conferiu as áreas dos 772 códigos e
 ## 07/12/2026 — Prodes em Buriti Bravo
 
 Codex consultou as fontes oficiais, executou e documentou um cruzamento espacial com dados de 2023 entre o INPE e o IBGE. O resultado local e a proposta de ampliar a validação estão disponíveis para revisão humana. [Log da sessão](docs/logs/2026-12-07-prodes-buriti-bravo.md).
+
+## 08/12/2026 — Conferência da soma do Prodes por bioma
+
+Codex selecionou três municípios, consultou recortes públicos e mediu a área dos polígonos dentro dos limites do IBGE. Comparou as duas edições da malha de Cachoeira Grande e registrou as divergências. A seleção da fonte para a série continua aberta à revisão humana. [Log](docs/logs/2026-12-08-prodes-biomas.md).

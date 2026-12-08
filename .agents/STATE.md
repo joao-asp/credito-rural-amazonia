@@ -1,4 +1,4 @@
-# Estado em 07/12/2026
+# Estado em 08/12/2026
 
 - Enunciado de cinco páginas conferido. Requisitos da trilha Engenharia foram extraídos e vinculados às páginas no README.
 - Estrutura inicial registrada no commit `2b9d156`. A investigação do Sicor constitui a próxima mudança para revisão.
@@ -26,3 +26,5 @@
 - [Conferência das áreas do Prodes](../docs/profiling/prodes-perimetro.md) concluída para os 772 municípios. Documentação indica sobreposição entre produtos e 17 áreas diferem mais de 10% da referência IBGE 2022, com quatro casos persistentes frente a 2019. O recorte dos incrementos segue por confirmar.
 
 - O [piloto em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) encontrou 37,8934 km² no município inteiro e 0,4134 km² dentro da Amazônia Legal em 2023. A tabela do Cerrado coincide com o valor inteiro à precisão publicada. A validação geral continua aberta.
+
+- A [checagem de 2023 por bioma](../docs/profiling/prodes-biomas-2023.md) encontrou área de interseção zero nas três amostras. Em Cachoeira Grande, a soma tabular de 2,5 km² ficou acima dos 2,0153 km² medidos com a malha IBGE 2022. A checagem com a malha de 2019 explicou 0,3080 km² dessa diferença.
