@@ -92,7 +92,7 @@ As 19 pendências têm áreas medidas. Em 17, menos de 99% dos pixels do municí
 
 Em 111 dos 127 casos sinalizados, a área no raster foi maior. Entre os 753 comparáveis, 29 tinham zero na tabela e valor positivo no raster, considerando qualquer área positiva. A mediana da diferença absoluta foi de 0,0528 km². As áreas somadas nesses 753 municípios foram 13.767,23 km² no raster e 13.230,50 km² na tabela. O agregado exclui as 19 pendências e serve como conferência entre produtos.
 
-O padrão indica que a escolha da fonte pode mudar a classificação de municípios em regras de exposição baseadas na presença de desmatamento. Antes de adotar uma fonte, compare as classes e edições nos maiores casos de Roraima, revise as pendências de cobertura e verifique a comparabilidade de 2013 a 2023. [Registro da execução real](../logs/2026-12-08-prodes-execucao-2023.md).
+O padrão indica que a escolha da fonte pode mudar a classificação de municípios em regras de exposição baseadas na presença de desmatamento. O [cruzamento dos três maiores casos](prodes-roraima.md) atribui praticamente toda a diferença à vegetação não florestal. Antes de adotar uma fonte, revise as pendências de cobertura e verifique a comparabilidade de 2013 a 2023, considerando que o histórico não florestal foi predominantemente bienal até 2018. [Registro da execução real](../logs/2026-12-08-prodes-execucao-2023.md).
 
 ## Verificações
 

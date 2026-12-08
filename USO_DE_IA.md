@@ -87,3 +87,7 @@ Codex retomou e completou a transferência, extraiu e verificou a leitura do Geo
 ## 08/12/2026 — Execução real do Prodes em 2023
 
 Codex executou os quatro controles e mediu os 772 municípios com o GeoTIFF oficial. Conferiu os CSVs e documentou as divergências e a cobertura. A escolha da fonte segue para revisão humana. [Registro](docs/logs/2026-12-08-prodes-execucao-2023.md).
+
+## 08/12/2026 — Discrepâncias do Prodes em Roraima
+
+Codex mediu a coincidência do raster com as camadas florestais, não florestais e de polígonos pequenos e testou a malha municipal de 2019. Consultou a documentação histórica do INPE e registrou a diferença de frequência da série. [Registro da investigação](docs/logs/2026-12-08-prodes-roraima.md).

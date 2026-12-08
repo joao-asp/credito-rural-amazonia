@@ -36,3 +36,5 @@
 - O [download retomável do GeoTIFF nacional](../docs/logs/2026-12-08-prodes-download.md) foi iniciado com `curl`. O ZIP foi retomado e concluído. O GeoTIFF foi extraído e aberto com sucesso.
 
 - A [execução integral do Prodes em 2023](../docs/profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) mediu os 772 municípios com o GeoTIFF oficial. Foram 626 dentro da tolerância, 127 com discrepância e 19 com pendência de cobertura. A seleção da fonte e a revisão de 2013–2023 seguem abertas.
+
+- A [investigação de Roraima](../docs/profiling/prodes-roraima.md) mostrou que os pixels sobre a camada não florestal explicam pelo menos 99,46% da diferença nos três maiores desvios de 2023. A malha de 2019 alterou cada medida em menos de 0,005 km². A frequência histórica e os demais casos ainda exigem avaliação.

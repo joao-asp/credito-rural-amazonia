@@ -18,6 +18,8 @@ Uma [amostra aleatória com o mapa consolidado](profiling/prodes-amostra-2023.md
 
 O [diagnóstico integral do Prodes](profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) comparou os 772 municípios na grade original em 2023 e encontrou 127 discrepâncias e 19 pendências de cobertura. Os limites de discrepância e cobertura são parâmetros exploratórios.
 
+A [investigação de Roraima](profiling/prodes-roraima.md) mostrou que a perda de vegetação não florestal explica os três maiores desvios de 2023. Para definir exposição ao desmatamento recente, a inclusão dessa vegetação exige tratar a frequência predominantemente bienal das observações até 2018.
+
 ## Processamento e fontes
 
 A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).

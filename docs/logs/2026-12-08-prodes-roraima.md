@@ -1,0 +1,7 @@
+# 08/12/2026 — Investigação das discrepâncias em Roraima
+
+Usamos `curl` para obter consultas WFS da Amazônia Legal e do bioma Amazônia, três contornos municipais do IBGE de 2019 e dois ZIPs do INPE de 19/11/2026. Os dois ZIPs somaram 109.441.316 bytes. Usamos `unzip` e filtramos no script pelas feições de Roraima em 2023 e pela caixa do recorte. As duas respostas WFS continham 991 feições de 2023 cada. [Fontes, filtros e comando](../profiling/prodes-roraima.md#reprodução).
+
+Executamos o [módulo](../../src/exploration/prodes_roraima.py) sobre o GeoTIFF e conferimos os recortes comparando as áreas da planilha com a [execução integral](../profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023). A saída tem 21 linhas em `data/processed/prodes_roraima_discrepancias_2023.csv`, ignorada pelo Git. `cmp` confirmou os mesmos resultados na repetição. O SHA-256 da planilha é `5b9af1de5d7392a5bfe179ea2e91ca83297c23a95651b7cae822f7ea4ec29125`.
+
+A camada não florestal explica praticamente toda a diferença em Bonfim, Boa Vista e Alto Alegre. A edição da malha e os polígonos pequenos foram testados separadamente. Atualizamos a [metodologia](../metodologia.md), o [ADR-0003](../adr/0003-municipios-parcialmente-incluidos.md), o [diagnóstico integral](../profiling/prodes-integral.md), os registros [STATE](../../.agents/STATE.md), [TASKS](../../.agents/TASKS.md) e [HANDOFF](../../.agents/HANDOFF.md) e o [uso de IA](../../USO_DE_IA.md). A definição de exposição e o tratamento dos anos sem observação anual do componente não florestal seguem para aprovação.
