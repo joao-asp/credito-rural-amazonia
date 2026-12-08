@@ -83,3 +83,7 @@ Codex implementou e testou o cruzamento por município e ano com o GeoTIFF e a t
 ## 08/12/2026 — Download do GeoTIFF oficial
 
 Codex retomou e completou a transferência, extraiu e verificou a leitura do GeoTIFF e atualizou o guia para o comando `python3` no macOS. [Estado da transferência](docs/logs/2026-12-08-prodes-download.md).
+
+## 08/12/2026 — Execução real do Prodes em 2023
+
+Codex executou os quatro controles e mediu os 772 municípios com o GeoTIFF oficial. Conferiu os CSVs e documentou as divergências e a cobertura. A escolha da fonte segue para revisão humana. [Registro](docs/logs/2026-12-08-prodes-execucao-2023.md).

@@ -34,3 +34,5 @@
 - O [script de comparação integral](../docs/profiling/prodes-integral.md) foi implementado. Foram conferidos 772 códigos na malha oficial, 8.492 pares município–ano das tabelas e a execução de ponta a ponta com raster sintético. A medição integral com o TIFF nacional segue pendente.
 
 - O [download retomável do GeoTIFF nacional](../docs/logs/2026-12-08-prodes-download.md) foi iniciado com `curl`. O ZIP foi retomado e concluído. O GeoTIFF foi extraído e aberto com sucesso.
+
+- A [execução integral do Prodes em 2023](../docs/profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) mediu os 772 municípios com o GeoTIFF oficial. Foram 626 dentro da tolerância, 127 com discrepância e 19 com pendência de cobertura. A seleção da fonte e a revisão de 2013–2023 seguem abertas.

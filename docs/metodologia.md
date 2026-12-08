@@ -16,7 +16,7 @@ A [checagem da soma por bioma](profiling/prodes-biomas-2023.md) encontrou, em Ca
 
 Uma [amostra aleatória com o mapa consolidado](profiling/prodes-amostra-2023.md) sinalizou três divergências de incremento em 2023. O resultado serve para triagem. A conferência integral depende do GeoTIFF e da validação de cobertura.
 
-O [diagnóstico integral do Prodes](profiling/prodes-integral.md) permite conferir a grade original na malha de 2022. Os limites de discrepância e cobertura são parâmetros exploratórios.
+O [diagnóstico integral do Prodes](profiling/prodes-integral.md#resultado-dos-772-municípios-em-2023) comparou os 772 municípios na grade original em 2023 e encontrou 127 discrepâncias e 19 pendências de cobertura. Os limites de discrepância e cobertura são parâmetros exploratórios.
 
 ## Processamento e fontes
 

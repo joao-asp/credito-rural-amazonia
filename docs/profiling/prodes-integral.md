@@ -65,6 +65,35 @@ A pasta padrão `data/processed/prodes_integral/` recebe:
 
 O campo vazio indica falta de medida. O zero no raster indica que a área classificada medida não contém pixels de incremento daquele ano. O zero só entra como comparação completa quando a cobertura atende ao critério.
 
+## Controles com o GeoTIFF oficial
+
+Em 08/12/2026, o piloto de 2023 rodou em 27,6 segundos. Todos os quatro municípios tiveram 100% da área rasterizada com pixels reconhecidos e dentro da extensão da grade. A comparação usa os limiares exploratórios da seção anterior.
+
+| Município | Prodes Digital (km²) | Prodes Brasil (km²) | Diferença raster − tabela (km²) | Resultado |
+| --- | ---: | ---: | ---: | --- |
+| Buriti Bravo (MA) | 37,90 | 37,8645 | −0,0355 | Dentro da tolerância |
+| Presidente Dutra (MA) | 0,50 | 0,3235 | −0,1765 | Discrepância |
+| Presidente Juscelino (MA) | 1,10 | 1,2561 | +0,1561 | Discrepância |
+| Apiacás (MT) | 57,60 | 64,7417 | +7,1417 | Discrepância |
+
+O controle de Buriti Bravo ficou a 0,029 km² da [medida vetorial anterior](prodes-buriti-bravo.md). Os três casos sinalizados pela [triagem por imagens](prodes-amostra-2023.md) também ultrapassaram a tolerância no GeoTIFF. A diferença em Apiacás continua sendo uma discrepância entre produtos e edições na malha de 2022. Sua causa segue aberta.
+
+## Resultado dos 772 municípios em 2023
+
+A leitura integral do GeoTIFF oficial levou 10 min 21 s. Dos 772 municípios, **626** ficaram dentro da tolerância, **127** ultrapassaram o limite e **19** ficaram como pendência de cobertura. Entre os 753 comparáveis, 16,9% ultrapassaram o limite. Dos 21 municípios parcialmente incluídos na Amazônia Legal, seis ultrapassaram o limite e 15 ficaram dentro da tolerância.
+
+As 19 pendências têm áreas medidas. Em 17, menos de 99% dos pixels do município dentro da grade tinham classificação reconhecida. Em Mâncio Lima (AC) e Uiramutã (RR), a fração classificada dentro da grade superou 99%, mas parte do contorno ficou além da extensão do GeoTIFF. Essa triagem de cobertura depende da extensão e das classes da grade e ainda requer interpretação do monitoramento.
+
+| Maiores diferenças absolutas | Prodes Digital (km²) | Prodes Brasil (km²) | Diferença raster − tabela (km²) |
+| --- | ---: | ---: | ---: |
+| Bonfim (RR) | 5,80 | 115,78 | +109,98 |
+| Boa Vista (RR) | 0,00 | 79,19 | +79,19 |
+| Alto Alegre (RR) | 12,00 | 62,71 | +50,71 |
+
+Em 111 dos 127 casos sinalizados, a área no raster foi maior. Entre os 753 comparáveis, 29 tinham zero na tabela e valor positivo no raster, considerando qualquer área positiva. A mediana da diferença absoluta foi de 0,0528 km². As áreas somadas nesses 753 municípios foram 13.767,23 km² no raster e 13.230,50 km² na tabela. O agregado exclui as 19 pendências e serve como conferência entre produtos.
+
+O padrão indica que a escolha da fonte pode mudar a classificação de municípios em regras de exposição baseadas na presença de desmatamento. Antes de adotar uma fonte, compare as classes e edições nos maiores casos de Roraima, revise as pendências de cobertura e verifique a comparabilidade de 2013 a 2023. [Registro da execução real](../logs/2026-12-08-prodes-execucao-2023.md).
+
 ## Verificações
 
-O teste automatizado cobre limites de bloco, classe de resíduos, código fora da legenda, NoData, zero verdadeiro, divergência, município sem geometria e linha tabular incompleta. O comando também foi executado duas vezes com a malha real do IBGE e um raster sintético local. Produziu 772 linhas e três CSVs idênticos nas duas rodadas. O GeoTIFF nacional completo e o tempo de processamento real seguem por testar.
+O teste automatizado cobre limites de bloco, classe de resíduos, código fora da legenda, NoData, zero verdadeiro, divergência, município sem geometria e linha tabular incompleta. O comando também foi executado duas vezes com a malha real do IBGE e um raster sintético local. Produziu 772 linhas e três CSVs idênticos nas duas rodadas. Na execução oficial, conferimos os 772 códigos contra a referência, a classificação e a ordenação dos CSVs e a coincidência das quatro medidas com o piloto. A série de 2013 a 2023 segue por executar.
