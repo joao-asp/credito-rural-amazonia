@@ -71,3 +71,7 @@ Codex consultou as fontes oficiais, executou e documentou um cruzamento espacial
 ## 08/12/2026 — Conferência da soma do Prodes por bioma
 
 Codex selecionou três municípios, consultou recortes públicos e mediu a área dos polígonos dentro dos limites do IBGE. Comparou as duas edições da malha de Cachoeira Grande e registrou as divergências. A seleção da fonte para a série continua aberta à revisão humana. [Log](docs/logs/2026-12-08-prodes-biomas.md).
+
+## 08/12/2026 — Amostra aleatória do Prodes consolidado
+
+Codex implementou o sorteio reproduzível, comparou o mapa com a tabela em duas resoluções e registrou os casos sinalizados e as limitações. A validação definitiva e a escolha metodológica seguem abertas. [Log da sessão](docs/logs/2026-12-08-prodes-amostra.md).

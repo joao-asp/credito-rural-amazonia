@@ -57,3 +57,5 @@ A [primeira conferência do Prodes](../docs/logs/2026-12-07-prodes-painel.md) co
 - **Prodes, piloto em um município parcial concluído.** O [cruzamento em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) resolveu o caso local. Para concluir o cartão de 2023, testar um município com múltiplos biomas e os casos de discrepância persistente.
 
 - **Prodes, checagem de biomas em 2023 concluída nas três amostras.** O [diagnóstico](../docs/profiling/prodes-biomas-2023.md) identificou diferença entre a soma tabular e a malha de referência. O cartão de 2023 passa a priorizar uma rota espacial com cobertura verificada e teste de viabilidade para 2013–2023.
+
+- **Prodes, ampliação da amostra concluída.** A [triagem de incrementos](../docs/profiling/prodes-amostra-2023.md) sinalizou Apiacás, Presidente Dutra e Presidente Juscelino. Pendente medir os incrementos para os 772 com os valores originais do GeoTIFF e registrar os casos que excedem uma tolerância aprovada.

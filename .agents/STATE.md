@@ -28,3 +28,5 @@
 - O [piloto em Buriti Bravo](../docs/profiling/prodes-buriti-bravo.md) encontrou 37,8934 km² no município inteiro e 0,4134 km² dentro da Amazônia Legal em 2023. A tabela do Cerrado coincide com o valor inteiro à precisão publicada. A validação geral continua aberta.
 
 - A [checagem de 2023 por bioma](../docs/profiling/prodes-biomas-2023.md) encontrou área de interseção zero nas três amostras. Em Cachoeira Grande, a soma tabular de 2,5 km² ficou acima dos 2,0153 km² medidos com a malha IBGE 2022. A checagem com a malha de 2019 explicou 0,3080 km² dessa diferença.
+
+- A [amostra aleatória](../docs/profiling/prodes-amostra-2023.md) comparou 12 municípios sorteados e Buriti Bravo com o mapa consolidado. Três casos sinalizados. O teste integral de incremento aguarda uso local do GeoTIFF. A comparação de área territorial dos 772 segue disponível.

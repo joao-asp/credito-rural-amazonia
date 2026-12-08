@@ -49,3 +49,5 @@ python -m src.exploration.prodes_biomas \
 ```
 
 Use os diretórios `cachoeira-2019`, `2105807` ou `5105200` para reproduzir as outras linhas. Para `5105200`, passe `cerrado pantanal`.
+
+A [amostra aleatória com o mapa consolidado](prodes-amostra-2023.md) ampliou a comparação de incrementos para 12 municípios sorteados e um controle.
