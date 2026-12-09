@@ -1,6 +1,6 @@
 # Registro de qualidade dos dados e limitações da análise
 
-Atualizado em **08/12/2026**.
+Atualizado em **09/12/2026**.
 
 Este documento guarda os problemas que encontramos nos dados, o que eles podem mudar no resultado e o que ainda precisamos conferir. Vamos usá-lo ao escrever a análise e preparar a apresentação. João Augusto de Souza Paranhos revisará a redação final. A [metodologia](metodologia.md) explica as escolhas e a [lista de tarefas](../.agents/TASKS.md) acompanha o trabalho pendente.
 
@@ -29,6 +29,14 @@ Na amostra de 2013, há ordens com a categoria `5555`, chamada “Todas Categori
 **Por que isso importa.** Uma categoria ampla ou ausente pode esconder diferenças entre pequenos, médios e grandes produtores. Mudanças no cadastro podem afetar comparações entre tipos de instituição ao longo do tempo.
 
 **O que falta fazer.** Medir quantos contratos e quantos reais estão nessas situações. Mostrar as categorias desconhecidas e verificar o período de validade das classificações.
+
+### A tabela pronta do Banco Central (MDCR) não junta todas as dimensões e falhou nos testes
+
+A API da Matriz de Dados do Crédito Rural (MDCR) entrega os dados já somados por assunto, mas em tabelas separadas: os conjuntos com código do município não mostram o porte do produtor nem o tipo de instituição financeira, enquanto os conjuntos com porte e instituição só chegam até o estado (UF). Além disso, em 09/12/2026, as consultas de dados nessa API falharam com erro interno (`500`) ou tempo esgotado (`504`). [Esquema verificado da MDCR](schemas/sicor.md#mdcr-api-odata-do-banco-central) · [Testes da Etapa 1](logs/2026-12-09-sicor-etapa1.md).
+
+**Por que isso importa.** Não podemos usar a MDCR como base principal porque o projeto exige cruzar município, ano, finalidade, porte e tipo de instituição juntos. E, enquanto a API continuar instável, não conseguimos usá-la nem para conferir rapidamente os totais municipais.
+
+**O que falta fazer.** Medir a cobertura municipal e os totais diretamente pelos microdados do Sicor (na Base dos Dados ou nos arquivos anuais do BCB) e decidir se tentaremos a MDCR novamente apenas como conferência posterior.
 
 ## Prodes e território
 

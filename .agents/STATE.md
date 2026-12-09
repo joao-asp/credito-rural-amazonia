@@ -1,9 +1,9 @@
-# Estado em 08/12/2026
+# Estado em 09/12/2026
 
 - Enunciado de cinco páginas conferido. Requisitos da trilha Engenharia foram extraídos e vinculados às páginas no README.
-- Estrutura inicial registrada no commit `2b9d156`. A investigação do Sicor constitui a próxima mudança para revisão.
-- Sicor em investigação. O [inventário](../docs/schemas/sicor.md) registra os cabeçalhos e volumes do BCB e o particionamento e as transformações declarados no código público da BD.
-- O [diagnóstico amostral do Sicor](../docs/profiling/sicor.md) cobre prefixos de 2013, 2018 e 2023, prefixo do complemento e três domínios oficiais. O BigQuery ainda aguarda confirmação de acesso. Cobertura municipal, validade histórica dos segmentos e reconciliação integral seguem abertas.
+- Estrutura inicial registrada no commit `2b9d156` e sequência do Prodes/ETL registrada até `a167208` (`19` commits à frente de `origin/main`).
+- Sicor em investigação (Etapa 1 concluída). O [inventário](../docs/schemas/sicor.md) registra os cabeçalhos, os volumes individuais de 2013–2023 (`598.140.759` bytes nos anuais, `64.966.767` bytes em 2023 e `456.550.971` bytes no complemento em `09/12/2026`) e o esquema real da API OData da MDCR (`17` conjuntos de entidades, sem cruzamento simultâneo de município, finalidade, porte e segmento de IF).
+- O [diagnóstico amostral do Sicor](../docs/profiling/sicor.md) foi reproduzido localmente em `data/raw/sicor/amostra/` (`09/12/2026`) com os 3 domínios oficiais e prefixos de 64 KB de 2013, 2018, 2023 e do complemento. A API de dados da MDCR falhou com HTTP `500` e `504` nos testes de `09/12/2026`. No ambiente local atual, `bq`, `gcloud` e `google-cloud-bigquery` não estão instalados. Cobertura municipal de 2023, validade histórica dos segmentos e reconciliação integral seguem abertas.
 - A [pipeline central](../pipeline.py) gera a referência municipal de 2022. Integração com Prodes e Sicor, painel, resultados e apresentação pendentes. O script de amostragem foi executado e teve saídas conferidas contra os trechos recebidos.
 - Aguardam aprovação humana: universo de crédito, tratamento de ausências, regras de exposição, mapeamento de porte e instituições, chaves e critérios de junção. A tecnologia e a divisão local/remota aguardam a investigação.
 

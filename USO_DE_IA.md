@@ -107,3 +107,9 @@ Codex consolidou evidências, efeitos possíveis e pendências no [registro de q
 ## 08/12/2026 — Linguagem do registro de limitações
 
 Codex simplificou a redação do [documento](docs/limitacoes.md) a pedido de João, preservando números e referências. [Registro da revisão](docs/logs/2026-12-08-linguagem-limitacoes.md).
+
+## 09/12/2026 — Auditoria do repositório e Etapa 1 do Sicor/MDCR
+
+- **Ferramenta usada.** Antigravity para auditar o estado do repositório, executar a suíte de testes existente, consultar os tamanhos individuais dos arquivos do Sicor no BCB via HTTP `HEAD`, persistir os 3 CSVs de domínio e os prefixos de 64 KB localmente, reproduzir `src/exploration/sicor_amostras.py` e inspecionar o esquema e a disponibilidade da API OData da MDCR.
+- **Preservado e verificado.** Mantidas todas as decisões metodológicas aprovadas e os limites de transferência (< 2 MB). Confirmado pelos metadados OData (`$metadata` e `/documentacao`) que a MDCR não cruza município com porte e segmento de IF, e verificado empiricamente que a API de dados retornou HTTP `500` e `504` nos testes de `09/12/2026`.
+- **Revisão humana.** Escolher entre BigQuery (Rota A) ou arquivos públicos do BCB (Rota B) para executar a medição de cobertura municipal de 2023 na Etapa 2. [Log da sessão](docs/logs/2026-12-09-sicor-etapa1.md).

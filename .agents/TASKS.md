@@ -38,9 +38,9 @@ O quadro, quando vinculado, pode usar **A fazer → Em andamento → Em revisão
 
 | ID | Pri. | Estado | Critério |
 | --- | --- | --- | --- |
-| T01-SICOR | P0 | Parcial | Cabeçalhos, volumes do BCB e modelos públicos da BD registrados. Confirmar metadados implantados e acesso ao recorte 2013–2023. |
-| T02-SICOR | P0 | Parcial | Inspecionados prefixos do BCB em três anos, complemento e domínios. Obter amostra alinhada da BD por ano, UF e ordens com e sem complemento. |
-| T03-SICOR | P0 | Parcial | Verificações amostrais concluídas. Executar diagnóstico de cobertura municipal, cardinalidades, totais monetários e mapeamentos em recortes equivalentes. |
+| T01-SICOR | P0 | Parcial | Cabeçalhos, volumes individuais de 2013–2023 do BCB, esquema completo da MDCR e modelos públicos da BD registrados. Falta confirmar acesso/metadados implantados no BigQuery ou optar pela rota local BCB para 2013–2023. |
+| T02-SICOR | P0 | Parcial | Domínios e prefixos do BCB persistidos em `data/raw/sicor/amostra/` e reproduzidos em `09/12/2026`; MDCR avaliada e descartada como fonte principal por não cruzar município com porte e segmento (além de retornar HTTP 500/504). Falta amostra/consulta de 2023 (via BigQuery ou BCB local). |
+| T03-SICOR | P0 | Parcial | Verificações amostrais concluídas. Executar diagnóstico de cobertura municipal de 2023, cardinalidades, totais monetários e mapeamentos após decisão entre Rota A (BigQuery) e Rota B (arquivos BCB). |
 
 Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmou os pontos de acesso. T02 e T03 passam a testar em paralelo o incremento anual do Prodes, a lista do IBGE e a cobertura municipal do Sicor em 2023.
 

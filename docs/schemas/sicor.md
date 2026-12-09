@@ -6,15 +6,47 @@ Consulta em 07/12/2026. O inventário abrange os campos que afetam a pergunta do
 
 | Recurso | Campos relevantes | Grão e cobertura |
 | --- | --- | --- |
-| `SICOR_OPERACAO_BASICA_ESTADO_AAAA.gz` | `REF_BACEN`, `NU_ORDEM`, `DT_EMISSAO`, `CD_ESTADO`, `CD_EMPREENDIMENTO`, `CD_CATEG_EMITENTE`, `CNPJ_IF`, `CD_CNPJ_CADASTRANTE`, `CD_FONTE_RECURSO`, `VL_PARC_CREDITO` | Chave documental `REF_BACEN` + `NU_ORDEM`. Arquivos anuais publicados de 2013 a 2023, confirmados por HTTP HEAD. 598.140.494 bytes comprimidos no conjunto. Cabeçalhos idênticos (47 campos) nos três prefixos lidos. Sem código de município nesses cabeçalhos. |
-| `SICOR_COMPLEMENTO_OPERACAO_BASICA.gz` | `REF_BACEN`, `NU_ORDEM`, `CD_IBGE_MUNICIPIO`. Outros campos no recurso: referência efetiva, agência e cédula. | Complemento do recorte de crédito rural público. Chave documental igual à das operações, com cardinalidade esperada de zero ou um complemento por ordem. Um único arquivo, 456.339.275 bytes comprimidos. Cobertura efetiva por ano precisa ser medida. |
+| `SICOR_OPERACAO_BASICA_ESTADO_AAAA.gz` | `REF_BACEN`, `NU_ORDEM`, `DT_EMISSAO`, `CD_ESTADO`, `CD_EMPREENDIMENTO`, `CD_CATEG_EMITENTE`, `CNPJ_IF`, `CD_CNPJ_CADASTRANTE`, `CD_FONTE_RECURSO`, `VL_PARC_CREDITO` | Chave documental `REF_BACEN` + `NU_ORDEM`. Arquivos anuais publicados de 2013 a 2023, confirmados por HTTP HEAD. 598.140.494 bytes comprimidos no conjunto em 07/12/2026 e 598.140.759 bytes em 09/12/2026 (sendo 64.966.767 bytes em 2023). Cabeçalhos idênticos (47 campos) nos três prefixos lidos. Sem código de município nesses cabeçalhos. |
+| `SICOR_COMPLEMENTO_OPERACAO_BASICA.gz` | `REF_BACEN`, `NU_ORDEM`, `CD_IBGE_MUNICIPIO`. Outros campos no recurso: referência efetiva, agência e cédula. | Complemento do recorte de crédito rural público. Chave documental igual à das operações, com cardinalidade esperada de zero ou um complemento por ordem. Um único arquivo: 456.339.275 bytes comprimidos em 07/12/2026 e 456.550.971 bytes em 09/12/2026. Cobertura efetiva por ano precisa ser medida. |
 | `Empreendimento.csv` | `CODIGO`, `FINALIDADE`, `DATA_INICIO`, `DATA_FIM` | Domínio de códigos, com validade. CSV lido: 676.967 bytes. |
 | `CategoriaEmitente.csv` | `CODIGO`, `DESCRICAO`, `DATA_INICIO`, `DATA_FIM` | Domínio de categorias, com validade. CSV lido: 565 bytes. |
 | `SICOR_LISTA_IFS.csv` | `CNPJ_IF`, `NOME_IF`, `SEGMENTO_IF` | Cadastro por raiz de CNPJ, sem datas de validade no cabeçalho. CSV lido: 36.910 bytes. |
 
 Chaves e códigos devem permanecer como texto para preservar zeros à esquerda. Nos prefixos analisados, a emissão segue dia/mês/ano e o valor contratado da ordem pode ser lido como decimal. O BCB publica o complemento em uma seção que abrange operações com fonte pública **ou** seguradas pelo Proagro. O conceito deve ser explicitado na comparação com universos de crédito subsidiado.
 
+### Volumes individuais no BCB (HTTP HEAD em 09/12/2026)
+
+Todos os arquivos responderam com `HTTP/2 200` e `Last-Modified: Wed, 09 Dec 2026 14:11:09–34 GMT`.
+
+| Arquivo | Tamanho comprimido (bytes) | Aprox. (MB) |
+| --- | ---: | ---: |
+| `SICOR_OPERACAO_BASICA_ESTADO_2013.gz` | 56.814.245 | 56,8 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2014.gz` | 54.928.163 | 54,9 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2015.gz` | 52.682.905 | 52,7 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2016.gz` | 39.702.921 | 39,7 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2017.gz` | 53.391.785 | 53,4 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2018.gz` | 51.956.058 | 52,0 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2019.gz` | 50.851.793 | 50,9 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2020.gz` | 53.975.106 | 54,0 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2021.gz` | 58.172.068 | 58,2 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2022.gz` | 60.698.948 | 60,7 |
+| `SICOR_OPERACAO_BASICA_ESTADO_2023.gz` | 64.966.767 | 65,0 |
+| `SICOR_COMPLEMENTO_OPERACAO_BASICA.gz` | 456.550.971 | 456,6 |
+| **Total (11 anuais + complemento)** | **1.054.691.730** | **1.054,7** |
+
 Fontes primárias: [página de microdados e domínios do BCB](https://www.bcb.gov.br/estabilidadefinanceira/tabelas-credito-rural-proagro) e [modelo e dicionário do Sicor](https://www.bcb.gov.br/htms/sicor/manualDadosSicorCompleto.pdf).
+
+## MDCR (API OData do Banco Central)
+
+Metadados inspecionados em 09/12/2026 via [OData `$metadata`](https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/odata/$metadata), [documentação da API Olinda](https://olinda.bcb.gov.br/olinda/servico/SICOR/versao/v2/documentacao) e [metadados CKAN do recurso `Contratos por Município`](https://dadosabertos.bcb.gov.br/api/3/action/resource_show?id=c8c64db1-17e7-4bb7-a0d5-7be34fb47e34). A API expõe 17 conjuntos (`EntitySets`), todos com `AnoEmissao` e `MesEmissao` tipados como `Edm.String`, e nenhum reúne todas as dimensões do case simultaneamente:
+
+| Grupo de recursos na MDCR | Campos de interesse disponíveis | Ausência crítica para o case |
+| --- | --- | --- |
+| `CusteioInvestimentoComercialIndustrialSemFiltros` | `cdEstado`, `nomeUF`, `cdMunicipio`, `Municipio`, `codMunicIbge`, `MesEmissao`, `AnoEmissao`, `cdFonteRecurso`, `QtdCusteio`/`VlCusteio`, `QtdInvestimento`/`VlInvestimento`, `QtdComercializacao`/`VlComercializacao`, `QtdIndustrializacao`/`VlIndustrializacao` | Não traz `Segmento` (tipo de instituição) nem `Categoria` (porte do produtor). |
+| `CusteioMunicipioProduto`, `InvestMunicipioProduto` | Município (`codIbge`/`cdMunicipio`) e produto | Restritos a uma finalidade cada, sem quantidade e sem `Segmento` ou `Categoria`. |
+| `SegmentoIF`, `SegmentoIFRegiaoUF`, `SegmentoTipoPessoa` | `Segmento`/`nomeSegmento`, `Categoria`, `Cnpj`, `nomeIF` | Agregam no máximo por `nomeUF`/`cdEstado`, sem município. |
+
+Conclusão esquemática: a MDCR não serve como fonte principal da base analítica município-ano com cruzamento de finalidade, porte e tipo de instituição. Seu papel possível limita-se à conferência de totais por município e finalidade caso a API esteja operacional.
 
 ## Base dos Dados
 
