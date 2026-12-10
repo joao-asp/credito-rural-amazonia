@@ -40,3 +40,6 @@ application_default_credentials.json
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Materiais auxiliares da apresentação (apenas apresentacao.pdf vai à raiz na entrega final)
+/docs/apresentacao/

@@ -1,65 +1,68 @@
-# Crédito rural e desmatamento na Amazônia Legal
+# Crédito Rural e Desmatamento na Amazônia Legal (2013–2023)
 
-Case final para Estagiário de Pesquisa e Tecnologia da Impacta Finanças Sustentáveis, trilha Engenharia. Candidato: João Augusto de Souza Paranhos. Prazo informado pelo candidato: **10/12/2026, às 12h, horário de Brasília**.
+Case final para Estagiário de Pesquisa e Tecnologia da **Impacta Finanças Sustentáveis** (Trilha Engenharia).
+**Candidato:** João Augusto de Souza Paranhos · **Prazo da entrega:** 10/12/2026, às 12h (horário de Brasília).
 
-Qual parcela do crédito rural contratado na Amazônia Legal entre 2013 e 2023 foi destinada a municípios com desmatamento recente? Como a exposição evoluiu no tempo e variou por finalidade do crédito, porte do produtor e tipo de instituição financeira? O estudo mede exposição municipal de forma descritiva.
+**Estudo estritamente descritivo (não causal).** Entre 2013 e 2023, os microdados públicos do Sicor permitem localizar **R$ 192,76 bilhões** (em reais nominais) nos **772 municípios** da Amazônia Legal. Pela regra principal deste estudo (perda florestal ≥ 1 km² somada nos três anos anteriores ao contrato), **97,08%** desse valor (**R$ 187,14 bilhões**) foi contratado em municípios expostos a desmatamento recente — caindo para **83,76%** quando se exige perda ≥ 10 km² no triênio, e variando no máximo **−0,02 p.p.** ao excluir os 21 municípios que cruzam a fronteira no Maranhão. Essa medida descreve exposição municipal e **não** prova causalidade nem vínculo direto em imóveis específicos.
 
-## Entregas do enunciado
+- **Painel interativo publicado (GitHub Pages):** <https://joao-asp.github.io/credito-rural-amazonia/>
+- **Nota analítica (síntese dos resultados e confronto com os 36% da CPI/PUC-Rio):** [docs/nota_analitica.md](docs/nota_analitica.md)
+- **Registro de qualidade dos dados e limitações:** [docs/limitacoes.md](docs/limitacoes.md)
 
-| Entrega | Critério |
-| --- | --- |
-| Base analítica (p. 2) | Município e ano, de 2013 a 2023, com valor contratado, número de contratos, ao menos a desagregação por finalidade e desmatamento anual. Código reproduzível da fonte ao arquivo final. |
-| Análise (p. 2) | Justificar o universo de crédito e a janela e o limiar de desmatamento recente. Medir a exposição, a evolução e os recortes pedidos, fazer pelo menos uma análise de sensibilidade e confrontar com a referência de 36% da CPI. |
-| Painel publicado (p. 3) | Link acessível com mapa e exploração por município, ano, finalidade, porte e instituição. Incluir aba ou nota analítica de até duas páginas e automatizar do download ou consulta até a atualização do painel. |
-| Repositório público no GitHub (p. 4) | README com requisitos, ordem, tempo aproximado e localização dos resultados. Ambiente declarado, código sem credenciais, histórico real e incremental, dicionário, registro de IA, limitações escritas pelo candidato e link do painel. Enviar o link dentro do prazo. Commits posteriores ao prazo ficam fora da avaliação. |
-| `apresentacao.pdf` na raiz (pp. 4–5) | Até 15 slides sem contar anexos, inteligíveis sem a fala. Incluir pergunta, universo, exposição, gráficos, comparação com a CPI, limitações, diagrama de fontes e atualização, capturas mostrando o percurso no painel e link publicado. A apresentação é uma entrega separada do painel. |
-| Arguição (pp. 4–5) | Sessão de 60 minutos: apresentação de 20 minutos (até 5 para demonstração do painel), 10 minutos para explicar e eventualmente alterar código ao vivo, 30 minutos de perguntas. Levar o repositório aberto e o ambiente pronto. |
+---
 
-Fonte normativa: *Case final — Crédito rural e desmatamento na Amazônia Legal*, Impacta Finanças Sustentáveis, 2026. O calendário do PDF conta oito dias corridos da comunicação da trilha, até 12h de Brasília. A escolha é comunicada em até 48 horas após receber o case. A data absoluta acima veio do candidato.
+## Requisitos de ambiente
 
-## Painel e mapa
-
-A prioridade é extrair, juntar e validar os dados. Já na primeira base, preserve código IBGE e ano, os recortes de finalidade, porte e tipo de instituição e os campos necessários para distinguir zero de ausência. Documente a unidade, a fonte e a regra de agregação de cada medida, incluindo o denominador da exposição e a contagem de contratos. Isso permite usar a mesma base em séries temporais, gráficos, tabelas e no mapa. [Metodologia](docs/metodologia.md) · [Backlog da primeira base](.agents/TASKS.md#próximas-entregas).
-
-O mapa do painel final mostrará os **772 municípios** da lista de referência de 2022, com busca por nome, filtro por UF e identificação por código IBGE. A validação compara os códigos da malha com os da lista e marca os 21 municípios parcialmente incluídos. A legenda deve esclarecer se o destaque representa o território municipal ou a parte dentro da Amazônia Legal. [Decisão sobre a lista municipal](docs/adr/0002-lista-municipal-amazonia-legal.md) · [Mapa oficial do IBGE, edição 2022](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2022/Mapa_da_Amazonia_Legal_2022_sem_sedes.pdf).
-
-Depois de validar a extração e a análise, escolha as visualizações conforme a pergunta. Séries mostram evolução, gráficos de barras comparam recortes e o mapa mostra a distribuição por município. Cada camada deve indicar a medida, o ano, a fonte e o sentido da legenda, distinguindo zero de dado ausente. A página **Fontes e metodologia** pode ligar o painel ao [inventário de fontes](docs/fontes.md), à [metodologia](docs/metodologia.md) e às decisões documentadas. [Tarefa do mapa no backlog](.agents/TASKS.md#próximas-entregas).
-
-## Aquisição e armazenamento
-
-O acesso depende da fonte. A primeira aquisição a testar é a exportação CSV de incrementos municipais do [TerraBrasilis](https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/increments). Para o IBGE, use a planilha oficial indicada na [decisão sobre a lista municipal](docs/adr/0002-lista-municipal-amazonia-legal.md). Para o Sicor tratado, a rota candidata é consultar no BigQuery com filtro por ano e exportar apenas o recorte necessário. Os arquivos oficiais do BCB são a alternativa local. Para reconciliar agregados, a MDCR oferece uma API OData. [Comparação das rotas de acesso](docs/logs/2026-12-07-triagem-fontes.md).
-
-| Caminho | O que guardar |
-| --- | --- |
-| `data/raw/<fonte>/` | Arquivos de origem ou exportações sem transformação, separados por edição ou data de extração. |
-| `data/samples/<fonte>/` | Recortes pequenos para inspeção e testes exploratórios. |
-| `data/processed/` | Arquivos gerados pelo código, incluindo a base município-ano. |
-
-Os dados nesses caminhos ficam fora do Git por padrão. Registre no repositório os scripts, consultas e metadados para refazer a aquisição, como URL ou tabela, versão, filtros e data. O [guia de ETL](docs/etl.md#execução-em-uma-máquina-na-nuvem) descreve a execução opcional em Docker. A necessidade de computação remota será avaliada com volume e tempos medidos. [Proposta de processamento](docs/adr/0001-processamento-local-e-remoto.md).
-
-## Reprodução
-
-Para testar em um clone sem dados, rode da raiz:
+- **Python 3.11** ou superior (testado em Python 3.11.3 no macOS Apple Silicon e `python:3.11-slim` no Docker) e `curl` disponível no sistema para downloads retomáveis.
+- Instale todas as dependências do pipeline, análises gráficas, exportação do painel e testes com:
 
 ```sh
-python3 pipeline.py --etapa prodes-tabular
+pip install -r requirements.txt
 ```
 
-No Windows, use `py -3 pipeline.py --etapa prodes-tabular`. São cerca de 1,34 MB de fontes públicas. A [pipeline central](pipeline.py) gera a referência dos 772 municípios e a tabela de incrementos do Prodes Digital por município, bioma e ano. O comando `python3 pipeline.py` continua disponível para gerar só a referência do IBGE.
+*(O ambiente conteinerizado em [Dockerfile](Dockerfile) usa [requirements-prodes.txt](requirements-prodes.txt) para manter o build leve na etapa de extração/Prodes; para gráficos em PNG usa-se também `matplotlib` via [requirements.txt](requirements.txt) ou [requirements-analise.txt](requirements-analise.txt).)*
 
-O [guia de ETL](docs/etl.md) explica como trabalhar offline, baixar o GeoTIFF sob demanda e executar o mesmo código em Docker. O [diagnóstico integral do Prodes](docs/profiling/prodes-integral.md) explica as saídas espaciais e as limitações.
+---
 
-## Estado e execução
+## Ordem de execução e tempo aproximado
 
-O repositório contém a estrutura, documentação, backlog e as etapas de aquisição e diagnóstico do IBGE e do Prodes. A base analítica, os indicadores e o painel aguardam a integração com o Prodes e o Sicor.
+Execute os comandos a partir da raiz do repositório:
 
-A ordem prevista é inventariar as fontes, inspecionar amostras, fazer profiling, aprovar as decisões metodológicas, construir a base, calcular os resultados, publicar o painel e preparar a apresentação.
+| Ordem | Comando | O que faz | Volume / Tempo aproximado |
+| --- | --- | --- | --- |
+| 1 | `python3 pipeline.py --etapa prodes-tabular` | **Teste leve recomendado para avaliação:** baixa a lista oficial IBGE 2022 e os CSVs do Prodes Digital e gera a tabela municipal e de incrementos. | ~1,34 MB · < 10 s |
+| 2 | `python3 -B pipeline.py --etapa base-analitica --baixar-sicor` | **Base completa 2013–2023:** baixa os microdados do Sicor (11 arquivos anuais + complemento + domínios), junta em streaming com `Decimal` e aplica as 4 regras de exposição. *(Com os arquivos já baixados, use `--offline`.)* | ~1,06 GB compactados · ~11 min no Apple Silicon |
+| 3 | `python3 -m src.analise` | Calcula as tabelas-resumo (evolução anual, recortes por finalidade/porte/IF, sensibilidades, confronto com a CPI) e gera os 5 gráficos PNG. | Leitura local · ~3 s |
+| 4 | `python3 pipeline.py --etapa painel --offline` | Exporta e compacta os dados do painel em `app/data/` (GeoJSON simplificado de 980,8 KB, JSON em centavos exatos e nota analítica). | Leitura local · ~5 s |
+| 5 | `python3 -m unittest discover -s tests -v && python3 -m src.painel --validar app` | Executa todos os **10 testes unitários** e valida a integridade e conservação de valor do painel estático (mesma verificação do CI no GitHub Actions). | Offline (sem dados brutos) · < 1 s |
+| Opcional | `python3 pipeline.py --etapa prodes-integral --baixar-raster` | Baixa o GeoTIFF nacional do Prodes (2,03 GB) e reproduz a checagem espacial pixel a pixel de 2023 e o piloto de Roraima. | ~2,08 GB (~5 GB extraídos) · ~10 min no Apple Silicon |
+
+Para visualizar o painel estático localmente após clonar (sem precisar rodar o passo 2, pois `app/data/` já está versionado):
+
+```sh
+python3 -m http.server 8000 --directory app
+```
+
+---
+
+## Onde ficam os resultados e a documentação
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `AGENTS.md`, `.agents/`, `USO_DE_IA.md` | Protocolo, continuidade, backlog e transparência. |
-| `docs/` | Fontes, metodologia, dicionário, limitações, ADRs, esquemas, profiling e logs. |
-| `references/`, `data/` | Enunciado local, dados locais e futuras amostras. |
-| `sql/`, `src/`, `tests/`, `app/` | Consultas, código de dados, testes e painel. |
+| `data/raw/` | Arquivos brutos baixados das fontes públicas (IBGE, Prodes Digital/Raster e Sicor/BCB — **ignorados pelo Git**). |
+| `data/processed/` | Bases finais geradas pelo pipeline (`base_municipio_ano.csv`, `base_credito_recortes_municipio_ano.csv`, `cobertura_sicor_anual_2013_2023.csv`, `validacao_sicor_2013_2023.json`, `manifesto_sicor.json`) e tabelas-resumo em `data/processed/analise/`. |
+| `docs/figuras/` | 5 gráficos PNG prontos gerados por [src/analise.py](src/analise.py). |
+| `app/` e `app/data/` | Painel web estático ([app/index.html](app/index.html)) e artefatos leves versionados para o GitHub Pages. |
+| [.github/workflows/ci-pages.yml](.github/workflows/ci-pages.yml) | Pipeline de CI/CD no GitHub Actions que executa os testes, valida `app/` e publica no GitHub Pages. |
+| `tests/` | Suíte de testes unitários cobrindo aquisição, checagem raster, cobertura do Sicor, junção 2013–2023, cálculos analíticos e painel. |
 
-Consulte a [metodologia e as decisões do case](docs/metodologia.md) e o [Registro de qualidade dos dados e limitações da análise](docs/limitacoes.md) para chegar às evidências e às verificações pendentes. Próximo passo em [.agents/HANDOFF.md](.agents/HANDOFF.md).
+## Documentação metodológica e transparência
+
+- **Metodologia e decisões (ADRs 0001–0005):** [docs/metodologia.md](docs/metodologia.md) e [docs/adr/](docs/adr/)
+- **Dicionário de dados e esquemas:** [docs/dicionario.md](docs/dicionario.md) · [docs/schemas/sicor.md](docs/schemas/sicor.md)
+- **Guia de ETL e execução em Docker:** [docs/etl.md](docs/etl.md)
+- **Nota analítica e resultados descritivos:** [docs/nota_analitica.md](docs/nota_analitica.md)
+- **Limitações e qualidade dos dados:** [docs/limitacoes.md](docs/limitacoes.md)
+- **Relato de uso de inteligência artificial:** [USO_DE_IA.md](USO_DE_IA.md) · [Histórico detalhado por sessão](docs/logs/historico_uso_de_ia.md)
+
+*(A apresentação final `apresentacao.pdf` está em revisão final e será adicionada na raiz do repositório antes do encerramento do prazo.)*

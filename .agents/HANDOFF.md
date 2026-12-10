@@ -1,13 +1,11 @@
-# Próximo passo em 09/12/2026
+# Próximo passo em 10/12/2026
 
-Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e os registros de implementação do painel ([inicial](../docs/logs/2026-12-09-painel-e-ci.md) · [refinamento de UX](../docs/logs/2026-12-09-painel-ux.md)).
+Leia a [nota analítica](../docs/nota_analitica.md), o [README](../README.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e o [log de preparação T09 e push](../docs/logs/2026-12-10-preparacao-t09-e-push.md).
 
-0. **T08 — Apresentação (`apresentacao.pdf`) e preparação para arguição:**
-   - Produzir até 15 slides usando os gráficos de `docs/figuras/`, o fluxograma de arquitetura do pipeline e capturas reais do painel em `app/` (incluindo mapa, comparação com os 36% da CPI/PUC-Rio, sensibilidades 751 vs. 772 e limitações dos 68,46% sem município no Sicor).
-1. **T09 — Revisão final e publicação (antes de 10/12/2026 às 12h):**
-   - Revisar `docs/limitacoes.md` e `USO_DE_IA.md` com o candidato;
-   - Reproduzir `python3 -m unittest discover -s tests -v`, `python3 -m src.painel --validar app` e testar do zero o modo leve (`--etapa prodes-tabular`);
-   - Executar `git push` apenas após autorização explícita do candidato, ativar GitHub Pages (Source: GitHub Actions) no repositório e conferir a publicação ao vivo do workflow `.github/workflows/ci-pages.yml`.
+0. **Conclusão de T09 e entrega final (antes de 10/12/2026 às 12h):**
+   - Confirmar no GitHub (`Settings → Pages → Source: GitHub Actions`) que o painel publicado responde em `https://joao-asp.github.io/credito-rural-amazonia/`;
+   - Revisar com o candidato o rascunho de `apresentacao.pdf` (mantido localmente na raiz e ainda não commitado), a seção 5 de [USO_DE_IA.md](../USO_DE_IA.md) e [docs/limitacoes.md](../docs/limitacoes.md);
+   - Após aprovação, adicionar `apresentacao.pdf` no commit final (mantendo `docs/apresentacao/` ignorado em `.gitignore`), fazer o push final e enviar o link do repositório dentro do prazo.
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 
@@ -17,9 +15,9 @@ Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figur
 
 Ao avançar as investigações, parta da [metodologia](../docs/metodologia.md) e siga o [padrão de links e backlinks](../AGENTS.md#links-e-backlinks).
 
-Ao montar a primeira base, preserve as chaves, dimensões e regras de medida descritas em [Painel e mapa](../README.md#painel-e-mapa). Valide a análise antes de implementar a interface.
+Ao montar a primeira base, preserve as chaves, dimensões e regras de medida descritas em [README](../README.md). Valide a análise antes de implementar a interface.
 
-Para o Prodes, veja a [conferência do painel municipal](../docs/logs/2026-12-07-prodes-painel.md). Priorize obter uma fonte tabular com chave territorial verificável antes de integrar à [pipeline](../README.md#reprodução).
+Para o Prodes, veja a [conferência do painel municipal](../docs/logs/2026-12-07-prodes-painel.md). Priorize obter uma fonte tabular com chave territorial verificável antes de integrar à [pipeline](../README.md#ordem-de-execução-e-tempo-aproximado).
 
 Para o Prodes, parta dos [CSVs do Prodes Digital](../docs/profiling/prodes-digital.md) e confira a agregação dos biomas e os casos parciais antes de usar a medida na análise município-ano.
 

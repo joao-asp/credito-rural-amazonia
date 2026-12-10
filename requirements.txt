@@ -1,0 +1,8 @@
+# Dependências consolidadas do pipeline, análises, testes e exportação do painel
+# (equivalente à união de requirements-prodes.txt e requirements-analise.txt)
+numpy==2.4.6
+pyproj==3.7.2
+rasterio==1.4.4
+shapely==2.2.0
+pyshp==3.1.11
+matplotlib==3.11.2
