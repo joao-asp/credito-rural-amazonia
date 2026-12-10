@@ -1,12 +1,13 @@
 # Próximo passo em 09/12/2026
 
-Leia o [diagnóstico integral do Sicor 2023](../docs/profiling/sicor-2023.md), o [log da cobertura 2023](../docs/logs/2026-12-09-sicor-2023-cobertura.md) e o [registro de limitações](../docs/limitacoes.md).
+Leia a [validação integral da base 2013–2023](../docs/profiling/base-analitica-2013-2023.md), o [dicionário](../docs/dicionario.md) e o [log da execução](../docs/logs/2026-12-09-base-analitica-2013-2023.md).
 
-0. **Decisões pendentes para aprovação humana (T04) antes de alterar `pipeline.py` ou baixar 2013–2022:**
-   - **Universo de crédito e denominador:** definir como tratar os `68,46%` (`R$ 61,21 bilhões`) sem correspondência no complemento municipal nas 9 UFs da Amazônia Legal (adotar explicitamente o universo localizado com código IBGE no complemento — crédito público/Proagro — e declarar a parcela sem município como limitação de cobertura).
-   - **Regra de contratos multi-recorte:** confirmar contagem por `REF_BACEN` distinto dentro de cada nível/filtro do painel (já que `365` contratos cruzam >1 município e `3` cruzam >1 finalidade na Amazônia Legal em 2023).
-   - **Regra de exposição ao desmatamento:** decidir entre apenas perda florestal vs. vegetação nativa (floresta + não florestal) e definir janela e limiar, avaliando a comparabilidade de 2013–2023 (inclusive dados pré-2013 para janela móvel e periodicidade não florestal até 2018).
-   - **Autorização de download 2013–2022:** aprovar baixar os 10 arquivos anuais restantes do BCB (`~533 MB`) e registrar os ADRs definitivos antes de integrar ao `pipeline.py`.
+0. **T06 — Análise descritiva dos recortes e confronto com a CPI:** calcular e documentar os resultados completos a partir de `data/processed/base_municipio_ano.csv` e `base_credito_recortes_municipio_ano.csv`:
+   - evolução temporal `2013–2023` da parcela de crédito exposto (nos `4` critérios e na sensibilidade `772` vs. `751`);
+   - exposição por **finalidade**, **porte do produtor** (explicitando `5555`, `7777`, `8888`) e **segmento de instituição financeira**;
+   - confronto estruturado com a referência de **36%** da CPI/PUC-Rio (explicando diferença de universo, período, unidade imóvel+CAR vs. município, janela e viés de cobertura dos microdados do BCB).
+1. **T07 — Painel publicado (`app/`):** construir o painel interativo (ex.: Streamlit + PyDeck/Plotly/Altair, já presentes no ambiente Python) consumindo os CSVs gerados pelo `pipeline.py`, com mapa dos `772` municípios (sinalizando os `21` parciais), filtros por município, ano, finalidade, porte e instituição, e aba de nota analítica de até duas páginas.
+2. **T08–T09 — Apresentação (`apresentacao.pdf`), revisão e publicação:** gerar até `15` slides, revisar limitações e `USO_DE_IA.md` com o candidato, e fazer push para o GitHub e deploy público do painel antes do prazo (**10/12/2026 às 12h**).
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 

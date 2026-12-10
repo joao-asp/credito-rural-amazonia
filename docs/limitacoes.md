@@ -16,21 +16,19 @@ Nos arquivos do Sicor, a tabela principal informa apenas o estado (UF). Para des
 
 **O que falta fazer.** Medir essa mesma cobertura ano a ano em `2013–2022` para acompanhar se o viés muda ao longo da série.
 
+*(Atualização 09/12/2026 — série completa 2013–2023)*: a medição dos 11 anos confirmou que a parcela sem município nas 9 UFs subiu de **37,68%** em `2013` e **36,18%** em `2015` para **68,46%** em `2023`, acompanhando a expansão das fontes livres/LCA não controlada após 2018. [Validação 2013–2023](profiling/base-analitica-2013-2023.md#2-cobertura-anual-do-sicor-20132023).
+
 ### Um contrato pode ocupar várias linhas e cruzar mais de um município ou finalidade
 
-No arquivo completo de 2023, não houve repetição de ordens no complemento (`excesso_juncao_bruta_brl = R$ 0,00`), mostrando que a chave `(REF_BACEN, NU_ORDEM)` casou no máximo uma vez por ordem. Ainda assim, dentro da Amazônia Legal em 2023, dos **126.682** contratos distintos (`REF_BACEN`), **20.280** tiveram mais de uma ordem, **365** apareceram em mais de um município e **3** apareceram em mais de uma finalidade. [Diagnóstico de 2023](profiling/sicor-2023.md#3-completude-das-dimensões-na-amazônia-legal-em-2023).
+No conjunto completo de **2013 a 2023**, o complemento manteve relação exata `0..1` com as operações (`excesso_juncao_bruta = R$ 0,00` e zero chaves duplicadas em todos os 11 anos). Porém, contratos com múltiplas ordens que aparecem em mais de um município (de `42` em `2013` até `569` em `2021` e `365` em `2023`) ou mais de uma finalidade (`123` em `2013` e `3` em `2023`) ocorrem ao longo de toda a série. [Diagnóstico de 2023](profiling/sicor-2023.md#3-completude-das-dimensões-na-amazônia-legal-em-2023) · [Validação 2013–2023](profiling/base-analitica-2013-2023.md#1-conservação-monetária-e-integridade-das-chaves).
 
-**Por que isso importa.** Contar linhas (`NU_ORDEM`) no lugar de contratos (`REF_BACEN`) inflaria o total de contratos em cerca de 22,9% na Amazônia Legal (155.640 ordens para 126.682 contratos). Além disso, ao filtrar por município ou por finalidade, a soma dos contratos de cada grupo pode ser ligeiramente maior que o total único do contrato.
-
-**O que falta fazer.** Validar se o complemento mantém relação 0..1 também nos anos de 2013–2022 e aprovar a regra de contagem de contratos distintos dentro de cada nível de agregação.
+**Por que isso importa.** Contar linhas (`NU_ORDEM`) no lugar de contratos (`REF_BACEN`) inflaria o total de contratos (ex.: 22,9% em 2023). Além disso, ao somar contagens distintas de contratos entre municípios ou finalidades diferentes, o total pode ser ligeiramente menor que a soma das partes (**não-aditividade** prevista no [ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md)).
 
 ### Alguns produtores e instituições têm classificação incompleta na série histórica
 
-Em 2023, na Amazônia Legal, todas as 155.640 ordens localizadas tiveram finalidade, porte do produtor e segmento da instituição preenchidos (sem ocorrência da categoria `5555` ou de CNPJs sem segmento). Porém, nos domínios oficiais do BCB, `Empreendimento.csv` tem 1 código (`00000000000000`) sem finalidade, `SICOR_LISTA_IFS.csv` tem 16 instituições sem segmento (e não possui datas de validade histórica) e `CategoriaEmitente.csv` mostra que a categoria `5555` (“Todas Categorias de Produtores Rurais”) vigorou até `06/01/2013` e os repasses `7777`/`8888` vigoraram até `31/08/2018`. [Domínios do BCB](profiling/sicor-2023.md#1-domínios-oficiais-do-bcb).
+Na Amazônia Legal entre **2013 e 2023**, finalidade e segmento da instituição tiveram **100%** de preenchimento em todos os anos (`0` códigos ausentes ou CNPJs fora do cadastro). Já no porte do produtor, confirmou-se a presença histórica das categorias agregadas ou de repasse: `5555` (“Todas Categorias”) somou **R$ 982.150,16** em `2013` (`113` ordens); `7777` (repasse a cooperativa singular) e `8888` (repasse a cooperativa central) somaram **R$ 301.874.896,23** entre `2013` e `2017`. Todas foram preservadas explicitamente na base analítica. O cadastro `SICOR_LISTA_IFS.csv` continua sem datas de validade histórica. [Domínios do BCB](profiling/sicor-2023.md#1-domínios-oficiais-do-bcb) · [Série histórica](profiling/base-analitica-2013-2023.md#3-completude-histórica-e-categorias-especiais-amazônia-legal).
 
-**Por que isso importa.** Categorias agregadas (`5555`, `7777`, `8888`) ou instituições sem segmento devem aparecer nos anos anteriores da série (2013–2018), e o cadastro atual de instituições pode não refletir mudanças ocorridas ao longo do tempo.
-
-**O que falta fazer.** Medir quantos contratos e reais caem nessas categorias em 2013–2022 e definir como apresentar categorias agregadas ou desconhecidas no painel.
+**Por que isso importa.** Categorias agregadas (`5555`) e repasses (`7777`, `8888`) nos anos de 2013 a 2017 não devem ser misturados silenciosamente com pequeno, médio ou grande produtor, e mudanças históricas no perfil das instituições podem não aparecer no cadastro vigente.
 
 ### A tabela pronta do Banco Central (MDCR) não junta todas as dimensões e falhou nos testes
 
@@ -49,6 +47,8 @@ A lista escolhida tem 772 municípios. Em 21 deles, o limite da Amazônia Legal 
 **Por que isso importa.** Nesses 21 casos, entram na análise principal o crédito e a perda de vegetação dos trechos externos à Amazônia Legal.
 
 **O que falta fazer.** Comparar as duas parcelas de crédito exposto, registrar o total de crédito considerado em cada cálculo e mostrar quanto o resultado mudou.
+
+*(Medição 2013–2023 concluída)*: na série completa, os 21 municípios parciais somaram **R$ 1,79 bilhão** (`0,93%` dos R$ 192,76 bilhões localizados). Excluí-los reduziu a parcela exposta principal em apenas **0,02 ponto percentual** (`97,08%` nos 772 municípios vs. `97,06%` nos 751), e entre `-0,07` e `-0,13` ponto percentual nas sensibilidades de limiar e janela. [Validação 2013–2023](profiling/base-analitica-2013-2023.md#4-municípios-expostos-e-sensibilidade-772-vs-751-municípios).
 
 ### A versão do contorno municipal muda a área medida
 

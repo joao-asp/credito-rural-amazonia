@@ -89,6 +89,12 @@ def executar(args):
         preparar_tabelas_prodes(tabelas, args.offline)
     if args.etapa == "prodes-integral":
         malha, raster, legenda = preparar_espacial(brutos, args.offline, args.baixar_raster)
+    if args.etapa == "base-analitica":
+        from src.sicor import gerar_base_analitica, preparar_sicor
+
+        pasta_sicor, pasta_dominios, manifesto_sicor = preparar_sicor(
+            brutos, args.offline, args.baixar_sicor
+        )
     if args.somente_extrair:
         print(f"Entradas verificadas em {brutos}")
         return
@@ -98,11 +104,21 @@ def executar(args):
     gravar_csv(referencia, ("id_municipio", "municipio", "uf", "inclusao_parcial"), municipios)
     print(f"{len(municipios)} municípios gravados em {referencia}", flush=True)
 
-    if args.etapa in ("prodes-tabular", "prodes-integral"):
+    if args.etapa in ("prodes-tabular", "prodes-integral", "base-analitica"):
         linhas = normalizar_prodes(tabelas, {linha[0] for linha in municipios})
         saida = processados / "prodes_digital_municipio_bioma_ano.csv"
         gravar_csv(saida, ("id_municipio", "ano", "bioma", "incremento_km2"), linhas)
         print(f"{len(linhas)} linhas município–bioma–ano gravadas em {saida}", flush=True)
+
+    if args.etapa == "base-analitica":
+        validacao = gerar_base_analitica(
+            pasta_sicor, pasta_dominios, tabelas, referencia, processados, manifesto_sicor
+        )
+        print(
+            f"Base analítica gerada: {validacao['linhas_base_municipio_ano']} linhas município–ano "
+            f"e {validacao['linhas_base_credito_recortes']} linhas de recortes em {processados}",
+            flush=True,
+        )
 
     if args.etapa == "prodes-integral":
         from src.exploration.prodes_integral import main as comparar
@@ -121,16 +137,23 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--dados", type=Path, default=Path(__file__).resolve().parent / "data",
                      help="Pasta de fontes e resultados (padrão: data/).")
-    cli.add_argument("--etapa", choices=("ibge", "prodes-tabular", "prodes-integral"), default="ibge")
+    cli.add_argument(
+        "--etapa",
+        choices=("ibge", "prodes-tabular", "prodes-integral", "base-analitica"),
+        default="ibge",
+    )
     cli.add_argument("--offline", action="store_true", help="Usa apenas arquivos já baixados.")
     cli.add_argument("--somente-extrair", action="store_true", help="Prepara as entradas sem calcular os CSVs.")
     cli.add_argument("--baixar-raster", action="store_true", help="Autoriza o download do ZIP de 2,03 GB.")
+    cli.add_argument("--baixar-sicor", action="store_true", help="Autoriza o download dos arquivos públicos do Sicor.")
     cli.add_argument("--municipio", nargs="+", help="Códigos IBGE para testar o Prodes integral em um recorte.")
     args = cli.parse_args()
     if args.etapa != "prodes-integral" and (args.baixar_raster or args.municipio):
         cli.error("--baixar-raster e --municipio se aplicam a --etapa prodes-integral.")
-    if args.offline and args.baixar_raster:
-        cli.error("Escolha --offline ou --baixar-raster.")
+    if args.etapa != "base-analitica" and args.baixar_sicor:
+        cli.error("--baixar-sicor se aplica a --etapa base-analitica.")
+    if args.offline and (args.baixar_raster or args.baixar_sicor):
+        cli.error("Escolha --offline ou --baixar-raster/--baixar-sicor.")
 
     try:
         executar(args)
