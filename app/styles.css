@@ -148,7 +148,7 @@ code {
 
 .layout-explorar {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 308px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
 }
@@ -266,6 +266,24 @@ code {
   border: 1px solid var(--border);
 }
 
+.btn-entender-regra {
+  align-self: flex-start;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.1rem 0;
+  color: var(--forest);
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.btn-entender-regra:hover {
+  color: #2d6a4f;
+}
+
 .caixa-regra {
   margin: 0;
   font-size: 0.77rem;
@@ -273,6 +291,10 @@ code {
   color: var(--forest);
   border-left: 3px solid #2d6a4f;
   padding-left: 0.5rem;
+}
+
+.caixa-regra[hidden] {
+  display: none;
 }
 
 .filtros-lista {
@@ -297,12 +319,12 @@ code {
 
 .campo select {
   width: 100%;
-  padding: 0.42rem 0.5rem;
+  padding: 0.42rem 0.38rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: #fff;
   color: var(--text);
-  font-size: 0.84rem;
+  font-size: 0.79rem;
 }
 
 .campo select:focus {

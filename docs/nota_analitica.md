@@ -1,6 +1,6 @@
 # Nota analítica — Crédito rural e desmatamento recente na Amazônia Legal (2013–2023)
 
-**Estudo descritivo (não causal).** Entre **2013 e 2023**, os microdados públicos do Sicor permitem localizar **R$ 192,76 bilhões** (em **reais nominais**, sem ajuste pela inflação) em operações de crédito rural nos **772 municípios** da Amazônia Legal ([ADR-0002](adr/0002-lista-municipal-amazonia-legal.md)). Sob a regra principal aprovada ([ADR-0005](adr/0005-definicao-exposicao-desmatamento.md)), **97,08%** desse valor (**R$ 187,14 bilhões**) foi contratado em municípios que registraram **pelo menos 1,0 km² de perda florestal nos três anos anteriores (`t-3` a `t-1`)**.
+**Estudo descritivo (não causal).** Entre **2013 e 2023**, os microdados públicos do Sicor permitem localizar **R$ 192,76 bilhões** (em **reais nominais**, sem ajuste pela inflação) em operações de crédito rural nos **772 municípios** da Amazônia Legal. Pela regra principal deste estudo (**Recente · 3 anos ≥ 1 km²**), **97,08%** desse valor (**R$ 187,14 bilhões**) foi contratado em municípios que registraram **pelo menos 1,0 km² de perda florestal somada nos três anos anteriores ao contrato**.
 
 Essa medida descreve **exposição no nível municipal**: ela mostra quanto do crédito localizável entrou em municípios com desmatamento recente, e **não** prova que uma operação específica financiou desmatamento nem estabelece relação de causa e efeito.
 
@@ -8,7 +8,7 @@ Essa medida descreve **exposição no nível municipal**: ela mostra quanto do c
 
 ## 1. Evolução 2013–2023 e cobertura dos dados
 
-Em reais nominais, o crédito localizado na Amazônia Legal passou de **R$ 11,95 bilhões** em 2013 (mínimo de **R$ 9,80 bilhões** em 2016) para **R$ 27,31 bilhões** em 2023. Porém, a tabela complementar do Banco Central (`CD_IBGE_MUNICIPIO`) cobre apenas crédito público/equalizado ou enquadrado no Proagro ([ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md)). Nas 9 UFs que formam a Amazônia Legal, a parcela contratada **sem código municipal** dobrou na série, saltando de **37,68%** em 2013 para **68,46%** em 2023 com o avanço de recursos livres e LCA não controlada.
+Em reais nominais, o crédito localizado na Amazônia Legal passou de **R$ 11,95 bilhões** em 2013 (mínimo de **R$ 9,80 bilhões** em 2016) para **R$ 27,31 bilhões** em 2023. Porém, a tabela complementar do Banco Central com o código do município cobre apenas crédito público/equalizado ou enquadrado no Proagro. Nas 9 UFs que formam a Amazônia Legal, a parcela contratada **sem código do município** dobrou na série, saltando de **37,68%** em 2013 para **68,46%** em 2023 com o avanço de recursos livres e LCA não controlada.
 
 ![Evolução do valor localizado e parcela sem município](figuras/01_evolucao_valor_e_cobertura.png)
 
@@ -18,7 +18,7 @@ Apesar da mudança na composição do crédito, a taxa municipal de exposição 
 
 ## 2. Recortes por finalidade, porte, instituição e municípios líderes
 
-| Dimensão (2013–2023, R$ nominais) | Valor localizado (R$ bi) | Part. no total | Exposto `t-3..t-1 ≥ 1 km²` | Sensib. `t-3..t-1 ≥ 10 km²` | Sensib. `ano t ≥ 10 km²` |
+| Dimensão (2013–2023, R$ nominais) | Valor localizado (R$ bi) | Part. no total | Recente · 3 anos ≥ 1 km² | Intenso · 3 anos ≥ 10 km² | No ano intenso · mesmo ano ≥ 10 km² |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Total Amazônia Legal (772 mun.)** | **192,76** | **100,0%** | **97,08%** | **83,76%** | **59,92%** |
 | Finalidade — Investimento | 110,53 | 57,3% | 96,85% | 82,57% | 58,44% |
@@ -34,18 +34,18 @@ Apesar da mudança na composição do crédito, a taxa municipal de exposição 
 | IF — Cooperativa de Crédito | 14,96 | 7,8% | 97,85% | 83,49% | 55,14% |
 | IF — Banco Cooperativo | 8,48 | 4,4% | 96,81% | 80,82% | 51,17% |
 
-* **Diferenças entre grupos:** na regra principal (`≥ 1 km²`), todos os recortes superam 95%, com maior concentração relativa em `Comercialização` (99,91%), `Grande Produtor` (98,20%) e `Bancos Privados` (99,02% sobre o subconjunto localizável). Quando elevamos a régua para `≥ 10 km²` em 3 anos, a distância entre grandes (**87,65%**) e pequenos produtores (**76,49%**) sobe para 11,2 pontos percentuais.
+* **Diferenças entre grupos:** na regra principal (**Recente · 3 anos ≥ 1 km²**), todos os recortes superam 95%, com maior concentração relativa em `Comercialização` (99,91%), `Grande Produtor` (98,20%) e `Bancos Privados` (99,02% sobre o subconjunto localizável). Quando elevamos a régua para **Intenso · 3 anos ≥ 10 km²**, a distância entre grandes (**87,65%**) e pequenos produtores (**76,49%**) sobe para 11,2 pontos percentuais.
 * **Concentração geográfica:** os 10 municípios líderes somaram **R$ 23,73 bilhões** (12,3% do total), encabeçados por Sorriso/MT (**R$ 4,34 bi**), Nova Mutum/MT (**R$ 2,73 bi**), Balsas/MA (**R$ 2,37 bi**) e Porto Velho/RO (**R$ 2,27 bi**), todos 100% expostos na regra principal.
-* **Nota sobre contratos:** um contrato (`REF_BACEN`) pode ter ordens em mais de um município ou finalidade; por isso, contagens distintas por grupo não devem ser somadas entre si.
+* **Nota sobre contratos:** um mesmo código do contrato pode ter operações em mais de um município ou finalidade; por isso, contagens distintas por grupo não devem ser somadas entre si.
 
 ---
 
 ## 3. Análises de sensibilidade e confronto com a CPI (36%)
 
-A escolha de limiar e janela altera muito mais o indicador do que o recorte territorial:
+A escolha de limiar e janela temporal altera muito mais o indicador do que o recorte territorial:
 
-1. **Limiar e janela (772 municípios, 2013–2023):** reduzir a exposição de `t-3..t-1 ≥ 1 km²` (**97,08%**) para `ano t ≥ 1 km²` mantém **92,08%**. Já elevar o corte para **10 km²** reduz para **83,76%** na janela de 3 anos e para **59,92%** no ano corrente `t` (entre 248 e 295 municípios/ano).
-2. **Municípios parcialmente incluídos ([ADR-0003](adr/0003-municipios-parcialmente-incluidos.md)):** excluir os 21 municípios maranhenses parciais (`R$ 1,79 bilhão`, ou 0,93% do valor) reduz a amostra para **751 municípios** (`R$ 190,97 bilhões`) e muda o resultado em no máximo **−0,13 ponto percentual** (**97,06%** na regra principal; **83,64%** em `3a ≥ 10 km²`; **59,79%** em `ano t ≥ 10 km²`).
+1. **Limiar e janela (772 municípios, 2013–2023):** passar de **Recente · 3 anos ≥ 1 km²** (**97,08%**) para **No ano · mesmo ano ≥ 1 km²** mantém **92,08%**. Já elevar o corte para **10 km²** reduz o resultado para **83,76%** na janela de 3 anos (**Intenso**) e para **59,92%** no mesmo ano do contrato (**No ano intenso**, entre 248 e 295 municípios/ano).
+2. **Municípios na fronteira da região:** excluir os 21 municípios do Maranhão que cruzam a fronteira da Amazônia Legal (`R$ 1,79 bilhão`, ou 0,93% do valor) reduz a amostra para **751 municípios** (`R$ 190,97 bilhões`) e muda o resultado em no máximo **−0,13 ponto percentual** (**97,06%** em Recente · 3 anos ≥ 1 km²; **83,64%** em Intenso · 3 anos ≥ 10 km²; **59,79%** em No ano intenso · mesmo ano ≥ 10 km²).
 
 ![Sensibilidades anuais de exposição](figuras/02_exposicao_sensibilidades_anual.png)
 
@@ -53,20 +53,20 @@ A escolha de limiar e janela altera muito mais o indicador do que o recorte terr
 
 | Critério | Estudo CPI/PUC-Rio (referência) | Este estudo (2013–2023 e subperíodo 2020–2023) |
 | --- | --- | --- |
-| **Percentual observado** | **36%** (sobre R$ 567,7 bi) | **97,08%** (`3a ≥ 1 km²`) · **83,76%** (`3a ≥ 10 km²`) · **59,92%** (`ano t ≥ 10 km²`); em `2020–2023`: **97,05% / 83,67% / 60,32%** |
+| **Percentual observado** | **36%** (sobre R$ 567,7 bi) | **97,08%** (`Recente ≥ 1 km²`) · **83,76%** (`Intenso ≥ 10 km²`) · **59,92%** (`No ano intenso ≥ 10 km²`); em `2020–2023`: **97,05% / 83,67% / 60,32%** |
 | **Unidade espacial** | **Imóvel rural (CAR)** — liga o contrato diretamente à propriedade desmatada | **Município inteiro** — todo o crédito de um município acima do limiar conta como exposto, mesmo em imóveis sem desmatamento |
-| **Universo de crédito** | Crédito subsidiado com **CAR identificado** | Operações **localizáveis no complemento do Sicor** (público, equalizado ou Proagro) |
+| **Universo de crédito** | Crédito subsidiado com **CAR identificado** | Operações **localizáveis com código do município** no complemento do Sicor (público, equalizado ou Proagro) |
 | **Recorte geográfico** | Todos os biomas do Brasil | **Amazônia Legal** (772 municípios) |
-| **Período e regra de desmatamento** | `2020–2024`, desmatamento acumulado no imóvel desde `2009` | `2013–2023` (e `2020–2023`), perda florestal municipal em `t-3..t-1` (ou `t`) acima de `1` ou `10 km²` |
+| **Período e regra de desmatamento** | `2020–2024`, desmatamento acumulado no imóvel desde `2009` | `2013–2023` (e `2020–2023`), perda florestal municipal nos 3 anos anteriores (ou no mesmo ano) acima de `1` ou `10 km²` |
 
-A agregação municipal é o principal fator dessa distância: como 81% a 86% dos municípios da Amazônia Legal registram ao menos 1 km² de perda florestal em triênios móveis, o indicador municipal capta a presença regional do crédito em fronteiras com desmatamento, e não o vínculo direto no imóvel.
+A agregação municipal é o principal fator dessa distância: como 81% a 86% dos municípios da Amazônia Legal registram ao menos 1 km² de perda florestal ao somar três anos móveis, o indicador municipal capta a presença regional do crédito em fronteiras com desmatamento, e não o vínculo direto no imóvel.
 
 ---
 
 ## 4. Principais limitações ([registro completo](limitacoes.md))
 
-* **Cobertura parcial do Sicor e viés de composição:** os `68,46%` sem município nas 9 UFs em 2023 concentram-se em fontes livres/LCA (`0430`: 99,46%; `0402`: 99,42%; `0303`: 95,30%; `0201`: 84,47%). Em 2023, ficaram sem localização **91,48%** do valor de **bancos privados** e **83,25%** dos **médios produtores**, contra **28,94%** dos **pequenos produtores** — logo, o universo localizável super-representa bancos públicos e pequenos produtores.
+* **Cobertura parcial do Sicor e viés de composição:** os `68,46%` sem código do município nas 9 UFs em 2023 concentram-se em fontes livres e LCA (`0430`: 99,46%; `0402`: 99,42%; `0303`: 95,30%; `0201`: 84,47%). Em 2023, ficaram sem localização **91,48%** do valor de **bancos privados** e **83,25%** dos **médios produtores**, contra **28,94%** dos **pequenos produtores** — logo, o universo localizável super-representa bancos públicos e pequenos produtores.
 * **Valores nominais:** os valores não foram deflacionados; crescimentos anuais misturam variação real de volume e inflação do período.
 * **Vegetação nativa não florestal:** a série principal usa perda florestal do Prodes Digital para manter consistência 2010–2023 (com divisão bienal no Cerrado até 2012). O piloto raster em Roraima (2023) mostrou que áreas de savana/lavrado mudam fortemente a área medida em municípios como Boa Vista e Normandia (+R$ 3.000,00).
 
-[Tabelas e gráficos em `src/analise.py`](../src/analise.py) · [Dicionário](dicionario.md).
+Documentação técnica e reprodução: [Metodologia](metodologia.md) · [Dicionário](dicionario.md) · [Tabelas e gráficos (`src/analise.py`)](../src/analise.py).

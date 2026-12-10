@@ -101,13 +101,10 @@ def _preparar_nota_markdown(texto):
     """Ajusta caminhos de figuras e links relativos de docs para funcionar dentro de app/."""
     substituicoes = (
         ("](figuras/", "](./data/figuras/"),
-        ("[ADR-0002](adr/0002-lista-municipal-amazonia-legal.md)", "**ADR-0002**"),
-        ("[ADR-0003](adr/0003-municipios-parcialmente-incluidos.md)", "**ADR-0003**"),
-        ("[ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md)", "**ADR-0004**"),
-        ("[ADR-0005](adr/0005-definicao-exposicao-desmatamento.md)", "**ADR-0005**"),
         ("[registro completo](limitacoes.md)", "`docs/limitacoes.md`"),
-        ("[Tabelas e gráficos em `src/analise.py`](../src/analise.py)", "`src/analise.py`"),
+        ("[Metodologia](metodologia.md)", "`docs/metodologia.md`"),
         ("[Dicionário](dicionario.md)", "`docs/dicionario.md`"),
+        ("[Tabelas e gráficos (`src/analise.py`)](../src/analise.py)", "`src/analise.py`"),
     )
     resultado = texto
     for antigo, novo in substituicoes:

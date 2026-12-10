@@ -15,26 +15,26 @@
 
   const REGRAS_DIDATICAS = {
     0: {
-      rotulo: "3 anos anteriores ≥ 1 km² (Regra principal)",
-      curto: "3 anos anteriores ≥ 1 km²",
+      rotulo: "Recente · 3 anos ≥ 1 km² (Principal)",
+      curto: "Recente · 3 anos ≥ 1 km²",
       explicacao:
-        "Marca como exposto o município com pelo menos 1 km² de perda florestal somada nos 3 anos anteriores ao contrato. Teste ≥ 10 km² para ver maior contraste no mapa.",
+        "Marca como exposto o município com pelo menos 1 km² de perda florestal somada nos 3 anos anteriores ao contrato. Teste Intenso (≥ 10 km²) para ver maior contraste no mapa.",
     },
     1: {
-      rotulo: "3 anos anteriores ≥ 10 km² (Sensibilidade — mais restritiva)",
-      curto: "3 anos anteriores ≥ 10 km²",
+      rotulo: "Intenso · 3 anos ≥ 10 km²",
+      curto: "Intenso · 3 anos ≥ 10 km²",
       explicacao:
-        "Marca como exposto apenas o município com 10 km² ou mais de perda florestal nos 3 anos anteriores, destacando áreas de pressão mais intensa.",
+        "Marca como exposto apenas o município com 10 km² ou mais de perda florestal somada nos 3 anos anteriores ao contrato, destacando áreas de pressão mais intensa.",
     },
     2: {
-      rotulo: "Mesmo ano do contrato ≥ 1 km² (Sensibilidade)",
-      curto: "Mesmo ano do contrato ≥ 1 km²",
+      rotulo: "No ano · mesmo ano ≥ 1 km²",
+      curto: "No ano · mesmo ano ≥ 1 km²",
       explicacao:
         "Marca como exposto o município com pelo menos 1 km² de perda florestal registrada no mesmo ano em que o contrato foi firmado.",
     },
     3: {
-      rotulo: "Mesmo ano do contrato ≥ 10 km² (Sensibilidade — mais restritiva)",
-      curto: "Mesmo ano do contrato ≥ 10 km²",
+      rotulo: "No ano intenso · mesmo ano ≥ 10 km²",
+      curto: "No ano intenso · mesmo ano ≥ 10 km²",
       explicacao:
         "Regra mais estrita: marca como exposto apenas o município com 10 km² ou mais de perda florestal registrada no mesmo ano do contrato.",
     },
@@ -1222,7 +1222,7 @@
       mostrarTooltip(
         ev,
         `<strong>${escaparHtml(info[1])} (${info[2]})</strong>
-         ${ehParcial ? '<div><span class="tt-badge">Parcialmente incluído (MA — ADR-0003)</span></div>' : ""}
+         ${ehParcial ? '<div><span class="tt-badge">Cruza a fronteira da Amazônia Legal (MA)</span></div>' : ""}
          <div class="tt-linha"><span>Crédito localizado:</span><span>${fmtBRL.format(tot / 100)}</span></div>
          <div class="tt-linha"><span>${desmLabel}</span><span>${desmValor}</span></div>
          <div class="tt-linha"><span>Situação:</span><span>${status}</span></div>`
@@ -1277,6 +1277,14 @@
       const abrir = popComoLer.hidden;
       popComoLer.hidden = !abrir;
       btnComoLer.setAttribute("aria-expanded", String(abrir));
+    });
+
+    const btnEntenderRegra = document.getElementById("btn-entender-regra");
+    const boxExplicacaoRegra = document.getElementById("explicacao-regra");
+    btnEntenderRegra.addEventListener("click", () => {
+      const abrir = boxExplicacaoRegra.hidden;
+      boxExplicacaoRegra.hidden = !abrir;
+      btnEntenderRegra.setAttribute("aria-expanded", String(abrir));
     });
     document.addEventListener("click", (e) => {
       if (!popComoLer.hidden && !popComoLer.contains(e.target) && e.target !== btnComoLer) {

@@ -81,10 +81,10 @@
             </button>
             <div id="popover-como-ler" class="popover-como-ler" hidden>
               <p>
-                <strong>Leitura descritiva (não causal):</strong> mostra quanto do crédito rural localizável entrou em municípios que ultrapassaram determinado limiar de perda florestal, sem provar que uma operação específica financiou desmatamento.
+                <strong>Leitura descritiva (não causal):</strong> mostra quanto do crédito rural localizável entrou em municípios com desmatamento acima do limiar escolhido, sem provar que uma operação específica financiou desmatamento.
               </p>
               <p>
-                <strong>Universo:</strong> microdados do Sicor com código municipal no complemento público do Banco Central (valores nominais sem inflação).
+                <strong>Universo:</strong> microdados públicos do Sicor que informam o código do município no complemento do Banco Central (valores nominais sem ajuste pela inflação).
               </p>
             </div>
           </div>
@@ -94,7 +94,16 @@
               <span>Regra de exposição</span>
               <select id="filtro-regra"></select>
             </label>
-            <p id="explicacao-regra" class="caixa-regra">
+            <button
+              id="btn-entender-regra"
+              class="btn-entender-regra"
+              type="button"
+              aria-expanded="false"
+              aria-controls="explicacao-regra"
+            >
+              Entender esta regra (?)
+            </button>
+            <p id="explicacao-regra" class="caixa-regra" hidden>
               Marca como exposto o município com pelo menos 1 km² de perda florestal somada nos 3 anos anteriores ao contrato.
             </p>
           </div>
@@ -138,8 +147,8 @@
               <button
                 type="button"
                 class="dica-icone"
-                aria-label="Explicação sobre os 21 municípios parciais"
-                data-dica="Exclui os 21 municípios parcialmente incluídos na Amazônia Legal (todos no Maranhão) para testar a sensibilidade territorial (ADR-0003)."
+                aria-label="Explicação sobre os 21 municípios na fronteira da região"
+                data-dica="Exclui os 21 municípios do Maranhão que cruzam a fronteira da Amazônia Legal, mantendo apenas os 751 inteiramente dentro da região."
               >?</button>
             </label>
           </div>
@@ -167,8 +176,8 @@
                 <button
                   type="button"
                   class="dica-icone"
-                  aria-label="Aviso sobre não-aditividade de contratos"
-                  data-dica="Soma de contratos distintos (REF_BACEN) por grupo e ano. Não some entre grupos ou anos diferentes: um mesmo contrato pode envolver mais de um município ou finalidade."
+                  aria-label="Aviso sobre contagem de contratos"
+                  data-dica="Contagem de contratos distintos por grupo e ano. Não some entre grupos ou anos diferentes: um mesmo contrato pode envolver mais de um município ou finalidade."
                 >?</button>
               </p>
               <p id="kpi-contratos" class="kpi-valor">—</p>
@@ -214,7 +223,7 @@
                 <div class="legenda-grupo legenda-outros">
                   <span class="legenda-item"><i class="swatch swatch-abaixo"></i> Abaixo do limiar (com crédito)</span>
                   <span class="legenda-item"><i class="swatch swatch-zero"></i> Sem crédito no recorte</span>
-                  <span class="legenda-item"><i class="swatch swatch-excluido"></i> Excluído (21 parciais)</span>
+                  <span class="legenda-item"><i class="swatch swatch-excluido"></i> Excluído (21 na fronteira)</span>
                 </div>
               </div>
             </article>
@@ -267,7 +276,7 @@
               </div>
               <div id="barras-finalidade" class="barras-lista"></div>
               <p id="aviso-ocultos-finalidade" class="aviso-ocultos" hidden></p>
-              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre finalidades.</p>
+              <p class="rodape-card">Um mesmo código do contrato pode aparecer em mais de uma finalidade; não some contagens entre grupos.</p>
             </article>
 
             <article class="card grafico-card">
@@ -279,19 +288,19 @@
               </div>
               <div id="barras-porte" class="barras-lista"></div>
               <p id="aviso-ocultos-porte" class="aviso-ocultos" hidden></p>
-              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre portes.</p>
+              <p class="rodape-card">Um mesmo código do contrato pode envolver diferentes categorias; não some contagens entre portes.</p>
             </article>
 
             <article class="card grafico-card">
               <div class="card-cabecalho">
                 <div>
                   <h2>Por instituição financeira</h2>
-                  <p class="card-subtitulo">Em 2023, 91,48% do crédito de bancos privados ficou sem código municipal.</p>
+                  <p class="card-subtitulo">Em 2023, 91,48% do crédito de bancos privados ficou sem código do município.</p>
                 </div>
               </div>
               <div id="barras-segmento" class="barras-lista"></div>
               <p id="aviso-ocultos-segmento" class="aviso-ocultos" hidden></p>
-              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre instituições.</p>
+              <p class="rodape-card">Um mesmo código do contrato pode envolver mais de uma instituição; não some contagens entre grupos.</p>
             </article>
           </section>
         </div>
@@ -303,18 +312,18 @@
       <div class="nota-destaques">
         <article class="card destaque-card">
           <span class="destaque-selo">Síntese da regra principal</span>
-          <h3>97,08% em municípios com ≥ 1 km² nos 3 anos anteriores</h3>
-          <p>De R$ 192,76 bi localizados (2013–2023), R$ 187,14 bi ocorreram em municípios acima do limiar. Em 751 municípios (excluindo 21 parciais), varia apenas −0,02 p.p. (97,06%).</p>
+          <h3>97,08% em municípios com desmatamento recente (≥ 1 km² nos 3 anos anteriores)</h3>
+          <p>De R$ 192,76 bi localizados (2013–2023), R$ 187,14 bi ocorreram em municípios acima do limiar. Excluindo os 21 municípios do Maranhão que cruzam a fronteira da Amazônia Legal, varia apenas −0,02 p.p. (97,06%).</p>
         </article>
         <article class="card destaque-card">
           <span class="destaque-selo">Por que difere dos 36% da CPI?</span>
           <h3>Unidade município vs. imóvel rural (CAR)</h3>
-          <p>O estudo CPI/PUC-Rio mede desmatamento no imóvel (CAR) em 2020–2024. Aqui medimos o município inteiro na Amazônia Legal (onde 81%–86% dos municípios atingem ≥ 1 km² em 3 anos).</p>
+          <p>O estudo CPI/PUC-Rio mede desmatamento no imóvel (CAR) em 2020–2024. Aqui medimos o município inteiro na Amazônia Legal (onde 81%–86% dos municípios atingem ≥ 1 km² nos 3 anos anteriores).</p>
         </article>
         <article class="card destaque-card destaque-alerta">
           <span class="destaque-selo">Limite estrutural do Sicor</span>
-          <h3>68,46% sem município nas 9 UFs (2023)</h3>
-          <p>O campo <code>CD_IBGE_MUNICIPIO</code> cobre crédito público/Proagro, deixando sem localização 91,48% dos bancos privados e 83,25% dos médios produtores em 2023.</p>
+          <h3>68,46% sem código do município nas 9 UFs (2023)</h3>
+          <p>O código do município no Sicor cobre apenas crédito público/equalizado ou com Proagro, deixando sem localização 91,48% dos bancos privados e 83,25% dos médios produtores em 2023.</p>
         </article>
       </div>
 
