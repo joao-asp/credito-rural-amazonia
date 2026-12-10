@@ -3,7 +3,7 @@
 ## Escopo e objetivos
 
 1. Retirar `apresentacao.pdf` e `docs/apresentacao/` do histórico Git local antes do primeiro push para o GitHub, mantendo todos os arquivos locais intactos no disco para revisão manual do candidato.
-2. Consolidar a documentação de reprodutibilidade e transparência ([requirements.txt](../../requirements.txt), [README.md](../../README.md), [USO_DE_IA.md](../../USO_DE_IA.md) e [historico_uso_de_ia.md](historico_uso_de_ia.md)).
+2. Consolidar a documentação de reprodutibilidade e transparência ([requirements.txt](../../requirements.txt), [README.md](../../README.md), [USO_DE_IA.md](../../USO_DE_IA.md) e `docs/logs/historico_uso_de_ia.md` (mantido localmente fora do Git)).
 3. Validar testes e painel, criar o commit de preparação (`T09`), executar `git push -u origin main` e monitorar o workflow `.github/workflows/ci-pages.yml` e a publicação no GitHub Pages.
 
 ## Ações executadas
@@ -15,7 +15,7 @@
 - **Reprodutibilidade e transparência (T09):**
   - Criado [requirements.txt](../../requirements.txt) consolidando as dependências do pipeline, análises gráficas, testes e exportação do painel (`numpy`, `pyproj`, `rasterio`, `shapely`, `pyshp`, `matplotlib`).
   - Atualizado [README.md](../../README.md) com síntese descritiva (não causal), link do painel (`https://joao-asp.github.io/credito-rural-amazonia/`), requisitos de ambiente, tabela com ordem e tempos aproximados (`--etapa prodes-tabular` < 10 s, `--etapa base-analitica` ~11 min), mapeamento de saídas e links documentais.
-  - Enxugado [USO_DE_IA.md](../../USO_DE_IA.md) (~1 página) nos 5 critérios exigidos pelo enunciado (com rascunho marcado para revisão manual do candidato na seção 5), movendo o histórico cronológico completo para [historico_uso_de_ia.md](historico_uso_de_ia.md).
+  - Enxugado [USO_DE_IA.md](../../USO_DE_IA.md) (~1 página) nos 5 critérios exigidos pelo enunciado (com rascunho marcado para revisão manual do candidato na seção 5), transferindo o histórico detalhado para `docs/logs/historico_uso_de_ia.md` (mantido localmente fora do Git).
   - Atualizados [.agents/STATE.md](../../.agents/STATE.md), [.agents/TASKS.md](../../.agents/TASKS.md) e [.agents/HANDOFF.md](../../.agents/HANDOFF.md).
 
 ## Verificações executadas e resultados

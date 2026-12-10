@@ -43,3 +43,6 @@ __pycache__/
 
 # Materiais auxiliares da apresentação (apenas apresentacao.pdf vai à raiz na entrega final)
 /docs/apresentacao/
+
+# Histórico detalhado local de sessões de IA (resumo consolidado em USO_DE_IA.md)
+/docs/logs/historico_uso_de_ia.md
