@@ -135,6 +135,15 @@ Para abrir o painel localmente logo após clonar (sem precisar rodar o passo 2, 
 python3 -m http.server 8000 --directory app
 ```
 
+## Próximos passos (evolução do MVP)
+
+Este projeto foi desenhado como um **MVP sólido e reprodutível**, e as limitações mapeadas em [docs/limitacoes.md](docs/limitacoes.md) apontam diretamente para as próximas evoluções de metodologia e produto:
+
+- **Métricas proporcionais e contínuas de exposição:** os cortes absolutos atuais (`≥ 1 km²` e `≥ 10 km²` em 3 anos) funcionam como limiares operacionais claros, mas tratam municípios de tamanhos muito distintos de forma igual (`1 km²` representa `0,2%` de um município de `500 km²`, contra `0,002%` em um de `50.000 km²`). O próximo passo é manter o critério atual como linha de base e adicionar uma camada de robustez com **taxa relativa à floresta inicial** (`perda_3anos / floresta_inicial`), taxa sobre a área municipal, **indicadores contínuos** (sem binarizar tudo em sim/não) e regras combinadas (`≥ 1 km²` e percentual mínimo sobre a floresta).
+- **Escala do imóvel rural (CAR / glebas) e lacuna de cobertura:** integrar cruzamentos espaciais com polígonos do CAR e glebas georreferenciadas do Sicor quando disponíveis, reduzindo a distância entre a leitura municipal e a propriedade rural e mitigando a ausência de código municipal no dado público (`68,46%` nas 9 UFs em 2023, sobretudo em bancos privados).
+- **Deflação monetária e vegetação não florestal:** aplicar deflação por índice oficial (IPCA) para comparar volumes em reais constantes e estender a série histórica para vegetação nativa não florestal (como savana/lavrado e Cerrado).
+- **Evolução do painel e automação:** permitir alternar no dashboard entre exposição binária e contínua/proporcional, adicionar comparação direta entre municípios e agendar atualizações periódicas no GitHub Actions a cada nova safra anual publicada pelo Banco Central e pelo INPE.
+
 ## Estrutura do repositório e documentação
 
 | Caminho | Conteúdo |
@@ -155,4 +164,4 @@ python3 -m http.server 8000 --directory app
 - **Guia de ETL e execução em Docker:** [docs/etl.md](docs/etl.md)
 - **Nota analítica e comparação com a CPI/PUC-Rio:** [docs/nota_analitica.md](docs/nota_analitica.md)
 - **Qualidade dos dados e limitações:** [docs/limitacoes.md](docs/limitacoes.md)
-- **Uso de inteligência artificial:** [USO_DE_IA.md](USO_DE_IA.md) · [Histórico detalhado por sessão](docs/logs/historico_uso_de_ia.md)
+- **Uso de inteligência artificial:** [USO_DE_IA.md](USO_DE_IA.md)

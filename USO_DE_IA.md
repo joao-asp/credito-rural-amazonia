@@ -1,6 +1,6 @@
 # Uso de Inteligência Artificial
 
-Usei ferramentas de IA como apoio de engenharia e pesquisa ao longo deste projeto, mas todas as decisões de método, recortes, visual e validação dos números passaram pela minha revisão. O histórico detalhado por sessão está registrado em [docs/logs/historico_uso_de_ia.md](docs/logs/historico_uso_de_ia.md).
+Usei ferramentas de IA como apoio de engenharia e pesquisa ao longo deste projeto, mas todas as decisões de método, recortes, visual e validação dos números passaram pela minha revisão. Durante o desenvolvimento, mantive registros locais por sessão para acompanhar cada etapa, decisão e correção feita com apoio de IA, e reuni neste documento o resumo consolidado desse processo.
 
 ## 1. Ferramentas que usei
 

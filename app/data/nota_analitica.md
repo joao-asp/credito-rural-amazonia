@@ -69,4 +69,15 @@ A agregação municipal é o principal fator dessa distância: como 81% a 86% do
 * **Valores nominais:** os valores não foram deflacionados; crescimentos anuais misturam variação real de volume e inflação do período.
 * **Vegetação nativa não florestal:** a série principal usa perda florestal do Prodes Digital para manter consistência 2010–2023 (com divisão bienal no Cerrado até 2012). O piloto raster em Roraima (2023) mostrou que áreas de savana/lavrado mudam fortemente a área medida em municípios como Boa Vista e Normandia (+R$ 3.000,00).
 
+---
+
+## 5. Próximos passos e evolução metodológica (visão de MVP)
+
+Esta entrega funciona como um **MVP descritivo e auditável**. A partir das limitações acima, quatro frentes orientam a evolução natural da metodologia e do painel:
+
+1. **Robustez dos limiares com medidas proporcionais e contínuas:** a regra principal (`≥ 1 km²` em três anos) é um **limiar operacional** para identificar presença de perda florestal, mas um corte absoluto trata municípios de escalas muito diferentes como equivalentes (`1 km²` equivale a `0,2%` de um município de `500 km²`, mas a `0,002%` de um município de `50.000 km²`). Sem substituir o resultado principal já documentado, o próximo passo é acrescentar taxas relativas à **área de floresta disponível no início da janela** (`perda_3anos / floresta_inicial`) e à área municipal, indicadores contínuos (sem reduzir tudo a binário) e regras combinadas (`perda ≥ 1 km²` **e** percentual mínimo sobre a floresta inicial calibrado pela distribuição observada), além da normalização pela variação histórica de cada município.
+2. **Aproximação da escala do imóvel (CAR / glebas) e cobertura de bancos privados:** incorporar dados espaciais de imóveis rurais (CAR) e glebas georreferenciadas do Sicor quando disponíveis, reduzindo o salto de escala entre município e propriedade e mitigando a lacuna de `68,46%` sem município no dado público em 2023.
+3. **Valores reais (deflação) e vegetação nativa não florestal:** deflacionar a série nominal por índice oficial (IPCA) para separar volume real de inflação e ampliar o acompanhamento para supressão de vegetação nativa não florestal em toda a série.
+4. **Evolução do painel interativo:** incluir no dashboard a troca entre visualização binária (limiar operacional) e contínua/proporcional (taxa sobre floresta inicial), comparador de municípios e atualização periódica automatizada a cada nova publicação anual do Banco Central e do INPE.
+
 Documentação técnica e reprodução: `docs/metodologia.md` · `docs/dicionario.md` · `src/analise.py`.
