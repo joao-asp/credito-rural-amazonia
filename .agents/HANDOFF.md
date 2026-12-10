@@ -1,6 +1,6 @@
 # Próximo passo em 09/12/2026
 
-Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e o [log da implementação do painel e CI](../docs/logs/2026-12-09-painel-e-ci.md).
+Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e os registros de implementação do painel ([inicial](../docs/logs/2026-12-09-painel-e-ci.md) · [refinamento de UX](../docs/logs/2026-12-09-painel-ux.md)).
 
 0. **T08 — Apresentação (`apresentacao.pdf`) e preparação para arguição:**
    - Produzir até 15 slides usando os gráficos de `docs/figuras/`, o fluxograma de arquitetura do pipeline e capturas reais do painel em `app/` (incluindo mapa, comparação com os 36% da CPI/PUC-Rio, sensibilidades 751 vs. 772 e limitações dos 68,46% sem município no Sicor).

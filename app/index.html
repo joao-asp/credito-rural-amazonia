@@ -10,11 +10,9 @@
   <header class="topo">
     <div class="topo-conteudo">
       <div class="topo-texto">
-        <p class="etiqueta">Estudo descritivo (não causal) • Sicor/BCB + Prodes Digital/INPE + IBGE 2022</p>
-        <h1>Crédito Rural e Exposição ao Desmatamento na Amazônia Legal</h1>
+        <h1>Crédito Rural e Desmatamento na Amazônia Legal</h1>
         <p class="subtitulo">
-          Série 2013–2023 em <strong>reais nominais</strong> (sem ajuste pela inflação) para os
-          772 municípios da Amazônia Legal com crédito localizável no complemento do Sicor.
+          Estudo descritivo (não causal) • 2013–2023 • Valores em reais nominais
         </p>
       </div>
       <nav class="abas" role="tablist" aria-label="Navegação do painel">
@@ -27,7 +25,7 @@
           data-tab="explorar"
           type="button"
         >
-          Explorar Exposição &amp; Mapa
+          Explorar Mapa
         </button>
         <button
           id="tab-btn-nota"
@@ -50,202 +48,254 @@
     </div>
 
     <section id="painel-explorar" class="aba-painel ativa" role="tabpanel" aria-labelledby="tab-btn-explorar">
-      <!-- Filtros -->
-      <section class="card filtros-card" aria-label="Filtros da análise">
-        <div class="filtros-topo">
-          <h2>Filtros analíticos</h2>
-          <div class="filtros-acoes">
-            <span id="resumo-recorte" class="resumo-recorte">Recorte completo: 2013–2023 • 772 municípios</span>
-            <button id="btn-limpar" class="btn-secundario" type="button">Limpar filtros</button>
+      <div class="barra-mobile-filtros">
+        <button
+          id="btn-toggle-filtros"
+          class="btn-secundario"
+          type="button"
+          aria-expanded="true"
+          aria-controls="sidebar-filtros"
+        >
+          Ocultar filtros
+        </button>
+        <span id="resumo-recorte-mobile" class="resumo-recorte">2013–2023 • 9 UFs • 772 mun.</span>
+      </div>
+
+      <div class="layout-explorar">
+        <!-- Sidebar esquerda de filtros -->
+        <aside id="sidebar-filtros" class="card sidebar-filtros" aria-label="Filtros da análise">
+          <div class="sidebar-topo">
+            <h2>Filtros</h2>
+            <button id="btn-limpar" class="btn-secundario" type="button">Limpar</button>
           </div>
-        </div>
 
-        <div class="filtros-grade">
-          <label class="campo">
-            <span>Ano</span>
-            <select id="filtro-ano"></select>
-          </label>
-
-          <label class="campo">
-            <span>UF (Amazônia Legal)</span>
-            <select id="filtro-uf"></select>
-          </label>
-
-          <label class="campo">
-            <span>Município</span>
-            <select id="filtro-municipio"></select>
-          </label>
-
-          <label class="campo">
-            <span>Finalidade</span>
-            <select id="filtro-finalidade"></select>
-          </label>
-
-          <label class="campo">
-            <span>Porte do produtor</span>
-            <select id="filtro-porte"></select>
-          </label>
-
-          <label class="campo">
-            <span>Tipo de instituição financeira</span>
-            <select id="filtro-segmento"></select>
-          </label>
-
-          <label class="campo campo-regra">
-            <span>Regra de exposição (ADR-0005)</span>
-            <select id="filtro-regra"></select>
-          </label>
-        </div>
-
-        <div class="filtros-rodape">
-          <label class="checkbox-parcial">
-            <input id="filtro-excluir-parciais" type="checkbox" />
-            <span>
-              Excluir 21 municípios parcialmente incluídos no recorte (<strong>751 municípios</strong> — sensibilidade ADR-0003)
-            </span>
-          </label>
-          <p class="aviso-metodologico">
-            <strong>Interpretação:</strong> exposição municipal indica contratação em município com desmatamento acima do limiar escolhido; não prova que a operação financiou desmatamento.
-          </p>
-        </div>
-      </section>
-
-      <!-- KPIs -->
-      <section class="kpis-grade" aria-label="Indicadores principais">
-        <article class="card kpi-card">
-          <p class="kpi-titulo">Valor localizado (R$ nominais)</p>
-          <p id="kpi-valor-total" class="kpi-valor">—</p>
-          <p id="kpi-valor-total-detalhe" class="kpi-subtitulo">—</p>
-        </article>
-
-        <article class="card kpi-card kpi-destaque">
-          <p class="kpi-titulo">Valor em municípios expostos</p>
-          <p id="kpi-valor-exposto" class="kpi-valor">—</p>
-          <p id="kpi-valor-exposto-detalhe" class="kpi-subtitulo">—</p>
-        </article>
-
-        <article class="card kpi-card">
-          <p class="kpi-titulo">% do crédito exposto</p>
-          <p id="kpi-pct-exposto" class="kpi-valor">—</p>
-          <p id="kpi-pct-exposto-detalhe" class="kpi-subtitulo">—</p>
-        </article>
-
-        <article class="card kpi-card">
-          <p class="kpi-titulo">Contratos no recorte</p>
-          <p id="kpi-contratos" class="kpi-valor">—</p>
-          <p id="kpi-contratos-detalhe" class="kpi-subtitulo">
-            Soma de <code>REF_BACEN</code> distintos por grupo/ano. <strong>Não aditivo entre grupos</strong> (um contrato pode abranger &gt;1 município ou finalidade).
-          </p>
-        </article>
-
-        <article class="card kpi-card kpi-alerta">
-          <p class="kpi-titulo">% sem município (9 UFs)</p>
-          <p id="kpi-sem-municipio" class="kpi-valor">—</p>
-          <p id="kpi-sem-municipio-detalhe" class="kpi-subtitulo">—</p>
-        </article>
-      </section>
-
-      <!-- Mapa + Evolução Anual -->
-      <section class="grade-principal">
-        <article class="card mapa-card">
-          <div class="card-cabecalho">
-            <div>
-              <h2>Mapa coroplético dos 772 municípios</h2>
-              <p id="mapa-subtitulo" class="card-subtitulo">
-                Passe o cursor para detalhes; clique em um município para filtrar.
+          <div class="guia-painel-wrap">
+            <button
+              id="btn-como-ler"
+              class="btn-guia"
+              type="button"
+              aria-expanded="false"
+              aria-controls="popover-como-ler"
+            >
+              Como ler este painel (?)
+            </button>
+            <div id="popover-como-ler" class="popover-como-ler" hidden>
+              <p>
+                <strong>Leitura descritiva (não causal):</strong> mostra quanto do crédito rural localizável entrou em municípios que ultrapassaram determinado limiar de perda florestal, sem provar que uma operação específica financiou desmatamento.
+              </p>
+              <p>
+                <strong>Universo:</strong> microdados do Sicor com código municipal no complemento público do Banco Central (valores nominais sem inflação).
               </p>
             </div>
-            <div class="mapa-controles" aria-label="Controles do mapa">
-              <button id="btn-zoom-in" type="button" title="Aproximar">+</button>
-              <button id="btn-zoom-out" type="button" title="Afastar">&minus;</button>
-              <button id="btn-zoom-reset" type="button" title="Reiniciar enquadramento">Resetar</button>
-            </div>
           </div>
 
-          <div id="mapa-container" class="mapa-container">
-            <svg id="mapa-svg" viewBox="0 0 820 620" role="img" aria-label="Mapa municipal da Amazônia Legal"></svg>
+          <div class="bloco-regra">
+            <label class="campo">
+              <span>Regra de exposição</span>
+              <select id="filtro-regra"></select>
+            </label>
+            <p id="explicacao-regra" class="caixa-regra">
+              Marca como exposto o município com pelo menos 1 km² de perda florestal somada nos 3 anos anteriores ao contrato.
+            </p>
           </div>
 
-          <div class="mapa-legenda" aria-label="Legenda do mapa">
-            <span class="legenda-item"><i class="swatch swatch-q1"></i> Exposto (menor volume)</span>
-            <span class="legenda-item"><i class="swatch swatch-q2"></i> Exposto (médio)</span>
-            <span class="legenda-item"><i class="swatch swatch-q3"></i> Exposto (alto)</span>
-            <span class="legenda-item"><i class="swatch swatch-q4"></i> Exposto (muito alto)</span>
-            <span class="legenda-item"><i class="swatch swatch-abaixo"></i> Abaixo do limiar (c/ crédito)</span>
-            <span class="legenda-item"><i class="swatch swatch-zero"></i> Sem crédito no recorte</span>
-            <span class="legenda-item"><i class="swatch swatch-excluido"></i> Excluído (21 parciais)</span>
-          </div>
-        </article>
+          <div class="filtros-lista">
+            <label class="campo">
+              <span>Ano</span>
+              <select id="filtro-ano"></select>
+            </label>
 
-        <div class="coluna-lateral">
-          <article class="card grafico-card">
-            <div class="card-cabecalho">
-              <div>
-                <h2>Evolução anual (2013–2023)</h2>
-                <p class="card-subtitulo">Valores nominais (R$ bi) e % exposto. Clique em uma barra para filtrar o ano.</p>
+            <label class="campo">
+              <span>UF (Amazônia Legal)</span>
+              <select id="filtro-uf"></select>
+            </label>
+
+            <label class="campo">
+              <span>Município</span>
+              <select id="filtro-municipio"></select>
+            </label>
+
+            <label class="campo">
+              <span>Finalidade</span>
+              <select id="filtro-finalidade"></select>
+            </label>
+
+            <label class="campo">
+              <span>Porte do produtor</span>
+              <select id="filtro-porte"></select>
+            </label>
+
+            <label class="campo">
+              <span>Instituição financeira</span>
+              <select id="filtro-segmento"></select>
+            </label>
+          </div>
+
+          <div class="sidebar-rodape">
+            <label class="checkbox-parcial">
+              <input id="filtro-excluir-parciais" type="checkbox" />
+              <span>Apenas municípios 100% dentro da Amazônia Legal (751)</span>
+              <button
+                type="button"
+                class="dica-icone"
+                aria-label="Explicação sobre os 21 municípios parciais"
+                data-dica="Exclui os 21 municípios parcialmente incluídos na Amazônia Legal (todos no Maranhão) para testar a sensibilidade territorial (ADR-0003)."
+              >?</button>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Área principal -->
+        <div class="area-principal">
+          <!-- 4 KPIs enxutos -->
+          <section class="kpis-grade" aria-label="Indicadores principais">
+            <article class="card kpi-card">
+              <p class="kpi-titulo">Crédito localizado</p>
+              <p id="kpi-valor-total" class="kpi-valor">—</p>
+              <p id="kpi-valor-total-detalhe" class="kpi-subtitulo">—</p>
+            </article>
+
+            <article class="card kpi-card kpi-destaque">
+              <p class="kpi-titulo">Crédito em municípios expostos</p>
+              <p id="kpi-pct-exposto" class="kpi-valor">—</p>
+              <p id="kpi-valor-exposto-detalhe" class="kpi-subtitulo">—</p>
+            </article>
+
+            <article class="card kpi-card">
+              <p class="kpi-titulo kpi-titulo-com-dica">
+                <span>Contratos no recorte</span>
+                <button
+                  type="button"
+                  class="dica-icone"
+                  aria-label="Aviso sobre não-aditividade de contratos"
+                  data-dica="Soma de contratos distintos (REF_BACEN) por grupo e ano. Não some entre grupos ou anos diferentes: um mesmo contrato pode envolver mais de um município ou finalidade."
+                >?</button>
+              </p>
+              <p id="kpi-contratos" class="kpi-valor">—</p>
+              <p id="kpi-contratos-detalhe" class="kpi-subtitulo">—</p>
+            </article>
+
+            <article class="card kpi-card kpi-alerta">
+              <p class="kpi-titulo">Sem município no Sicor (9 UFs)</p>
+              <p id="kpi-sem-municipio" class="kpi-valor">—</p>
+              <p id="kpi-sem-municipio-detalhe" class="kpi-subtitulo">Crédito fora do complemento público</p>
+            </article>
+          </section>
+
+          <!-- Primeira dobra: Mapa protagonista + Evolução Anual & Top 10 -->
+          <section class="grade-principal">
+            <article class="card mapa-card">
+              <div class="card-cabecalho">
+                <div>
+                  <div class="mapa-titulo-linha">
+                    <h2>Mapa municipal de exposição</h2>
+                    <span id="resumo-recorte" class="resumo-recorte">2013–2023 • 9 UFs • 772 mun.</span>
+                  </div>
+                  <p class="card-subtitulo">
+                    Passe o cursor para detalhes; clique em um município para filtrar.
+                  </p>
+                </div>
+                <div class="mapa-controles" aria-label="Controles do mapa">
+                  <button id="btn-zoom-in" type="button" title="Aproximar">+</button>
+                  <button id="btn-zoom-out" type="button" title="Afastar">&minus;</button>
+                  <button id="btn-zoom-reset" type="button" title="Reiniciar enquadramento">Resetar</button>
+                </div>
               </div>
-            </div>
-            <div id="grafico-evolucao-wrap" class="grafico-wrap">
-              <svg id="grafico-evolucao" viewBox="0 0 560 270" role="img" aria-label="Evolução anual do crédito localizado e exposto"></svg>
-            </div>
-          </article>
 
-          <article class="card top10-card">
-            <div class="card-cabecalho">
-              <div>
-                <h2>Top 10 municípios no recorte</h2>
-                <p class="card-subtitulo">Ordenados por valor localizado (R$ nominais). Clique para focar no mapa.</p>
+              <div id="mapa-container" class="mapa-container">
+                <svg id="mapa-svg" viewBox="0 0 820 620" role="img" aria-label="Mapa municipal da Amazônia Legal"></svg>
               </div>
+
+              <div class="mapa-legenda" aria-label="Legenda do mapa">
+                <div class="legenda-grupo">
+                  <span class="legenda-grupo-titulo">Volume de crédito (R$) em municípios expostos:</span>
+                  <div id="legenda-faixas-expostos" class="legenda-faixas"></div>
+                </div>
+                <div class="legenda-grupo legenda-outros">
+                  <span class="legenda-item"><i class="swatch swatch-abaixo"></i> Abaixo do limiar (com crédito)</span>
+                  <span class="legenda-item"><i class="swatch swatch-zero"></i> Sem crédito no recorte</span>
+                  <span class="legenda-item"><i class="swatch swatch-excluido"></i> Excluído (21 parciais)</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="coluna-lateral">
+              <article class="card grafico-card">
+                <div class="card-cabecalho">
+                  <div>
+                    <h2>Evolução anual (2013–2023)</h2>
+                    <p class="card-subtitulo">Valores nominais (R$ bi) e % exposto. Clique na barra para filtrar o ano.</p>
+                  </div>
+                </div>
+                <div id="grafico-evolucao-wrap" class="grafico-wrap">
+                  <svg id="grafico-evolucao" viewBox="0 0 560 250" role="img" aria-label="Evolução anual do crédito localizado e exposto"></svg>
+                </div>
+              </article>
+
+              <article class="card top10-card">
+                <div class="card-cabecalho">
+                  <div>
+                    <h2>Top 10 municípios no recorte</h2>
+                    <p class="card-subtitulo">Por valor localizado (R$ nominais). Clique na linha para filtrar.</p>
+                  </div>
+                </div>
+                <div class="tabela-rolavel">
+                  <table class="tabela-compacta">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Município</th>
+                        <th class="num">Valor (R$)</th>
+                        <th class="num">% Exposto</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-top10"></tbody>
+                  </table>
+                </div>
+              </article>
             </div>
-            <div class="tabela-rolavel">
-              <table class="tabela-compacta">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Município</th>
-                    <th class="num">Valor (R$)</th>
-                    <th class="num">% Exposto</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-top10"></tbody>
-              </table>
-            </div>
-          </article>
+          </section>
+
+          <!-- 3 cards inferiores limpos -->
+          <section class="grade-recortes" aria-label="Recortes analíticos">
+            <article class="card grafico-card">
+              <div class="card-cabecalho">
+                <div>
+                  <h2>Por finalidade</h2>
+                  <p class="card-subtitulo">Total localizado e parcela exposta (laranja). Clique para filtrar.</p>
+                </div>
+              </div>
+              <div id="barras-finalidade" class="barras-lista"></div>
+              <p id="aviso-ocultos-finalidade" class="aviso-ocultos" hidden></p>
+              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre finalidades.</p>
+            </article>
+
+            <article class="card grafico-card">
+              <div class="card-cabecalho">
+                <div>
+                  <h2>Por porte do produtor</h2>
+                  <p class="card-subtitulo">Total localizado e parcela exposta (laranja). Clique para filtrar.</p>
+                </div>
+              </div>
+              <div id="barras-porte" class="barras-lista"></div>
+              <p id="aviso-ocultos-porte" class="aviso-ocultos" hidden></p>
+              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre portes.</p>
+            </article>
+
+            <article class="card grafico-card">
+              <div class="card-cabecalho">
+                <div>
+                  <h2>Por instituição financeira</h2>
+                  <p class="card-subtitulo">Em 2023, 91,48% do crédito de bancos privados ficou sem código municipal.</p>
+                </div>
+              </div>
+              <div id="barras-segmento" class="barras-lista"></div>
+              <p id="aviso-ocultos-segmento" class="aviso-ocultos" hidden></p>
+              <p class="rodape-card">Contratos (<code>REF_BACEN</code>) não são aditivos entre instituições.</p>
+            </article>
+          </section>
         </div>
-      </section>
-
-      <!-- Gráficos de Recortes -->
-      <section class="grade-recortes" aria-label="Recortes analíticos">
-        <article class="card grafico-card">
-          <div class="card-cabecalho">
-            <div>
-              <h2>Por finalidade</h2>
-              <p class="card-subtitulo">Valor localizado (barra total) e parcela exposta (laranja). Clique para filtrar.</p>
-            </div>
-          </div>
-          <div id="barras-finalidade" class="barras-lista"></div>
-        </article>
-
-        <article class="card grafico-card">
-          <div class="card-cabecalho">
-            <div>
-              <h2>Por porte do produtor</h2>
-              <p class="card-subtitulo">Preserva categorias históricas <code>8888</code>, <code>7777</code> e <code>5555</code>. Clique para filtrar.</p>
-            </div>
-          </div>
-          <div id="barras-porte" class="barras-lista"></div>
-        </article>
-
-        <article class="card grafico-card">
-          <div class="card-cabecalho">
-            <div>
-              <h2>Por instituição financeira (IF)</h2>
-              <p class="card-subtitulo">Inclui todos os 6 segmentos do Sicor. Lembre do viés: 91,48% dos bancos privados sem município em 2023.</p>
-            </div>
-          </div>
-          <div id="barras-segmento" class="barras-lista"></div>
-        </article>
-      </section>
+      </div>
     </section>
 
     <!-- Aba 2: Nota Analítica & Limitações -->
@@ -253,8 +303,8 @@
       <div class="nota-destaques">
         <article class="card destaque-card">
           <span class="destaque-selo">Síntese da regra principal</span>
-          <h3>97,08% em municípios com ≥ 1 km² em t-3..t-1</h3>
-          <p>De R$ 192,76 bi localizados (2013–2023), R$ 187,14 bi ocorreram em municípios acima do limiar. Em 751 municípios (excluindo 21 parciais), cai apenas −0,02 p.p. (97,06%).</p>
+          <h3>97,08% em municípios com ≥ 1 km² nos 3 anos anteriores</h3>
+          <p>De R$ 192,76 bi localizados (2013–2023), R$ 187,14 bi ocorreram em municípios acima do limiar. Em 751 municípios (excluindo 21 parciais), varia apenas −0,02 p.p. (97,06%).</p>
         </article>
         <article class="card destaque-card">
           <span class="destaque-selo">Por que difere dos 36% da CPI?</span>

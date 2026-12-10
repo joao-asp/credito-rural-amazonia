@@ -13,6 +13,44 @@
     excluirParciais: false,
   };
 
+  const REGRAS_DIDATICAS = {
+    0: {
+      rotulo: "3 anos anteriores ≥ 1 km² (Regra principal)",
+      curto: "3 anos anteriores ≥ 1 km²",
+      explicacao:
+        "Marca como exposto o município com pelo menos 1 km² de perda florestal somada nos 3 anos anteriores ao contrato. Teste ≥ 10 km² para ver maior contraste no mapa.",
+    },
+    1: {
+      rotulo: "3 anos anteriores ≥ 10 km² (Sensibilidade — mais restritiva)",
+      curto: "3 anos anteriores ≥ 10 km²",
+      explicacao:
+        "Marca como exposto apenas o município com 10 km² ou mais de perda florestal nos 3 anos anteriores, destacando áreas de pressão mais intensa.",
+    },
+    2: {
+      rotulo: "Mesmo ano do contrato ≥ 1 km² (Sensibilidade)",
+      curto: "Mesmo ano do contrato ≥ 1 km²",
+      explicacao:
+        "Marca como exposto o município com pelo menos 1 km² de perda florestal registrada no mesmo ano em que o contrato foi firmado.",
+    },
+    3: {
+      rotulo: "Mesmo ano do contrato ≥ 10 km² (Sensibilidade — mais restritiva)",
+      curto: "Mesmo ano do contrato ≥ 10 km²",
+      explicacao:
+        "Regra mais estrita: marca como exposto apenas o município com 10 km² ou mais de perda florestal registrada no mesmo ano do contrato.",
+    },
+  };
+
+  const SEGMENTOS_TITLE_CASE = {
+    "BANCO PÚBLICO": "Banco Público",
+    "BANCO PRIVADO": "Banco Privado",
+    "COOPERATIVA DE CRÉDITO": "Cooperativa de Crédito",
+    "BANCO COOPERATIVO": "Banco Cooperativo",
+    "SOCIEDADE DE CRÉDITO, FINANCIAMENTO E INVESTIMENTO":
+      "Sociedade de Crédito, Financiamento e Investimento",
+    "BANCO DE DESENVOLVIMENTO E AGÊNCIA DE FOMENTO":
+      "Banco de Desenvolvimento e Agência de Fomento",
+  };
+
   let state = { ...ESTADO_INICIAL };
   let dados = null;
   let geojson = null;
@@ -33,10 +71,11 @@
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  const fmtPct = (num, den) => {
+
+  function fmtPct(num, den) {
     if (!den) return "0,00%";
     return ((num / den) * 100).toFixed(2).replace(".", ",") + "%";
-  };
+  }
 
   function formatarCompactoBRL(centavos) {
     const reais = centavos / 100;
@@ -52,10 +91,30 @@
     return fmtBRL.format(reais);
   }
 
+  function formatarCompactoContratos(total) {
+    if (total >= 1e6) {
+      return `${(total / 1e6).toFixed(2).replace(".", ",")} mi`;
+    }
+    return fmtInt.format(total);
+  }
+
   function formatarKm2(valor) {
     if (valor === 0) return "0,00 km²";
     if (valor < 0.1) return `${valor.toFixed(4).replace(".", ",")} km²`;
     return `${valor.toFixed(2).replace(".", ",")} km²`;
+  }
+
+  function formatarSegmentoIF(texto) {
+    const chave = String(texto || "").trim().toUpperCase();
+    if (SEGMENTOS_TITLE_CASE[chave]) return SEGMENTOS_TITLE_CASE[chave];
+    const minusculas = new Set(["de", "da", "do", "das", "dos", "e"]);
+    return chave
+      .toLowerCase()
+      .split(/\s+/)
+      .map((p, idx) =>
+        idx > 0 && minusculas.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)
+      )
+      .join(" ");
   }
 
   function escaparHtml(texto) {
@@ -230,23 +289,29 @@
     const selPorte = document.getElementById("filtro-porte");
     selPorte.innerHTML = `<option value="ALL">Todos os portes</option>`;
     dados.portes.forEach(([cod, nome], idx) => {
-      const sufixo = ["8888", "7777", "5555"].includes(cod) ? " (histórico)" : "";
-      selPorte.innerHTML += `<option value="${idx}">${escaparHtml(cod)} — ${escaparHtml(nome)}${sufixo}</option>`;
+      selPorte.innerHTML += `<option value="${idx}">${escaparHtml(nome)} (${escaparHtml(cod)})</option>`;
     });
 
     const selSeg = document.getElementById("filtro-segmento");
-    selSeg.innerHTML = `<option value="ALL">Todos os 6 segmentos</option>`;
+    selSeg.innerHTML = `<option value="ALL">Todas as instituições</option>`;
     dados.segmentos.forEach((seg, idx) => {
-      selSeg.innerHTML += `<option value="${idx}">${escaparHtml(seg)}</option>`;
+      selSeg.innerHTML += `<option value="${idx}">${escaparHtml(formatarSegmentoIF(seg))}</option>`;
     });
 
     const selRegra = document.getElementById("filtro-regra");
     selRegra.innerHTML = "";
     dados.meta.regras.forEach((r) => {
-      selRegra.innerHTML += `<option value="${r.bit}">${escaparHtml(r.rotulo)}</option>`;
+      const info = REGRAS_DIDATICAS[r.bit] || { rotulo: r.rotulo };
+      selRegra.innerHTML += `<option value="${r.bit}">${escaparHtml(info.rotulo)}</option>`;
     });
 
     atualizarListaMunicipios();
+    atualizarExplicacaoRegra();
+  }
+
+  function atualizarExplicacaoRegra() {
+    const info = REGRAS_DIDATICAS[Number(state.regra)] || REGRAS_DIDATICAS[0];
+    document.getElementById("explicacao-regra").textContent = info.explicacao;
   }
 
   function atualizarListaMunicipios() {
@@ -453,7 +518,6 @@
     const segAlvo = state.seg === "ALL" ? -1 : Number(state.seg);
     const semFiltroDimensao = finAlvo === -1 && porAlvo === -1 && segAlvo === -1;
 
-    // Estruturas de saída
     const munTot = new Array(nMun).fill(0);
     const munExp = new Array(nMun).fill(0);
     const munElegivel = new Array(nMun).fill(true);
@@ -474,6 +538,7 @@
     const porFin = Array.from({ length: nFin }, (_, idx) => ({
       idx,
       rotulo: dados.finalidades[idx],
+      cod: "",
       tot: 0,
       exp: 0,
       contratos: 0,
@@ -481,14 +546,15 @@
     const porPor = Array.from({ length: nPor }, (_, idx) => ({
       idx,
       cod: dados.portes[idx][0],
-      rotulo: `${dados.portes[idx][0]} — ${dados.portes[idx][1]}`,
+      rotulo: dados.portes[idx][1],
       tot: 0,
       exp: 0,
       contratos: 0,
     }));
     const porSeg = Array.from({ length: nSeg }, (_, idx) => ({
       idx,
-      rotulo: dados.segmentos[idx],
+      cod: "",
+      rotulo: formatarSegmentoIF(dados.segmentos[idx]),
       tot: 0,
       exp: 0,
       contratos: 0,
@@ -498,7 +564,6 @@
     let expCent = 0;
     let contratosRecorte = 0;
 
-    // 1. Varrer mun_ano (exato no grão mun-ano quando sem filtros de dimensão)
     if (semFiltroDimensao) {
       for (let m = 0; m < nMun; m += 1) {
         if (!munElegivel[m]) continue;
@@ -523,7 +588,6 @@
       }
     }
 
-    // 2. Varrer recortes para gráficos comparativos e, quando há filtro de dimensão, KPIs/mapa/evolução
     for (const r of dados.recortes) {
       const [m, a, f, p, s, , contratos, valCent] = r;
       if (!munElegivel[m]) continue;
@@ -535,14 +599,12 @@
       const matchPor = porAlvo === -1 || p === porAlvo;
       const matchSeg = segAlvo === -1 || s === segAlvo;
 
-      // Gráfico de evolução anual responde a todos os filtros exceto ano
       if (!semFiltroDimensao && matchFin && matchPor && matchSeg) {
         porAno[a].tot += valCent;
         if (exposto) porAno[a].exp += valCent;
         porAno[a].contratos += contratos;
       }
 
-      // Barras por dimensão respondem a todos os filtros (exceto a própria dimensão para comparar alternativas, ou filtrando tudo se quiser ver? Melhor responder aos OUTROS filtros + ano/UF/mun/parciais, e destacar o item ativo!)
       if (matchAno && matchPor && matchSeg) {
         porFin[f].tot += valCent;
         if (exposto) porFin[f].exp += valCent;
@@ -592,23 +654,34 @@
       const m = munByCode.get(state.mun);
       partes.push(m ? m.nome : state.mun);
     } else {
-      partes.push(state.excluirParciais ? "751 mun. (sem parciais)" : "772 mun.");
+      partes.push(state.excluirParciais ? "751 mun. (100% na Amazônia Legal)" : "772 mun.");
     }
     if (state.fin !== "ALL") partes.push(dados.finalidades[Number(state.fin)]);
-    if (state.porte !== "ALL") partes.push(`Porte ${dados.portes[Number(state.porte)][0]}`);
-    if (state.seg !== "ALL") partes.push(dados.segmentos[Number(state.seg)]);
-    document.getElementById("resumo-recorte").textContent = partes.join(" • ");
+    if (state.porte !== "ALL") partes.push(dados.portes[Number(state.porte)][1]);
+    if (state.seg !== "ALL") partes.push(formatarSegmentoIF(dados.segmentos[Number(state.seg)]));
+
+    const texto = partes.join(" • ");
+    document.getElementById("resumo-recorte").textContent = texto;
+    document.getElementById("resumo-recorte-mobile").textContent = texto;
   }
 
   function atualizarKPIs(agg) {
-    const regraInfo = dados.meta.regras[Number(state.regra)];
-    document.getElementById("kpi-valor-total").textContent = formatarCompactoBRL(agg.totalCent);
-    document.getElementById("kpi-valor-total-detalhe").textContent =
-      `Exato: ${fmtBRL.format(agg.totalCent / 100)}`;
+    const regraInfo = REGRAS_DIDATICAS[Number(state.regra)] || REGRAS_DIDATICAS[0];
+    const periodoTxt = state.ano === "ALL" ? `${anoMin}–${anoMax}` : `Ano ${state.ano}`;
 
-    document.getElementById("kpi-valor-exposto").textContent = formatarCompactoBRL(agg.expCent);
-    document.getElementById("kpi-valor-exposto-detalhe").textContent = `Regra: ${regraInfo.rotulo}`;
+    // Card 1: Crédito localizado
+    const kpiTot = document.getElementById("kpi-valor-total");
+    kpiTot.textContent = formatarCompactoBRL(agg.totalCent);
+    kpiTot.title = `Valor exato: ${fmtBRL.format(agg.totalCent / 100)}`;
+    document.getElementById("kpi-valor-total-detalhe").textContent = `${periodoTxt} • R$ nominais`;
 
+    // Card 2: Crédito em municípios expostos (% em destaque + valor e regra)
+    document.getElementById("kpi-pct-exposto").textContent = fmtPct(agg.expCent, agg.totalCent);
+    const kpiExpDet = document.getElementById("kpi-valor-exposto-detalhe");
+    kpiExpDet.textContent = `${formatarCompactoBRL(agg.expCent)} • ${regraInfo.curto}`;
+    kpiExpDet.title = `Valor exato em municípios expostos: ${fmtBRL.format(agg.expCent / 100)}`;
+
+    // Card 3: Contratos no recorte
     let munsComCredito = 0;
     let munsExpostos = 0;
     for (let m = 0; m < dados.municipios.length; m += 1) {
@@ -616,13 +689,15 @@
       if (agg.munExp[m] > 0) munsExpostos += 1;
     }
 
-    document.getElementById("kpi-pct-exposto").textContent = fmtPct(agg.expCent, agg.totalCent);
-    document.getElementById("kpi-pct-exposto-detalhe").textContent =
-      `${munsExpostos} de ${munsComCredito} municípios c/ crédito tiveram parcela exposta`;
+    const kpiCont = document.getElementById("kpi-contratos");
+    kpiCont.textContent = formatarCompactoContratos(agg.contratosRecorte);
+    kpiCont.title = `Soma no recorte: ${fmtInt.format(agg.contratosRecorte)} contratos (não aditivo entre grupos/anos)`;
+    document.getElementById("kpi-contratos-detalhe").textContent =
+      `${munsExpostos} de ${munsComCredito} mun. com crédito exposto`;
 
-    document.getElementById("kpi-contratos").textContent = fmtInt.format(agg.contratosRecorte);
-
-    // Cobertura 9 UFs
+    // Card 4: Sem município no Sicor (9 UFs)
+    const kpiSem = document.getElementById("kpi-sem-municipio");
+    const kpiSemDet = document.getElementById("kpi-sem-municipio-detalhe");
     if (state.ano === "ALL") {
       let univ = 0;
       let semComp = 0;
@@ -630,15 +705,17 @@
         univ += info.valor_universo_centavos;
         semComp += info.valor_sem_complemento_centavos;
       }
-      document.getElementById("kpi-sem-municipio").textContent = fmtPct(semComp, univ);
-      document.getElementById("kpi-sem-municipio-detalhe").textContent =
-        "Acumulado 2013–2023 nas 9 UFs (subiu de 37,68% em 2013 para 68,46% em 2023)";
+      kpiSem.textContent = fmtPct(semComp, univ);
+      kpiSemDet.textContent = "Crédito fora do complemento público";
+      kpiSemDet.title =
+        `Acumulado 2013–2023 nas 9 UFs: subiu de 37,68% (2013) para 68,46% (2023).`;
     } else {
       const cob = dados.cobertura_9_ufs[state.ano];
-      document.getElementById("kpi-sem-municipio").textContent = cob
+      kpiSem.textContent = cob
         ? `${cob.pct_sem_complemento.toFixed(2).replace(".", ",")}%`
         : "—";
-      document.getElementById("kpi-sem-municipio-detalhe").textContent = cob
+      kpiSemDet.textContent = "Crédito fora do complemento público";
+      kpiSemDet.title = cob
         ? `${formatarCompactoBRL(cob.valor_sem_complemento_centavos)} de ${formatarCompactoBRL(cob.valor_universo_centavos)} sem município em ${state.ano}`
         : "Sem dado de cobertura";
     }
@@ -648,7 +725,9 @@
     const expValoresPositivos = agg.munExp.filter((v) => v > 0).sort((a, b) => a - b);
     const quantil = (p) => {
       if (!expValoresPositivos.length) return 0;
-      return expValoresPositivos[Math.min(expValoresPositivos.length - 1, Math.floor(p * expValoresPositivos.length))];
+      return expValoresPositivos[
+        Math.min(expValoresPositivos.length - 1, Math.floor(p * expValoresPositivos.length))
+      ];
     };
     const q25 = quantil(0.25);
     const q50 = quantil(0.5);
@@ -660,6 +739,20 @@
       if (val >= q25) return "#e07a5f";
       return "#f4b982";
     };
+
+    const legendaFaixas = document.getElementById("legenda-faixas-expostos");
+    if (!expValoresPositivos.length) {
+      legendaFaixas.innerHTML = `<span class="legenda-item">Nenhum município exposto neste recorte.</span>`;
+    } else if (expValoresPositivos[0] === expValoresPositivos[expValoresPositivos.length - 1]) {
+      legendaFaixas.innerHTML = `<span class="legenda-item"><i class="swatch swatch-q4"></i> ${formatarCompactoBRL(q75)}</span>`;
+    } else {
+      legendaFaixas.innerHTML = `
+        <span class="legenda-item"><i class="swatch swatch-q1"></i> Até ${formatarCompactoBRL(q25)}</span>
+        <span class="legenda-item"><i class="swatch swatch-q2"></i> ${formatarCompactoBRL(q25)} – ${formatarCompactoBRL(q50)}</span>
+        <span class="legenda-item"><i class="swatch swatch-q3"></i> ${formatarCompactoBRL(q50)} – ${formatarCompactoBRL(q75)}</span>
+        <span class="legenda-item"><i class="swatch swatch-q4"></i> Acima de ${formatarCompactoBRL(q75)}</span>
+      `;
+    }
 
     for (let m = 0; m < dados.municipios.length; m += 1) {
       const path = munPaths[m];
@@ -699,11 +792,11 @@
     const svg = document.getElementById("grafico-evolucao");
     svg.innerHTML = "";
     const W = 560;
-    const H = 270;
-    const padL = 46;
-    const padR = 44;
+    const H = 250;
+    const padL = 44;
+    const padR = 42;
     const padT = 22;
-    const padB = 42;
+    const padB = 40;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
@@ -721,7 +814,6 @@
       return el;
     };
 
-    // Grade horizontal + eixo Y esquerdo (R$ bi)
     for (let i = 0; i <= 4; i += 1) {
       const frac = i / 4;
       const y = padT + plotH * (1 - frac);
@@ -748,7 +840,6 @@
       svg.appendChild(txtL);
     }
 
-    // Eixo Y direito (% exposto)
     for (const pct of [0, 50, 100]) {
       const y = padT + plotH * (1 - pct / 100);
       const txtR = criar("text", {
@@ -801,24 +892,26 @@
         opacity: apagado ? "0.38" : "1",
       });
 
-      const rExp = criar("rect", {
-        x: bx,
-        y: padT + plotH - hExp,
-        width: barW,
-        height: hExp,
-        rx: 2,
-        fill: "#c8553d",
-      });
-      const rAbaixo = criar("rect", {
-        x: bx,
-        y: padT + plotH - hTot,
-        width: barW,
-        height: hAbaixo,
-        rx: 2,
-        fill: "#3b82a6",
-      });
-      g.appendChild(rExp);
-      g.appendChild(rAbaixo);
+      g.appendChild(
+        criar("rect", {
+          x: bx,
+          y: padT + plotH - hExp,
+          width: barW,
+          height: hExp,
+          rx: 2,
+          fill: "#c8553d",
+        })
+      );
+      g.appendChild(
+        criar("rect", {
+          x: bx,
+          y: padT + plotH - hTot,
+          width: barW,
+          height: hAbaixo,
+          rx: 2,
+          fill: "#3b82a6",
+        })
+      );
 
       if (ativo) {
         g.appendChild(
@@ -850,8 +943,8 @@
         mostrarTooltip(
           ev,
           `<strong>Ano ${d.ano}</strong>
-           <div class="tt-linha"><span>Localizado:</span><span>${formatarCompactoBRL(d.tot)}</span></div>
-           <div class="tt-linha"><span>Exposto:</span><span>${formatarCompactoBRL(d.exp)}</span></div>
+           <div class="tt-linha"><span>Crédito localizado:</span><span>${formatarCompactoBRL(d.tot)}</span></div>
+           <div class="tt-linha"><span>Em mun. expostos:</span><span>${formatarCompactoBRL(d.exp)}</span></div>
            <div class="tt-linha"><span>% exposto:</span><span>${fmtPct(d.exp, d.tot)}</span></div>`
         );
       });
@@ -888,7 +981,7 @@
         criar("circle", {
           cx: p.cx,
           cy: p.py,
-          r: 3.4,
+          r: 3.3,
           fill: "#1b4332",
           stroke: "#ffffff",
           "stroke-width": 1.2,
@@ -897,7 +990,6 @@
       );
     }
 
-    // Mini legenda
     const leg = criar("text", {
       x: padL,
       y: H - 6,
@@ -908,35 +1000,78 @@
     svg.appendChild(leg);
   }
 
-  function renderizarBarrasDimensao(containerId, itens, campoFiltro) {
+  function renderizarBarrasDimensao(containerId, avisoId, itens, campoFiltro) {
     const container = document.getElementById(containerId);
-    const ordenados = [...itens].sort((a, b) => b.tot - a.tot);
-    const maxTot = Math.max(1, ...ordenados.map((i) => i.tot));
+    const avisoEl = document.getElementById(avisoId);
     const ativoAtual = state[campoFiltro];
 
-    container.innerHTML = ordenados
-      .map((item) => {
-        const largTot = (item.tot / maxTot) * 100;
-        const fracExp = item.tot > 0 ? (item.exp / item.tot) * largTot : 0;
-        const fracAbaixo = Math.max(0, largTot - fracExp);
-        const ehAtivo = ativoAtual === String(item.idx);
-        return `
-          <div class="barra-item ${ehAtivo ? "ativo" : ""}" data-idx="${item.idx}" title="Clique para filtrar/desfiltrar">
-            <div class="barra-linha-texto">
-              <span class="barra-rotulo">${escaparHtml(item.rotulo)}</span>
-              <span class="barra-numeros">${formatarCompactoBRL(item.tot)} (${fmtPct(item.exp, item.tot)})</span>
-            </div>
-            <div class="barra-trilho">
-              <div class="barra-preench-exp" style="width:${fracExp.toFixed(2)}%"></div>
-              <div class="barra-preench-abaixo" style="width:${fracAbaixo.toFixed(2)}%"></div>
-            </div>
-            <div class="barra-rodape">Exposto: ${formatarCompactoBRL(item.exp)} • Contratos (não aditivo): ${fmtInt.format(item.contratos)}</div>
-          </div>
-        `;
-      })
-      .join("");
+    const visiveis = [];
+    let ocultosZerados = 0;
+    for (const item of itens) {
+      if (item.tot > 0 || ativoAtual === String(item.idx)) {
+        visiveis.push(item);
+      } else {
+        ocultosZerados += 1;
+      }
+    }
 
+    const ordenados = visiveis.sort((a, b) => b.tot - a.tot);
+    const maxTot = Math.max(1, ...ordenados.map((i) => i.tot));
+
+    if (!ordenados.length) {
+      container.innerHTML = `<p class="aviso-ocultos">Sem registros neste recorte.</p>`;
+    } else {
+      container.innerHTML = ordenados
+        .map((item) => {
+          const largTot = (item.tot / maxTot) * 100;
+          const fracExp = item.tot > 0 ? (item.exp / item.tot) * largTot : 0;
+          const fracAbaixo = Math.max(0, largTot - fracExp);
+          const ehAtivo = ativoAtual === String(item.idx);
+          const badgeCod = item.cod
+            ? `<span class="cod-discreto">${escaparHtml(item.cod)}</span>`
+            : "";
+          return `
+            <div class="barra-item ${ehAtivo ? "ativo" : ""}" data-idx="${item.idx}">
+              <div class="barra-linha-texto">
+                <span class="barra-rotulo">${escaparHtml(item.rotulo)}${badgeCod}</span>
+                <span class="barra-numeros">${formatarCompactoBRL(item.tot)} (${fmtPct(item.exp, item.tot)})</span>
+              </div>
+              <div class="barra-trilho">
+                <div class="barra-preench-exp" style="width:${fracExp.toFixed(2)}%"></div>
+                <div class="barra-preench-abaixo" style="width:${fracAbaixo.toFixed(2)}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    if (ocultosZerados > 0) {
+      avisoEl.hidden = false;
+      avisoEl.textContent =
+        ocultosZerados === 1
+          ? "1 categoria sem operações neste recorte (R$ 0,00) foi ocultada."
+          : `${ocultosZerados} categorias sem operações neste recorte (R$ 0,00) foram ocultadas.`;
+    } else {
+      avisoEl.hidden = true;
+      avisoEl.textContent = "";
+    }
+
+    const porIdx = new Map(ordenados.map((item) => [String(item.idx), item]));
     container.querySelectorAll(".barra-item").forEach((el) => {
+      const item = porIdx.get(el.dataset.idx);
+      el.addEventListener("mouseenter", (ev) => {
+        if (!item) return;
+        mostrarTooltip(
+          ev,
+          `<strong>${escaparHtml(item.rotulo)}${item.cod ? ` (${escaparHtml(item.cod)})` : ""}</strong>
+           <div class="tt-linha"><span>Crédito localizado:</span><span>${fmtBRL.format(item.tot / 100)}</span></div>
+           <div class="tt-linha"><span>Em mun. expostos:</span><span>${fmtBRL.format(item.exp / 100)} (${fmtPct(item.exp, item.tot)})</span></div>
+           <div class="tt-linha"><span>Contratos no recorte:</span><span>${fmtInt.format(item.contratos)}</span></div>`
+        );
+      });
+      el.addEventListener("mousemove", moverTooltip);
+      el.addEventListener("mouseleave", esconderTooltip);
       el.addEventListener("click", () => {
         const idx = el.dataset.idx;
         state[campoFiltro] = state[campoFiltro] === idx ? "ALL" : idx;
@@ -998,7 +1133,7 @@
     });
   }
 
-  // ---------- Tooltip do mapa ----------
+  // ---------- Tooltip ----------
   const tooltipEl = document.getElementById("tooltip");
 
   function mostrarTooltip(ev, html) {
@@ -1013,11 +1148,16 @@
     const rect = tooltipEl.getBoundingClientRect();
     let x = ev.clientX + margem;
     let y = ev.clientY + margem;
+    if (ev.type === "focus") {
+      const box = ev.target.getBoundingClientRect();
+      x = box.left;
+      y = box.bottom + 8;
+    }
     if (x + rect.width > window.innerWidth - 8) {
-      x = Math.max(8, ev.clientX - rect.width - margem);
+      x = Math.max(8, window.innerWidth - rect.width - 8);
     }
     if (y + rect.height > window.innerHeight - 8) {
-      y = Math.max(8, ev.clientY - rect.height - margem);
+      y = Math.max(8, (ev.clientY || y) - rect.height - margem);
     }
     tooltipEl.style.left = `${x}px`;
     tooltipEl.style.top = `${y}px`;
@@ -1055,8 +1195,8 @@
         const aOff = Number(state.ano) - anoMin;
         const cel = munAnoGrade[m * totalAnos + aOff];
         desmLabel = usaJanela3a
-          ? `Perda florestal (t-3..t-1 em ${state.ano}):`
-          : `Perda florestal (ano ${state.ano}):`;
+          ? `Perda nos 3 anos anteriores (${state.ano}):`
+          : `Perda registrada em ${state.ano}:`;
         desmValor = cel ? formatarKm2(usaJanela3a ? cel.desm3a : cel.desmAno) : "0,00 km²";
       } else {
         let acum = 0;
@@ -1067,12 +1207,12 @@
           if ((cel.bitmask & regraBit) !== 0) anosAcima += 1;
         }
         desmLabel = "Perda acumulada (2013–2023):";
-        desmValor = `${formatarKm2(acum)} (${anosAcima}/${totalAnos} anos exp.)`;
+        desmValor = `${formatarKm2(acum)} (${anosAcima}/${totalAnos} anos acima do limiar)`;
       }
 
       let status = "Sem crédito no recorte";
       if (excluido) {
-        status = "Excluído (sensibilidade 751 mun.)";
+        status = "Excluído (apenas 751 mun. 100% dentro)";
       } else if (tot > 0) {
         if (exp === tot) status = "Exposto (100% do crédito)";
         else if (exp === 0) status = "Abaixo do limiar (0% exposto)";
@@ -1085,7 +1225,7 @@
          ${ehParcial ? '<div><span class="tt-badge">Parcialmente incluído (MA — ADR-0003)</span></div>' : ""}
          <div class="tt-linha"><span>Crédito localizado:</span><span>${fmtBRL.format(tot / 100)}</span></div>
          <div class="tt-linha"><span>${desmLabel}</span><span>${desmValor}</span></div>
-         <div class="tt-linha"><span>Status:</span><span>${status}</span></div>`
+         <div class="tt-linha"><span>Situação:</span><span>${status}</span></div>`
       );
     };
 
@@ -1094,15 +1234,16 @@
 
   function atualizarTudo() {
     if (!dados || !geojson) return;
+    atualizarExplicacaoRegra();
     atualizarResumoRecorte();
     const agg = agregarDados();
     atualizarKPIs(agg);
     atualizarMapa(agg);
     anexarTooltipsMapa(agg);
     atualizarEvolucaoAnual(agg);
-    renderizarBarrasDimensao("barras-finalidade", agg.porFin, "fin");
-    renderizarBarrasDimensao("barras-porte", agg.porPor, "porte");
-    renderizarBarrasDimensao("barras-segmento", agg.porSeg, "seg");
+    renderizarBarrasDimensao("barras-finalidade", "aviso-ocultos-finalidade", agg.porFin, "fin");
+    renderizarBarrasDimensao("barras-porte", "aviso-ocultos-porte", agg.porPor, "porte");
+    renderizarBarrasDimensao("barras-segmento", "aviso-ocultos-segmento", agg.porSeg, "seg");
     atualizarTop10(agg);
   }
 
@@ -1118,6 +1259,53 @@
         });
         document.getElementById("painel-explorar").hidden = alvo !== "explorar";
         document.getElementById("painel-nota").hidden = alvo !== "nota";
+      });
+    });
+
+    const btnToggleFiltros = document.getElementById("btn-toggle-filtros");
+    const sidebar = document.getElementById("sidebar-filtros");
+    btnToggleFiltros.addEventListener("click", () => {
+      const recolhida = sidebar.classList.toggle("recolhida");
+      btnToggleFiltros.setAttribute("aria-expanded", String(!recolhida));
+      btnToggleFiltros.textContent = recolhida ? "Mostrar filtros" : "Ocultar filtros";
+    });
+
+    const btnComoLer = document.getElementById("btn-como-ler");
+    const popComoLer = document.getElementById("popover-como-ler");
+    btnComoLer.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const abrir = popComoLer.hidden;
+      popComoLer.hidden = !abrir;
+      btnComoLer.setAttribute("aria-expanded", String(abrir));
+    });
+    document.addEventListener("click", (e) => {
+      if (!popComoLer.hidden && !popComoLer.contains(e.target) && e.target !== btnComoLer) {
+        popComoLer.hidden = true;
+        btnComoLer.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        popComoLer.hidden = true;
+        btnComoLer.setAttribute("aria-expanded", "false");
+        esconderTooltip();
+      }
+    });
+
+    document.querySelectorAll(".dica-icone[data-dica]").forEach((btn) => {
+      const exibirDica = (ev) => {
+        mostrarTooltip(ev, `<span>${escaparHtml(btn.dataset.dica)}</span>`);
+      };
+      btn.addEventListener("mouseenter", exibirDica);
+      btn.addEventListener("focus", exibirDica);
+      btn.addEventListener("mousemove", moverTooltip);
+      btn.addEventListener("mouseleave", esconderTooltip);
+      btn.addEventListener("blur", esconderTooltip);
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (tooltipEl.hidden) exibirDica(ev);
+        else esconderTooltip();
       });
     });
 

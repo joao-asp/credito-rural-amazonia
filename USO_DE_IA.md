@@ -138,3 +138,9 @@ Codex simplificou a redação do [documento](docs/limitacoes.md) a pedido de Jo�
 - **Correções durante a validação.** A primeira inspeção visual no navegador mostrou colchetes sobrando nos links removidos de `nota_analitica.md` dentro de `app/data/` e ticks fracionários no eixo Y do gráfico anual; ambos foram corrigidos e re-validados visualmente.
 - **Verificado.** Os 10 testes unitários e `python3 -m src.painel --validar app` passaram após a última edição, confirmando GeoJSON dos 772 municípios com `980,8 KB` (`< 2 MB`), conservação exata de `R$ 192.763.540.506,39` e renderização local em Playwright sem erros de console/HTTP/JS.
 - **Revisão humana.** Após o `push` autorizado pelo candidato (`T09`), confirmar nas configurações do repositório no GitHub que a origem do GitHub Pages está definida como *GitHub Actions*. [Log da sessão](docs/logs/2026-12-09-painel-e-ci.md).
+
+## 09/12/2026 — Refinamento de UX e layout do painel (T07)
+
+- **Ferramenta usada.** Antigravity para refatorar apenas [app/index.html](app/index.html), [app/styles.css](app/styles.css) e [app/app.js](app/app.js) conforme solicitação de revisão visual do candidato (sem alterar dados nem `pipeline.py`).
+- **Mudanças aplicadas.** Cabeçalho reduzido, filtros movidos para sidebar esquerda (`280px`) recolhível, regras de exposição traduzidas para linguagem clara com caixa explicativa dinâmica, checkbox dos 751 municípios com tooltip, popover `Como ler este painel (?)`, legenda de faixas em R$ no mapa, KPIs enxugados para 4 cards e barras inferiores em Title Case com ocultação de categorias zeradas e nota única por card.
+- **Verificado.** `10` testes unitários e `python3 -m src.painel --validar app` aprovados; validação visual no Playwright (`0` erros de console/HTTP/JS) e geração de novos prints limpos para os slides (`T08`). [Log da sessão](docs/logs/2026-12-09-painel-ux.md).
