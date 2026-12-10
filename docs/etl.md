@@ -35,6 +35,24 @@ python3 -B pipeline.py --etapa base-analitica --offline
 
 Saídas gravadas em `data/processed/`: `base_municipio_ano.csv` (`8.492` linhas), `base_credito_recortes_municipio_ano.csv` (`55.260` linhas), `cobertura_sicor_anual_2013_2023.csv`, `validacao_sicor_2013_2023.json` e `manifesto_sicor.json`. [Dicionário](dicionario.md) · [Validação integral](profiling/base-analitica-2013-2023.md).
 
+## Etapa painel
+
+Para gerar e atualizar os dados compactos do painel estático em `app/data/` a partir da base analítica e da malha IBGE 2022 (`Mun_Amazonia_Legal_2022.shp`):
+
+```sh
+python3 pipeline.py --etapa painel --offline
+```
+
+A etapa executada por [src/painel.py](../src/painel.py) simplifica a geometria dos 772 municípios (`tolerancia=0.01`, preservação topológica, abaixo de `2 MB`), converte valores monetários para centavos inteiros exatos e exporta `app/data/municipios_amazonia_legal.geojson`, `app/data/painel_dados.json`, `app/data/nota_analitica.md` e as figuras PNG citadas na nota.
+
+Para validar a integridade de `app/` sem depender dos dados brutos grandes (mesmo comando executado pelo CI em [.github/workflows/ci-pages.yml](../.github/workflows/ci-pages.yml)):
+
+```sh
+python3 -m src.painel --validar app
+```
+
+O servidor estático local pode ser conferido com `python3 -m http.server --directory app`, usando caminhos relativos (`./data/...`) compatíveis com a publicação no GitHub Pages (`actions/deploy-pages`). [Registro da implementação](logs/2026-12-09-painel-e-ci.md).
+
 ## Diagnóstico integral de 2023
 
 Instale as dependências geográficas no ambiente Python com `python3 -m pip install -r requirements-prodes.txt`. Se já tiver o GeoTIFF e a legenda na [estrutura documentada](profiling/prodes-integral.md#dados-necessários), rode:

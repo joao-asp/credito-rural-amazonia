@@ -1,12 +1,13 @@
 # Próximo passo em 09/12/2026
 
-Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/` e o [log da análise descritiva](../docs/logs/2026-12-09-analise-descritiva.md).
+Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e o [log da implementação do painel e CI](../docs/logs/2026-12-09-painel-e-ci.md).
 
-0. **T07 — Painel HTML/JS publicado no GitHub Pages com CI no GitHub Actions:**
-   - Exportar dados compactos em JSON/CSV para o painel em `app/` (ou `docs/`), incluindo geometrias simplificadas dos 772 municípios a partir da malha oficial IBGE 2022 (`data/raw/ibge/malha-2022/Mun_Amazonia_Legal_2022.shp`), preservando `id_municipio`, `municipio`, `uf` e `inclusao_parcial`.
-   - Construir a interface estática em HTML/CSS/JS (sem servidor Python) com: mapa interativo dos 772 municípios (indicando os 21 parciais), filtros por município, ano (`2013–2023`), finalidade, porte do produtor e segmento de instituição financeira, seletor das regras de exposição/sensibilidade e aba com a nota analítica (de até 2 páginas).
-   - Criar workflow do GitHub Actions (`.github/workflows/`) para validar/testar os scripts e publicar o painel no GitHub Pages automaticamente.
-1. **T08–T09 — Apresentação (`apresentacao.pdf`), revisão final e publicação:** gerar até 15 slides usando os gráficos de `docs/figuras/` e capturas do painel publicado, revisar `docs/limitacoes.md` e `USO_DE_IA.md` com o candidato, e fazer push e entrega antes de **10/12/2026 às 12h**.
+0. **T08 — Apresentação (`apresentacao.pdf`) e preparação para arguição:**
+   - Produzir até 15 slides usando os gráficos de `docs/figuras/`, o fluxograma de arquitetura do pipeline e capturas reais do painel em `app/` (incluindo mapa, comparação com os 36% da CPI/PUC-Rio, sensibilidades 751 vs. 772 e limitações dos 68,46% sem município no Sicor).
+1. **T09 — Revisão final e publicação (antes de 10/12/2026 às 12h):**
+   - Revisar `docs/limitacoes.md` e `USO_DE_IA.md` com o candidato;
+   - Reproduzir `python3 -m unittest discover -s tests -v`, `python3 -m src.painel --validar app` e testar do zero o modo leve (`--etapa prodes-tabular`);
+   - Executar `git push` apenas após autorização explícita do candidato, ativar GitHub Pages (Source: GitHub Actions) no repositório e conferir a publicação ao vivo do workflow `.github/workflows/ci-pages.yml`.
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 

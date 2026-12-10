@@ -131,3 +131,10 @@ Codex simplificou a redação do [documento](docs/limitacoes.md) a pedido de Jo�
 - **Ferramenta usada.** Antigravity para implementar [src/analise.py](src/analise.py) e [tests/test_analise.py](tests/test_analise.py), instalar `matplotlib==3.11.2`, gerar as tabelas em `data/processed/analise/` e os 5 gráficos em `docs/figuras/`, e redigir [docs/nota_analitica.md](docs/nota_analitica.md).
 - **Verificado.** Todos os 7 testes unitários passaram após as edições, a conservação de `R$ 192.763.540.506,39` foi confirmada entre os CSVs da base e os recortes, e todos os 5 gráficos PNG foram inspecionados visualmente para corrigir sobreposições de rótulos e legendas.
 - **Revisão humana.** Revisar a redação da nota analítica antes da entrega final e prosseguir para o painel HTML/JS (`T07`). [Log da sessão](docs/logs/2026-12-09-analise-descritiva.md).
+
+## 09/12/2026 — Painel HTML/JS interativo, exportação automatizada e CI/GitHub Pages (T07)
+
+- **Ferramenta usada.** Antigravity para implementar [src/painel.py](src/painel.py), integrar `--etapa painel` em [pipeline.py](pipeline.py), construir a interface estática em [app/index.html](app/index.html), [app/styles.css](app/styles.css) e [app/app.js](app/app.js), configurar [.github/workflows/ci-pages.yml](.github/workflows/ci-pages.yml) e criar [tests/test_painel.py](tests/test_painel.py).
+- **Correções durante a validação.** A primeira inspeção visual no navegador mostrou colchetes sobrando nos links removidos de `nota_analitica.md` dentro de `app/data/` e ticks fracionários no eixo Y do gráfico anual; ambos foram corrigidos e re-validados visualmente.
+- **Verificado.** Os 10 testes unitários e `python3 -m src.painel --validar app` passaram após a última edição, confirmando GeoJSON dos 772 municípios com `980,8 KB` (`< 2 MB`), conservação exata de `R$ 192.763.540.506,39` e renderização local em Playwright sem erros de console/HTTP/JS.
+- **Revisão humana.** Após o `push` autorizado pelo candidato (`T09`), confirmar nas configurações do repositório no GitHub que a origem do GitHub Pages está definida como *GitHub Actions*. [Log da sessão](docs/logs/2026-12-09-painel-e-ci.md).

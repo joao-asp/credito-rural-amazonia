@@ -9,7 +9,7 @@ import subprocess
 from zipfile import BadZipFile
 
 from src.aquisicao import (
-    IBGE, IBGE_FILE, baixar, preparar_espacial, preparar_tabelas_prodes, write_atomic,
+    IBGE, IBGE_FILE, NOME_MALHA, baixar, preparar_espacial, preparar_tabelas_prodes, write_atomic,
 )
 from src.exploration.ibge_municipios import municipal_codes, ods_rows
 from src.exploration.prodes_digital import BIOMAS, INCREMENTOS
@@ -83,6 +83,28 @@ def normalizar_prodes(diretorio, municipios):
 def executar(args):
     brutos = args.dados / "raw"
     processados = args.dados / "processed"
+    if args.etapa == "painel":
+        from src.painel import exportar_painel
+
+        raiz = Path(__file__).resolve().parent
+        caminho_malha = brutos / "ibge" / "malha-2022" / f"{NOME_MALHA}.shp"
+        resumo = exportar_painel(
+            processados,
+            caminho_malha,
+            args.saida_painel,
+            caminho_nota=raiz / "docs/nota_analitica.md",
+            pasta_figuras=raiz / "docs/figuras",
+        )
+        print(
+            f"Painel exportado em {args.saida_painel}: {resumo['municipios']} municípios "
+            f"({resumo['municipios_parciais']} parciais), "
+            f"GeoJSON={resumo['geojson_bytes'] / 1024:.1f} KB, "
+            f"JSON={resumo['painel_dados_bytes'] / 1024:.1f} KB, "
+            f"valor={resumo['total_valor_centavos'] / 100:.2f} BRL",
+            flush=True,
+        )
+        return
+
     dados_ibge = read_ibge(brutos / "ibge" / IBGE_FILE, args.offline)
     tabelas = brutos / "prodes/2023"
     if args.etapa != "ibge":
@@ -139,7 +161,7 @@ def main():
                      help="Pasta de fontes e resultados (padrão: data/).")
     cli.add_argument(
         "--etapa",
-        choices=("ibge", "prodes-tabular", "prodes-integral", "base-analitica"),
+        choices=("ibge", "prodes-tabular", "prodes-integral", "base-analitica", "painel"),
         default="ibge",
     )
     cli.add_argument("--offline", action="store_true", help="Usa apenas arquivos já baixados.")
@@ -147,6 +169,12 @@ def main():
     cli.add_argument("--baixar-raster", action="store_true", help="Autoriza o download do ZIP de 2,03 GB.")
     cli.add_argument("--baixar-sicor", action="store_true", help="Autoriza o download dos arquivos públicos do Sicor.")
     cli.add_argument("--municipio", nargs="+", help="Códigos IBGE para testar o Prodes integral em um recorte.")
+    cli.add_argument(
+        "--saida-painel",
+        type=Path,
+        default=Path(__file__).resolve().parent / "app/data",
+        help="Pasta de saída dos dados leves do painel HTML/JS (padrão: app/data).",
+    )
     args = cli.parse_args()
     if args.etapa != "prodes-integral" and (args.baixar_raster or args.municipio):
         cli.error("--baixar-raster e --municipio se aplicam a --etapa prodes-integral.")
