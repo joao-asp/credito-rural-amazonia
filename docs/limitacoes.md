@@ -6,29 +6,29 @@ Este documento guarda os problemas que encontramos nos dados, o que eles podem m
 
 ## Crédito e junções
 
-### Ainda precisamos descobrir quanto crédito conseguimos localizar
+### Grande parte do crédito rural de 2023 não traz código de município nos arquivos públicos
 
-Nos arquivos do Sicor que examinamos, a tabela principal informa o estado. Para descobrir o município, precisamos buscar a informação em uma tabela complementar. Ainda falta medir quanto do dinheiro e quantos contratos conseguimos associar a um município válido. Os pequenos trechos que lemos vêm principalmente de janeiro. [Investigação do Sicor](profiling/sicor.md#achados-para-o-case).
+Nos arquivos do Sicor, a tabela principal informa apenas o estado (UF). Para descobrir o município, precisamos cruzar com a tabela complementar publicada pelo Banco Central apenas para crédito rural público ou com Proagro. Medindo o arquivo completo de **2023**, vimos que no Brasil **66,65%** do valor contratado (**R$ 271,01 bilhões** de **R$ 406,62 bilhões**, em 470.548 ordens) ficou sem correspondência no complemento. Nas 9 UFs que formam a Amazônia Legal, **68,46%** do valor (**R$ 61,21 bilhões** de **R$ 89,41 bilhões**) ficou sem município, e 22 dos 772 municípios da lista (20 no Amazonas, 1 no Pará e 1 no Amapá) não tiveram nenhuma operação localizada. A falta de município concentra-se em fontes de recurso específicas (por exemplo, `0430` com 99,46% sem complemento e `0201` com 84,47% sem complemento), enquanto fontes como `0300`, `0505` e `0502` tiveram 100% de localização. [Diagnóstico de 2023](profiling/sicor-2023.md#2-cobertura-municipal-de-2023-brasil-e-amazônia-legal).
 
-**Por que isso importa.** Se parte do crédito ficar sem município, ela ficará com localização desconhecida. A parcela de crédito exposto que conseguirmos calcular pode representar apenas parte do crédito contratado.
+**Por que isso importa.** A base municipal enxerga apenas a parcela do crédito que possui código de município no complemento (predominantemente recursos públicos/controlados ou segurados pelo Proagro). Se apresentarmos o resultado sem explicar esse limite, quem lê pode achar que se trata de todo o crédito rural da Amazônia Legal, inclusive operações com recursos livres sem município informado.
 
-**O que falta fazer.** Contar os contratos e somar os reais com município identificado, ausente, inválido ou com mais de uma localização possível. Conferir essas parcelas por ano, estado e origem dos recursos. [Consulta preparada](../sql/exploration/sicor_cobertura_municipal.sql).
+**O que falta fazer.** Medir essa mesma cobertura para 2013–2022 e aprovar em ADR a definição oficial do universo de crédito e do denominador da análise.
 
-### Um contrato pode ocupar várias linhas
+### Um contrato pode ocupar várias linhas e cruzar mais de um município ou finalidade
 
-No trecho do Sicor de 2023, encontramos 1.501 linhas de ordens e 1.425 referências de contrato diferentes. Um contrato pode ter mais de uma ordem e aparecer em mais de uma finalidade ou município. [Resultado da amostra](profiling/sicor.md#evidência-empírica-do-bcb).
+No arquivo completo de 2023, não houve repetição de ordens no complemento (`excesso_juncao_bruta_brl = R$ 0,00`), mostrando que a chave `(REF_BACEN, NU_ORDEM)` casou no máximo uma vez por ordem. Ainda assim, dentro da Amazônia Legal em 2023, dos **126.682** contratos distintos (`REF_BACEN`), **20.280** tiveram mais de uma ordem, **365** apareceram em mais de um município e **3** apareceram em mais de uma finalidade. [Diagnóstico de 2023](profiling/sicor-2023.md#3-completude-das-dimensões-na-amazônia-legal-em-2023).
 
-**Por que isso importa.** Contar linhas como contratos pode aumentar a contagem. Ao juntar tabelas, uma correspondência repetida também pode fazer o valor em reais aparecer duas vezes.
+**Por que isso importa.** Contar linhas (`NU_ORDEM`) no lugar de contratos (`REF_BACEN`) inflaria o total de contratos em cerca de 22,9% na Amazônia Legal (155.640 ordens para 126.682 contratos). Além disso, ao filtrar por município ou por finalidade, a soma dos contratos de cada grupo pode ser ligeiramente maior que o total único do contrato.
 
-**O que falta fazer.** Conferir a soma em reais antes e depois de juntar as tabelas. Definir como contar cada contrato nos grupos que serão mostrados no painel.
+**O que falta fazer.** Validar se o complemento mantém relação 0..1 também nos anos de 2013–2022 e aprovar a regra de contagem de contratos distintos dentro de cada nível de agregação.
 
-### Alguns produtores e instituições têm classificação incompleta
+### Alguns produtores e instituições têm classificação incompleta na série histórica
 
-Na amostra de 2013, há ordens com a categoria `5555`, chamada “Todas Categorias de Produtores Rurais”. Essa categoria junta portes diferentes. O cadastro de instituições tem 16 registros sem segmento informado. Também precisamos conferir se as classificações de hoje valem para os anos anteriores. [Classificações examinadas](profiling/sicor.md#achados-para-o-case).
+Em 2023, na Amazônia Legal, todas as 155.640 ordens localizadas tiveram finalidade, porte do produtor e segmento da instituição preenchidos (sem ocorrência da categoria `5555` ou de CNPJs sem segmento). Porém, nos domínios oficiais do BCB, `Empreendimento.csv` tem 1 código (`00000000000000`) sem finalidade, `SICOR_LISTA_IFS.csv` tem 16 instituições sem segmento (e não possui datas de validade histórica) e `CategoriaEmitente.csv` mostra que a categoria `5555` (“Todas Categorias de Produtores Rurais”) vigorou até `06/01/2013` e os repasses `7777`/`8888` vigoraram até `31/08/2018`. [Domínios do BCB](profiling/sicor-2023.md#1-domínios-oficiais-do-bcb).
 
-**Por que isso importa.** Uma categoria ampla ou ausente pode esconder diferenças entre pequenos, médios e grandes produtores. Mudanças no cadastro podem afetar comparações entre tipos de instituição ao longo do tempo.
+**Por que isso importa.** Categorias agregadas (`5555`, `7777`, `8888`) ou instituições sem segmento devem aparecer nos anos anteriores da série (2013–2018), e o cadastro atual de instituições pode não refletir mudanças ocorridas ao longo do tempo.
 
-**O que falta fazer.** Medir quantos contratos e quantos reais estão nessas situações. Mostrar as categorias desconhecidas e verificar o período de validade das classificações.
+**O que falta fazer.** Medir quantos contratos e reais caem nessas categorias em 2013–2022 e definir como apresentar categorias agregadas ou desconhecidas no painel.
 
 ### A tabela pronta do Banco Central (MDCR) não junta todas as dimensões e falhou nos testes
 
@@ -90,13 +90,13 @@ Duas operações contratadas no mesmo município e ano recebem a mesma classific
 
 **Como apresentar.** Explicar a escala municipal dos resultados e o que essa informação permite concluir.
 
-### Uma mudança na área medida pode deixar a classificação igual
+### Uma mudança na área medida pode ter efeito grande ou pequeno no crédito exposto
 
-No piloto de Roraima, usamos a perda mapeada de 2020 a 2022 e um limite provisório de 1 km² para classificar o crédito de 2023. Incluir vegetação não florestal mudou a classificação de Normandia. Em Boa Vista, a área aumentou bastante, mas o município ficou acima do limite nas duas versões. Ainda falta conferir a cobertura do mapeamento em cada município. [Piloto de exposição](profiling/prodes-exposicao-2023.md#resultado).
+No piloto de Roraima, usamos a perda mapeada de 2020 a 2022 e um limite provisório de 1 km² para classificar o crédito de 2023. Incluir vegetação não florestal mudou a classificação de Normandia (que subiu para `24,17 km²`), enquanto Boa Vista ficou exposta nas duas regras. Ao cruzar com os dados reais do Sicor de 2023, vimos que Normandia recebeu apenas 1 contrato de **R$ 3.000,00** entre os **R$ 461.461.712,63** localizados nos 15 municípios do estado — uma diferença de apenas **0,0007 ponto percentual** (de `99,9993%` para `100,0000%`). No mesmo estado, porém, **48,16%** do valor contratado (**R$ 428,70 milhões**) ficou sem código municipal. [Piloto espacial](profiling/prodes-exposicao-2023.md#resultado) · [Cruzamento com Sicor 2023](profiling/sicor-2023.md#4-piloto-de-exposição-em-roraima-2023).
 
-**Por que isso importa.** O efeito sobre a parcela de crédito exposto depende de quais municípios mudam de classificação e de quanto crédito foi contratado neles.
+**Por que isso importa.** Uma regra de desmatamento só muda muito o percentual final se atingir municípios que concentram grande volume de crédito. Em Roraima, em 2023, o peso de quem ficou sem localização municipal foi muito maior do que a diferença entre as duas regras de vegetação.
 
-**O que falta fazer.** Juntar o crédito aos dados de vegetação e calcular o resultado com cada regra. Mostrar também quanto dinheiro ficou com classificação desconhecida.
+**O que falta fazer.** Avaliar o efeito das duas regras nos 772 municípios da Amazônia Legal e em toda a série de 2013 a 2023 antes de fechar a definição definitiva.
 
 ### Nosso percentual e o da CPI têm bases diferentes
 

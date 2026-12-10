@@ -25,7 +25,7 @@ A confirmação do cadastro do projeto BigQuery, da franquia disponível e do or
 | --- | --- | --- | --- |
 | Confirmar incremento municipal do Prodes para 2023 | P0 | Em andamento | Uma exportação pequena do INPE mostra os campos de município, ano e km². Está documentado o perímetro da medida e como identificar zero, ausência e cobertura dos municípios parciais. Ver [triagem do Prodes](../docs/logs/2026-12-07-triagem-fontes.md). |
 | Preparar a referência municipal de 2022 | P0 | Concluída | A tabela de referência tem código IBGE único, nome, UF e indicador de inclusão parcial para os 772 municípios do [ADR-0002](../docs/adr/0002-lista-municipal-amazonia-legal.md). Gerada pela [pipeline](../pipeline.py). |
-| Medir localização municipal no Sicor em 2023 | P0 | Pendente de acesso | Estão documentados valor e referências com código municipal único, sem código e com códigos ambíguos. Ver [consulta de cobertura](../sql/exploration/sicor_cobertura_municipal.sql) e [controles de acesso e custo](../docs/fontes.md#controles-operacionais). |
+| Medir localização municipal no Sicor em 2023 | P0 | Concluída | Medidos domínios, cobertura Brasil/Amazônia Legal em 2023 (5 classes + duplicação + completude) e piloto Roraima em [sicor-2023.md](../docs/profiling/sicor-2023.md) via [sicor_cobertura_2023.py](../src/exploration/sicor_cobertura_2023.py). |
 | Gerar o primeiro arquivo município-ano | P0 | Depende das três tarefas anteriores | A prova de 2023 tem checagens de cobertura, unicidade e preservação do valor. Os dados preservam código IBGE, ano e os recortes exigidos. As medidas têm fonte, unidade e regra de agregação documentadas. A distinção entre zero e ausência está explícita. |
 | Empacotar a extração em Docker | P1 | Concluída para o Prodes | Teste leve de pasta vazia, offline e piloto espacial validados em Linux ARM64, com os dados gravados em diretório montado. [Guia](../docs/etl.md#execução-em-uma-máquina-na-nuvem). |
 | Vincular o quadro do GitHub Projects | P1 | Pendente de identificar o quadro | O quadro confirmado aponta para este repositório e os cartões espelham as prioridades e têm links para a evidência. O quadro serve para acompanhar o fluxo e o backlog versionado reúne os critérios. |
@@ -38,9 +38,9 @@ O quadro, quando vinculado, pode usar **A fazer → Em andamento → Em revisão
 
 | ID | Pri. | Estado | Critério |
 | --- | --- | --- | --- |
-| T01-SICOR | P0 | Parcial | Cabeçalhos, volumes individuais de 2013–2023 do BCB, esquema completo da MDCR e modelos públicos da BD registrados. Falta confirmar acesso/metadados implantados no BigQuery ou optar pela rota local BCB para 2013–2023. |
-| T02-SICOR | P0 | Parcial | Domínios e prefixos do BCB persistidos em `data/raw/sicor/amostra/` e reproduzidos em `09/12/2026`; MDCR avaliada e descartada como fonte principal por não cruzar município com porte e segmento (além de retornar HTTP 500/504). Falta amostra/consulta de 2023 (via BigQuery ou BCB local). |
-| T03-SICOR | P0 | Parcial | Verificações amostrais concluídas. Executar diagnóstico de cobertura municipal de 2023, cardinalidades, totais monetários e mapeamentos após decisão entre Rota A (BigQuery) e Rota B (arquivos BCB). |
+| T01-SICOR | P0 | Concluída (rota BCB local) | Cabeçalhos, volumes individuais de 2013–2023 do BCB, esquema da MDCR, domínios completos e hashes de 2023 + complemento registrados. |
+| T02-SICOR | P0 | Concluída | Domínios e arquivos completos de 2023 + complemento verificados pela Rota B (BCB local); MDCR descartada como fonte principal. |
+| T03-SICOR | P0 | Parcial (2023 concluído) | Cobertura municipal, completude de dimensões, contratos multi-recorte, duplicação e piloto de Roraima medidos para 2023 em [sicor-2023.md](../docs/profiling/sicor-2023.md). Pendente estender o diagnóstico a 2013–2022 após aprovação do universo e download dos 10 anos anteriores. |
 
 Em T01, a [triagem conjunta](../docs/logs/2026-12-07-triagem-fontes.md) confirmou os pontos de acesso. T02 e T03 passam a testar em paralelo o incremento anual do Prodes, a lista do IBGE e a cobertura municipal do Sicor em 2023.
 

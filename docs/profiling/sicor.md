@@ -44,4 +44,6 @@ Para reproduzir o recorte do BCB, salve os seguintes arquivos com seus nomes de 
 - **Verificação da API OData da MDCR:** os metadados (`$metadata` de 18 KB e `/documentacao` de 79 KB) confirmaram que a MDCR não cruza município com porte do produtor ou segmento de instituição financeira. Além disso, as chamadas de dados testadas em 09/12/2026 (`CusteioInvestimentoComercialIndustrialSemFiltros`, `RegiaoUF` e `Faixa`) falharam no servidor Olinda do BCB com erro HTTP `500` (`"Erro desconhecido"`), erro `400` em expressões não compatíveis com o parser OData ou `504 Gateway Time-out` / tempo esgotado sem filtro de ano.
 - **Ambiente local para BigQuery:** `bq`, `gcloud` e `google-cloud-bigquery` não estão instalados na máquina local. A escolha entre instalar/configurar o cliente BigQuery ou medir a cobertura de 2023 diretamente nos arquivos públicos do BCB (65,0 MB de 2023 + 456,6 MB do complemento) aguarda decisão na Etapa 2.
 
-[Log inicial](../logs/2026-12-07-sicor.md) · [Log da Etapa 1](../logs/2026-12-09-sicor-etapa1.md) · [Metodologia de processamento](../metodologia.md#processamento-e-fontes).
+- **Etapa 2 e Etapa 3 concluídas em 09/12/2026 (Rota B — BCB local):** o diagnóstico integral do ano de 2023 e o cruzamento com o piloto de Roraima estão registrados em [docs/profiling/sicor-2023.md](sicor-2023.md).
+
+[Log inicial](../logs/2026-12-07-sicor.md) · [Log da Etapa 1](../logs/2026-12-09-sicor-etapa1.md) · [Log da cobertura 2023](../logs/2026-12-09-sicor-2023-cobertura.md) · [Metodologia de processamento](../metodologia.md#processamento-e-fontes).

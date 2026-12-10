@@ -22,7 +22,7 @@ A [investigação de Roraima](profiling/prodes-roraima.md) mostrou que a perda d
 
 ## Processamento e fontes
 
-A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [registro da investigação do Sicor](logs/2026-12-07-sicor.md) ou abra o [diagnóstico com instruções de reprodução](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script amostral](../src/exploration/sicor_amostras.py) e a [consulta de cobertura municipal](../sql/exploration/sicor_cobertura_municipal.sql).
+A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [diagnóstico integral do Sicor 2023](profiling/sicor-2023.md), o [diagnóstico amostral](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script de 2023](../src/exploration/sicor_cobertura_2023.py) e os registros de investigação ([07/12](logs/2026-12-07-sicor.md) · [09/12 Etapa 1](logs/2026-12-09-sicor-etapa1.md) · [09/12 Cobertura 2023](logs/2026-12-09-sicor-2023-cobertura.md)).
 
 O [guia de ETL](etl.md) descreve a aquisição verificável e a execução portátil do diagnóstico do Prodes, preservando a granularidade das tabelas candidatas.
 
