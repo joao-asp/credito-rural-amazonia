@@ -4,8 +4,8 @@ Leia a [nota analítica](../docs/nota_analitica.md), o [README](../README.md), o
 
 0. **Conclusão de T09 e entrega final (antes de 10/12/2026 às 12h):**
    - Confirmar no GitHub (`Settings → Pages → Source: GitHub Actions`) que o painel publicado responde em `https://joao-asp.github.io/credito-rural-amazonia/`;
-   - Revisar com o candidato o rascunho de `apresentacao.pdf` (mantido localmente na raiz e ainda não commitado), a seção 5 de [USO_DE_IA.md](../USO_DE_IA.md) e [docs/limitacoes.md](../docs/limitacoes.md);
-   - Após aprovação, adicionar `apresentacao.pdf` no commit final (mantendo `docs/apresentacao/` ignorado em `.gitignore`), fazer o push final e enviar o link do repositório dentro do prazo.
+   - Revisar a seção 5 de [USO_DE_IA.md](../USO_DE_IA.md) e [docs/limitacoes.md](../docs/limitacoes.md) com o candidato;
+   - Após aprovação, executar o `git push` final de `main` (já com `apresentacao.pdf` versionado na raiz) e enviar o link do repositório dentro do prazo.
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 
