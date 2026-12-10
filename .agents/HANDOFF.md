@@ -1,13 +1,12 @@
 # Próximo passo em 09/12/2026
 
-Leia a [validação integral da base 2013–2023](../docs/profiling/base-analitica-2013-2023.md), o [dicionário](../docs/dicionario.md) e o [log da execução](../docs/logs/2026-12-09-base-analitica-2013-2023.md).
+Leia a [nota analítica](../docs/nota_analitica.md), os gráficos em `docs/figuras/` e o [log da análise descritiva](../docs/logs/2026-12-09-analise-descritiva.md).
 
-0. **T06 — Análise descritiva dos recortes e confronto com a CPI:** calcular e documentar os resultados completos a partir de `data/processed/base_municipio_ano.csv` e `base_credito_recortes_municipio_ano.csv`:
-   - evolução temporal `2013–2023` da parcela de crédito exposto (nos `4` critérios e na sensibilidade `772` vs. `751`);
-   - exposição por **finalidade**, **porte do produtor** (explicitando `5555`, `7777`, `8888`) e **segmento de instituição financeira**;
-   - confronto estruturado com a referência de **36%** da CPI/PUC-Rio (explicando diferença de universo, período, unidade imóvel+CAR vs. município, janela e viés de cobertura dos microdados do BCB).
-1. **T07 — Painel publicado (`app/`):** construir o painel interativo (ex.: Streamlit + PyDeck/Plotly/Altair, já presentes no ambiente Python) consumindo os CSVs gerados pelo `pipeline.py`, com mapa dos `772` municípios (sinalizando os `21` parciais), filtros por município, ano, finalidade, porte e instituição, e aba de nota analítica de até duas páginas.
-2. **T08–T09 — Apresentação (`apresentacao.pdf`), revisão e publicação:** gerar até `15` slides, revisar limitações e `USO_DE_IA.md` com o candidato, e fazer push para o GitHub e deploy público do painel antes do prazo (**10/12/2026 às 12h**).
+0. **T07 — Painel HTML/JS publicado no GitHub Pages com CI no GitHub Actions:**
+   - Exportar dados compactos em JSON/CSV para o painel em `app/` (ou `docs/`), incluindo geometrias simplificadas dos 772 municípios a partir da malha oficial IBGE 2022 (`data/raw/ibge/malha-2022/Mun_Amazonia_Legal_2022.shp`), preservando `id_municipio`, `municipio`, `uf` e `inclusao_parcial`.
+   - Construir a interface estática em HTML/CSS/JS (sem servidor Python) com: mapa interativo dos 772 municípios (indicando os 21 parciais), filtros por município, ano (`2013–2023`), finalidade, porte do produtor e segmento de instituição financeira, seletor das regras de exposição/sensibilidade e aba com a nota analítica (de até 2 páginas).
+   - Criar workflow do GitHub Actions (`.github/workflows/`) para validar/testar os scripts e publicar o painel no GitHub Pages automaticamente.
+1. **T08–T09 — Apresentação (`apresentacao.pdf`), revisão final e publicação:** gerar até 15 slides usando os gráficos de `docs/figuras/` e capturas do painel publicado, revisar `docs/limitacoes.md` e `USO_DE_IA.md` com o candidato, e fazer push e entrega antes de **10/12/2026 às 12h**.
 3. Planeje amostras de origens equivalentes em anos diferentes e teste reconciliação. Verifique metadados dos domínios, segmento da instituição por período, códigos municipais, contratos multiordem e consistência das somas. O prefixo do complemento só coincidiu com uma ordem entre os prefixos operacionais e não serve para estimar cobertura.
 4. Em paralelo, confira um CSV de incrementos municipais do INPE e a lista de municípios da Amazônia Legal do IBGE. Prepare a junção de prova para 2023 e considere o agregado da MDCR como conferência de universos equivalentes. Registre as evidências comparáveis e encaminhe a proposta para revisão humana.
 
