@@ -15,8 +15,10 @@ Também foram atualizados [USO_DE_IA.md](../../USO_DE_IA.md) e os registros de c
 - `git diff --check` passou.
 - Verificação programática confirmou cinco badges como imagens Markdown e links clicáveis para CI e demonstração.
 - Requisições HEAD às cinco URLs de imagem retornaram HTTP 200 com conteúdo SVG.
-- Commit semântico e `git push origin main`; os identificadores e o resultado efetivo serão registrados após a execução.
+- Commit `61abffc8a2fb21e7026c495045bf1498c51e7d7e` (`fix(docs): corrigir exibição dos badges`), com trailer de coautoria, criado.
+- `git push origin main` concluiu; `HEAD` e `origin/main` apontaram para `61abffc8a2fb21e7026c495045bf1498c51e7d7e`, e `git status --short --branch` mostrou a árvore limpa.
+- `gh run list --workflow ci-pages.yml --branch main --commit 61abffc --limit 5` não retornou execuções para o commit no momento da consulta. A listagem geral mostrou como execução mais recente a run `48563672360`, concluída com sucesso para o commit anterior `331ca63`; o CI do novo SHA ainda não estava disponível.
 
 ## Resultado
 
-Pendente preencher com o hash do commit e a confirmação do push.
+Correção enviada ao GitHub. Não foi necessário alterar ADRs ou dados; a única pendência de validação posterior é verificar se o workflow inicia e conclui para o novo commit.

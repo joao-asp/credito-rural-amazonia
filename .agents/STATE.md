@@ -1,6 +1,6 @@
 # Estado em 09/12/2026
 
-- **10/12/2026 — badges do README corrigidos:** imagens Markdown e links de CI/demonstração revisados; validação e commit desta alteração registrados em [log da sessão](../docs/logs/2026-12-10-badges-readme.md).
+- **10/12/2026 — badges do README corrigidos e enviados:** commit `61abffc` publicado em `origin/main`; árvore de trabalho limpa no momento da verificação. A execução de CI para esse commit ainda não aparecia na consulta. Detalhes em [log da sessão](../docs/logs/2026-12-10-badges-readme.md).
 - Enunciado de cinco páginas conferido. Requisitos da trilha Engenharia foram extraídos e vinculados às páginas no README.
 - Estrutura inicial registrada no commit `2b9d156` e sequência do Prodes/ETL registrada até `a167208` (`19` commits à frente de `origin/main`).
 - Base analítica **2013–2023 concluída e integrada ao `pipeline.py`** (`--etapa base-analitica`, sem afetar o modo leve `--etapa prodes-tabular`). Ver [validação integral](../docs/profiling/base-analitica-2013-2023.md) e [dicionário](../docs/dicionario.md).
