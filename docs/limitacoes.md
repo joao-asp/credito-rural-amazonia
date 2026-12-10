@@ -8,11 +8,13 @@ Este documento guarda os problemas que encontramos nos dados, o que eles podem m
 
 ### Grande parte do crédito rural de 2023 não traz código de município nos arquivos públicos
 
-Nos arquivos do Sicor, a tabela principal informa apenas o estado (UF). Para descobrir o município, precisamos cruzar com a tabela complementar publicada pelo Banco Central apenas para crédito rural público ou com Proagro. Medindo o arquivo completo de **2023**, vimos que no Brasil **66,65%** do valor contratado (**R$ 271,01 bilhões** de **R$ 406,62 bilhões**, em 470.548 ordens) ficou sem correspondência no complemento. Nas 9 UFs que formam a Amazônia Legal, **68,46%** do valor (**R$ 61,21 bilhões** de **R$ 89,41 bilhões**) ficou sem município, e 22 dos 772 municípios da lista (20 no Amazonas, 1 no Pará e 1 no Amapá) não tiveram nenhuma operação localizada. A falta de município concentra-se em fontes de recurso específicas (por exemplo, `0430` com 99,46% sem complemento e `0201` com 84,47% sem complemento), enquanto fontes como `0300`, `0505` e `0502` tiveram 100% de localização. [Diagnóstico de 2023](profiling/sicor-2023.md#2-cobertura-municipal-de-2023-brasil-e-amazônia-legal).
+Nos arquivos do Sicor, a tabela principal informa apenas o estado (UF). Para descobrir o município, precisamos cruzar com a tabela complementar publicada pelo Banco Central apenas para crédito rural público ou com Proagro (relação oficial `0..1` documentada nas páginas 2, 8 e 12 do manual do Sicor). Medindo o arquivo completo de **2023**, vimos que no Brasil **66,65%** do valor contratado (**R$ 271,01 bilhões** de **R$ 406,62 bilhões**, em 470.548 ordens) ficou sem correspondência no complemento. Nas 9 UFs que formam a Amazônia Legal, **68,46%** do valor (**R$ 61,21 bilhões** de **R$ 89,41 bilhões**) ficou sem município, e 22 dos 772 municípios da lista (20 no Amazonas, 1 no Pará e 1 no Amapá) não tiveram nenhuma operação localizada.
 
-**Por que isso importa.** A base municipal enxerga apenas a parcela do crédito que possui código de município no complemento (predominantemente recursos públicos/controlados ou segurados pelo Proagro). Se apresentarmos o resultado sem explicar esse limite, quem lê pode achar que se trata de todo o crédito rural da Amazônia Legal, inclusive operações com recursos livres sem município informado.
+**Viés por fonte de recurso, porte e instituição.** A falta de município não se distribui por igual: concentra-se em fontes não controladas ou de obrigatoriedade bancária (`0430` LCA não controlada com 99,46% sem complemento, `0402` recursos livres com 99,42%, `0303` poupança rural não controlada com 95,30% e `0201` obrigatórios MCR 6.2 com 84,47%), enquanto fontes equalizadas e fundos constitucionais (`0300`, `0505`, `0502`, `0403`, `0501`, `0431`, `0503`) têm praticamente 100% de localização. Como consequência, nas 9 UFs em 2023 ficam sem município **91,48%** do crédito de **bancos privados**, **74,02%** das **cooperativas de crédito** e **61,79%** dos **bancos públicos** (contra **31,08%** dos **bancos cooperativos**); e por porte, **83,25%** do crédito de **médios produtores** e **68,35%** de **grandes produtores** (contra apenas **28,94%** de **pequenos produtores**). [Diagnóstico de 2023](profiling/sicor-2023.md#2-cobertura-municipal-de-2023-brasil-e-amazônia-legal) · [ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md).
 
-**O que falta fazer.** Medir essa mesma cobertura para 2013–2022 e aprovar em ADR a definição oficial do universo de crédito e do denominador da análise.
+**Por que isso importa.** A análise municipal enxerga o universo localizável no complemento (sobretudo crédito público, equalizado ou com Proagro), super-representando pequenos produtores e bancos públicos/cooperativos em relação aos bancos privados e recursos livres.
+
+**O que falta fazer.** Medir essa mesma cobertura ano a ano em `2013–2022` para acompanhar se o viés muda ao longo da série.
 
 ### Um contrato pode ocupar várias linhas e cruzar mais de um município ou finalidade
 
@@ -74,11 +76,11 @@ O código público de tratamento da Base dos Dados soma colunas escolhidas pela 
 
 ### Nem todos os mapas históricos representam um único ano
 
-O mapeamento da vegetação não florestal foi feito principalmente a cada dois anos até 2018. O período usado pelo Prodes também pode começar e terminar em meses diferentes do ano usado para agrupar os contratos. [Histórico do mapeamento](profiling/prodes-roraima.md#implicação-para-20132023).
+Os CSVs do Prodes Digital trazem valores de `incremento2010` a `incremento2023` sem lacunas para os 772 municípios (permitindo calcular a janela `t-3..t-1` já a partir de 2013). Porém, fora do bioma Amazônia (como no Cerrado), o mapeamento histórico até 2012 foi bienal com área dividida entre pares de anos, e o mapeamento da vegetação não florestal foi feito principalmente a cada dois anos até 2018. O período usado pelo Prodes também vai de agosto de um ano a julho do seguinte, diferente do ano civil usado nos contratos. [Histórico do mapeamento](profiling/prodes-roraima.md#implicação-para-20132023) · [ADR-0005](adr/0005-definicao-exposicao-desmatamento.md).
 
-**Por que isso importa.** Uma perda registrada em determinado ano pode representar um intervalo maior. Se a regra usar os três anos anteriores à contratação, também precisaremos de dados anteriores a 2013 para classificar o crédito do início da série.
+**Por que isso importa.** Nos anos iniciais (especialmente a janela `2010–2012` para o crédito de `2013`), a parcela do Cerrado carrega a divisão bienal, e o calendário Prodes (ago–jul) não coincide exatamente com o ano de emissão (jan–dez).
 
-**O que falta fazer.** Conferir o período representado por cada dado e escolher uma regra que permita comparar os anos. Quando a informação for insuficiente, registrar a classificação como desconhecida.
+**Como tratar.** Usar os 3 anos anteriores fechados (`t-3..t-1`) na regra principal (garantindo temporalidade anterior à contratação) e testar também o ano corrente (`t`) e limiares mais altos (`10 km²`) na sensibilidade.
 
 ## Interpretação e execução
 

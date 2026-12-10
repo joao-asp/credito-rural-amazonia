@@ -41,6 +41,12 @@ class SicorCobertura2023Test(unittest.TestCase):
                 "11111111;FINANCEIRA B;\n",
                 encoding="utf-8",
             )
+            (dominios / "FonteRecursos.csv").write_text(
+                "#CODIGO;DESCRICAO;DATA_INICIO;DATA_FIM\n"
+                "0101;FUNDO CONSTITUCIONAL;01/01/2013;31/12/2099\n"
+                "0505;BNDES;01/01/2013;31/12/2099\n",
+                encoding="utf-8",
+            )
 
             municipios = pasta / "municipios.csv"
             municipios.write_text(
@@ -150,3 +156,7 @@ class SicorCobertura2023Test(unittest.TestCase):
             with (saida / "sicor_2023_cobertura_uf_fonte.csv").open(encoding="utf-8") as stream:
                 linhas = list(csv.DictReader(stream))
             self.assertEqual(len(linhas), 4)
+
+            vies = resumo["vies_cobertura_9_ufs_amazonia_legal"]
+            self.assertEqual(vies["por_porte_produtor"]["2222|Pequeno Produtor Rural"]["valor_sem_complemento_brl"], "10.00")
+            self.assertEqual(vies["por_segmento_if"]["BANCO PÚBLICO"]["valor_sem_complemento_brl"], "10.00")

@@ -22,19 +22,24 @@ A [investigação de Roraima](profiling/prodes-roraima.md) mostrou que a perda d
 
 ## Processamento e fontes
 
-A [proposta de processamento local e remoto](adr/0001-processamento-local-e-remoto.md) parte da [triagem de fontes](logs/2026-12-07-triagem-fontes.md). Para crédito, acompanhe o [diagnóstico integral do Sicor 2023](profiling/sicor-2023.md), o [diagnóstico amostral](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script de 2023](../src/exploration/sicor_cobertura_2023.py) e os registros de investigação ([07/12](logs/2026-12-07-sicor.md) · [09/12 Etapa 1](logs/2026-12-09-sicor-etapa1.md) · [09/12 Cobertura 2023](logs/2026-12-09-sicor-2023-cobertura.md)).
+As escolhas metodológicas e operacionais estão consolidadas nos ADRs aprovados:
+- **Processamento local e streaming:** [ADR-0001](adr/0001-processamento-local-e-remoto.md).
+- **Lista municipal e inclusão parcial:** [ADR-0002](adr/0002-lista-municipal-amazonia-legal.md) e [ADR-0003](adr/0003-municipios-parcialmente-incluidos.md).
+- **Fonte, universo localizável e agregação do Sicor:** [ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md).
+- **Definição principal e sensibilidades de exposição ao desmatamento:** [ADR-0005](adr/0005-definicao-exposicao-desmatamento.md).
+
+Para acompanhar as evidências que fundamentaram essas decisões, consulte o [diagnóstico integral do Sicor 2023](profiling/sicor-2023.md), o [diagnóstico amostral](profiling/sicor.md#reprodução-e-dados-efetivamente-acessados), o [script de 2023](../src/exploration/sicor_cobertura_2023.py) e os registros de investigação ([07/12](logs/2026-12-07-sicor.md) · [09/12 Etapa 1](logs/2026-12-09-sicor-etapa1.md) · [09/12 Cobertura 2023](logs/2026-12-09-sicor-2023-cobertura.md) · [09/12 ADRs e viés](logs/2026-12-09-adrs-e-vies-sicor.md)).
 
 O [guia de ETL](etl.md) descreve a aquisição verificável e a execução portátil do diagnóstico do Prodes, preservando a granularidade das tabelas candidatas.
 
 O [piloto de exposição de 2023 em Roraima](profiling/prodes-exposicao-2023.md) testa a janela 2020–2022 e o limiar de 1 km². Mantendo esses parâmetros, a inclusão da vegetação não florestal mudou a classificação de Normandia. A regra e a cobertura municipal ainda estão em revisão.
 
-## Pontos a validar e aprovar
+## Pontos em validação na série 2013–2023
 
-- **Território.** Verificar se o produto do Prodes e a agregação por bioma cobrem o município inteiro, conforme o [recorte aprovado](#tratamento-dos-municípios-parcialmente-incluídos). Distinguir Amazônia Legal e bioma Amazônia.
-- **Crédito.** Comparar o universo de operações contratadas com o efetivamente geocodificável. Estudar recursos públicos e privados, definição de contrato, eventuais linhas repetidas e completude de finalidade, porte e instituição. Documentar diferenças de acesso a informações complementares.
-- **Tempo e exposição.** Verificar o calendário Prodes e o de contratação. Propor janela, limiar absoluto ou relativo e regra para os primeiros anos com histórico insuficiente. Testar pelo menos uma definição alternativa. Registrar as consequências de usar ano corrente ou anos anteriores.
-- **Junções.** Medir chaves, cardinalidades, órfãos, duplicidades, perda de cobertura e conservação de valores e contratos. Considerar como lidar com operações associadas a mais de um município e categorias ausentes.
-- **Indicador.** A proposta a avaliar é relacionar o valor contratado em municípios classificados como expostos ao valor contratado no universo elegível para cada recorte. Documentar numerador, denominador, peso da cobertura desconhecida e tratamento de denominadores nulos. As regras dependem da investigação e da revisão humana.
-- **Comparabilidade.** Confrontar com os 36% da CPI para crédito subsidiado entre 2020 e 2024 com CAR identificado, medido por imóvel. Explicitar universo, período, unidade espacial, janela e definição de desmatamento e efeito da agregação municipal sobre a interpretação.
+- **Território.** Confirmado que o Prodes Digital cobre o município inteiro dos 21 casos parciais; falta executar a sensibilidade de 772 vs. 751 municípios na base 2013–2023.
+- **Crédito.** Universo localizável e chaves aprovados no [ADR-0004](adr/0004-fonte-universo-e-chaves-sicor.md); falta medir a série 2013–2022 e quantificar o peso histórico das categorias `5555`, `7777`, `8888` e de CNPJs sem segmento.
+- **Tempo e exposição.** Regra principal (`t-3..t-1 >= 1 km²`) e sensibilidades (`10 km²`, ano `t`) aprovadas no [ADR-0005](adr/0005-definicao-exposicao-desmatamento.md).
+- **Indicador.** Relacionar o valor contratado em municípios classificados como expostos ao valor contratado no universo elegível (operações localizáveis nos 772 municípios) para cada recorte de ano, finalidade, porte e instituição.
+- **Comparabilidade.** Confrontar com os 36% da CPI para crédito subsidiado entre 2020 e 2024 com CAR identificado, medido por imóvel, explicitando universo, período, unidade espacial, janela e definição de desmatamento.
 
 Registre as escolhas aprovadas em ADRs com evidência e links para suas verificações. Atualize o [Registro de qualidade dos dados e limitações da análise](limitacoes.md) com os efeitos observados e as verificações pendentes. O [dicionário](dicionario.md) consolida as definições operacionais após a aprovação.

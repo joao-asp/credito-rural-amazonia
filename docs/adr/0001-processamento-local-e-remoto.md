@@ -1,9 +1,9 @@
 # ADR-0001 — Divisão do processamento local e remoto
 
 - Identificador: ADR-0001
-- Data do registro: 2026-12-07
-- Status: proposta para investigação
-- Responsável pela proposta inicial: Codex. Revisão: João Augusto de Souza Paranhos.
+- Data do registro: 2026-12-07 (atualizado em 2026-12-09)
+- Status: aprovada
+- Responsável pela proposta inicial: Codex. Revisão e aprovação: João Augusto de Souza Paranhos.
 
 ## Contexto e problema
 
@@ -47,4 +47,9 @@ Reconsidere se o dado tratado perder dimensões ou cobertura, se o custo estimad
 
 ## Aprovação humana
 
-Pendente. A decisão será retomada após o diagnóstico empírico. Nenhuma operação potencialmente paga foi autorizada por este registro.
+Em 09/12/2026, João Augusto de Souza Paranhos aprovou o **processamento integral local em Python (biblioteca padrão + streaming + `Decimal`)** sobre os arquivos públicos oficiais do Banco Central, INPE e IBGE (Rota B), após os testes empíricos da Etapa 1 e Etapa 2 mostrarem que:
+1. O ambiente local não possui `bq`/`gcloud` configurados e o BCB publica diretamente todos os `.gz` anuais (`~598 MB` para 2013–2023 + `~457 MB` para o complemento);
+2. O processamento em streaming de `2023` completo (`2,13` milhões de ordens + `24,61` milhões de linhas do complemento) rodou em `108 segundos` no Apple Silicon sem estourar memória e sem exigir credenciais ou risco de cobrança em nuvem;
+3. A API OData da MDCR não cruza todas as dimensões obrigatórias e apresentou erros HTTP `500` e `504` em `09/12/2026`.
+
+Ver [diagnóstico de 2023](../profiling/sicor-2023.md), [ADR-0004](0004-fonte-universo-e-chaves-sicor.md) e [ADR-0005](0005-definicao-exposicao-desmatamento.md).

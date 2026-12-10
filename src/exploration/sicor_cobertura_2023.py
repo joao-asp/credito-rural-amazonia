@@ -19,6 +19,7 @@ UF_POR_CODIGO_IBGE = {
     "28": "SE", "29": "BA", "31": "MG", "32": "ES", "33": "RJ", "35": "SP", "41": "PR",
     "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF",
 }
+UFS_AMAZONIA_LEGAL = {"AC", "AM", "AP", "MA", "MT", "PA", "RO", "RR", "TO"}
 CLASSES_COBERTURA = (
     "1_mun_amz_legal",
     "1_mun_fora_amz_legal",
@@ -180,6 +181,11 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
     res_emp, mapa_emp, confl_emp, _ = auditar_dominio(dominios_dir / "Empreendimento.csv", "CODIGO", "FINALIDADE")
     res_cat, mapa_cat, confl_cat, _ = auditar_dominio(dominios_dir / "CategoriaEmitente.csv", "CODIGO", "DESCRICAO")
     res_ifs, mapa_ifs, confl_ifs, ifs_vazio = auditar_dominio(dominios_dir / "SICOR_LISTA_IFS.csv", "CNPJ_IF", "SEGMENTO_IF")
+    fonte_path = dominios_dir / "FonteRecursos.csv"
+    if fonte_path.is_file():
+        res_fnt, mapa_fnt, _, _ = auditar_dominio(fonte_path, "CD_FONTE_RECURSO" if False else "CODIGO", "DESCRICAO")
+    else:
+        res_fnt, mapa_fnt = None, {}
 
     municipios_amz = carregar_municipios_amz(municipios_path)
     municipios_br = carregar_municipios_brasil(prodes_dir) | set(municipios_amz)
@@ -267,6 +273,15 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
     rr_uf_classes = {c: {"ordens": 0, "valor_brl": Decimal("0")} for c in CLASSES_COBERTURA}
     rr_muns = defaultdict(lambda: {"ordens": 0, "contratos": set(), "valor_brl": Decimal("0")})
 
+    # Viés sem complemento nas 9 UFs da Amazônia Legal por porte e segmento de IF
+    def _novo_vies():
+        return {"ordens_total": 0, "valor_total_brl": Decimal("0"), "ordens_sem_complemento": 0, "valor_sem_complemento_brl": Decimal("0")}
+
+    vies_9ufs_porte = defaultdict(_novo_vies)
+    vies_9ufs_segmento = defaultdict(_novo_vies)
+    vies_9ufs_fonte = defaultdict(_novo_vies)
+    brasil_fontes = defaultdict(_novo_vies)
+
     for row in iter_csv_dicts(operacao_path):
         ref = row.get("REF_BACEN", "")
         ordem = row.get("NU_ORDEM", "")
@@ -313,6 +328,43 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
         _registrar_linha(brasil, ref, classe, valor, n_comp)
         _registrar_linha(por_uf_fonte[(uf, fonte)], ref, classe, valor, n_comp)
 
+        brasil_fontes[fonte]["ordens_total"] += 1
+        brasil_fontes[fonte]["valor_total_brl"] += valor
+        if classe == "sem_complemento":
+            brasil_fontes[fonte]["ordens_sem_complemento"] += 1
+            brasil_fontes[fonte]["valor_sem_complemento_brl"] += valor
+
+        if uf in UFS_AMAZONIA_LEGAL or classe == "1_mun_amz_legal":
+            cd_cat = row.get("CD_CATEG_EMITENTE", "")
+            if cd_cat in confl_cat:
+                rot_porte = f"{cd_cat}|CONFLITO"
+            elif cd_cat in mapa_cat:
+                rot_porte = f"{cd_cat}|{mapa_cat[cd_cat]}"
+            elif not cd_cat:
+                rot_porte = "|AUSENTE_CODIGO"
+            else:
+                rot_porte = f"{cd_cat}|NAO_MAPEADO"
+
+            cnpj_if = row.get("CNPJ_IF", "")
+            if not cnpj_if:
+                rot_seg = "AUSENTE_CNPJ_IF"
+            elif cnpj_if in confl_ifs:
+                rot_seg = f"CONFLITO:{cnpj_if}"
+            elif cnpj_if in mapa_ifs:
+                rot_seg = mapa_ifs[cnpj_if]
+            elif cnpj_if in ifs_vazio:
+                rot_seg = "SEGMENTO_VAZIO_NO_CADASTRO"
+            else:
+                rot_seg = "CNPJ_NAO_ENCONTRADO"
+
+            if uf in UFS_AMAZONIA_LEGAL:
+                for b_map, chave_b in ((vies_9ufs_porte, rot_porte), (vies_9ufs_segmento, rot_seg), (vies_9ufs_fonte, fonte)):
+                    b_map[chave_b]["ordens_total"] += 1
+                    b_map[chave_b]["valor_total_brl"] += valor
+                    if classe == "sem_complemento":
+                        b_map[chave_b]["ordens_sem_complemento"] += 1
+                        b_map[chave_b]["valor_sem_complemento_brl"] += valor
+
         if uf == "RR":
             rr_uf_ordens += 1
             if ref:
@@ -353,28 +405,6 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
                 rot_fin = "AUSENTE_CODIGO"
             else:
                 rot_fin = f"NAO_MAPEADO:{cd_emp}"
-
-            cd_cat = row.get("CD_CATEG_EMITENTE", "")
-            if cd_cat in confl_cat:
-                rot_porte = f"{cd_cat}|CONFLITO"
-            elif cd_cat in mapa_cat:
-                rot_porte = f"{cd_cat}|{mapa_cat[cd_cat]}"
-            elif not cd_cat:
-                rot_porte = "|AUSENTE_CODIGO"
-            else:
-                rot_porte = f"{cd_cat}|NAO_MAPEADO"
-
-            cnpj_if = row.get("CNPJ_IF", "")
-            if not cnpj_if:
-                rot_seg = "AUSENTE_CNPJ_IF"
-            elif cnpj_if in confl_ifs:
-                rot_seg = f"CONFLITO:{cnpj_if}"
-            elif cnpj_if in mapa_ifs:
-                rot_seg = mapa_ifs[cnpj_if]
-            elif cnpj_if in ifs_vazio:
-                rot_seg = "SEGMENTO_VAZIO_NO_CADASTRO"
-            else:
-                rot_seg = "CNPJ_NAO_ENCONTRADO"
 
             for dim_map, chave_dim in ((dim_finalidade, rot_fin), (dim_porte, rot_porte), (dim_segmento, rot_seg)):
                 dim_map[chave_dim]["ordens"] += 1
@@ -511,11 +541,30 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
             for k, v in sorted(dim_map.items(), key=lambda item: (-item[1]["valor_brl"], item[0]))
         }
 
+    def _serializar_vies(vies_map, incluir_fonte=False):
+        saida = {}
+        for k, v in sorted(vies_map.items(), key=lambda item: (-item[1]["valor_total_brl"], item[0])):
+            tot = v["valor_total_brl"]
+            sc = v["valor_sem_complemento_brl"]
+            item = {
+                "ordens_total": v["ordens_total"],
+                "ordens_sem_complemento": v["ordens_sem_complemento"],
+                "pct_ordens_sem_complemento": f"{(Decimal(v['ordens_sem_complemento']) / Decimal(v['ordens_total']) * 100):.2f}" if v["ordens_total"] else "0.00",
+                "valor_total_brl": _fmt_money(tot),
+                "valor_sem_complemento_brl": _fmt_money(sc),
+                "pct_valor_sem_complemento": f"{(sc / tot * 100):.2f}" if tot else "0.00",
+            }
+            if incluir_fonte:
+                item["descricao_fonte"] = mapa_fnt.get(k, "")
+            saida[k] = item
+        return saida
+
     resumo = {
         "dominios": {
             "empreendimento": res_emp,
             "categoria_emitente": res_cat,
             "lista_ifs": res_ifs,
+            "fonte_recursos": res_fnt,
         },
         "arquivos_sicor_2023": {
             "linhas_operacao": linhas_op_p1,
@@ -550,6 +599,12 @@ def executar(operacao_path, complemento_path, dominios_dir, municipios_path, pro
                 "valor_brl": _fmt_money(uf_divergente_ibge["valor_brl"]),
                 "exemplos": uf_divergente_ibge["exemplos"],
             },
+            "fontes_recurso_por_valor": _serializar_vies(brasil_fontes, incluir_fonte=True),
+        },
+        "vies_cobertura_9_ufs_amazonia_legal": {
+            "por_porte_produtor": _serializar_vies(vies_9ufs_porte),
+            "por_segmento_if": _serializar_vies(vies_9ufs_segmento),
+            "por_fonte_recurso": _serializar_vies(vies_9ufs_fonte, incluir_fonte=True),
         },
         "amazonia_legal_2023": {
             "municipios_na_lista": len(municipios_amz),
@@ -622,7 +677,7 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--operacao", type=Path, default=Path("data/raw/sicor/SICOR_OPERACAO_BASICA_ESTADO_2023.gz"))
     cli.add_argument("--complemento", type=Path, default=Path("data/raw/sicor/SICOR_COMPLEMENTO_OPERACAO_BASICA.gz"))
-    cli.add_argument("--dominios", type=Path, default=Path("data/raw/sicor/amostra"))
+    cli.add_argument("--dominios", type=Path, default=Path("data/raw/sicor/dominios"))
     cli.add_argument("--municipios", type=Path, default=Path("data/processed/municipios_amazonia_legal.csv"))
     cli.add_argument("--prodes-tabelas", type=Path, default=Path("data/raw/prodes/2023"))
     cli.add_argument("--piloto-rr", type=Path, default=Path("data/processed/prodes_exposicao_rr_2023.csv"))

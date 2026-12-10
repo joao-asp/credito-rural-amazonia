@@ -11,6 +11,7 @@ Os três arquivos de domínio baixados em `data/raw/sicor/amostra/` foram audita
 | `Empreendimento.csv` | 3.319 | 3.319 | 0 | 1 | Único código sem `FINALIDADE`: `00000000000000`. |
 | `CategoriaEmitente.csv` | 6 | 6 | 0 | 0 | `5555` (“Todas Categorias”) vigente de `01/06/2012` a `06/01/2013`; `7777` e `8888` (repasses a cooperativas) de `01/01/2013` a `31/08/2018`; `2222`, `3333`, `4444` sem `DATA_FIM`. |
 | `SICOR_LISTA_IFS.csv` | 652 | 652 | 0 | 16 | 16 raízes de CNPJ possuem `SEGMENTO_IF` vazio no cadastro; o cadastro não traz datas de validade histórica. |
+| `FonteRecursos.csv` | 37 | 37 | 0 | 0 | Baixado em `data/raw/sicor/dominios/` (`3.413` bytes, `Last-Modified: Mon, 07 Dec 2026 23:30:29 GMT`, `SHA-256`: `d39150b620deca1415d545610cba174ac31cdf9ea006e64b9fb89f1c0fb7c124`). |
 
 ## 2. Cobertura municipal de 2023 (Brasil e Amazônia Legal)
 
@@ -46,18 +47,37 @@ Somando as operações com `CD_ESTADO` em `{AC, AM, AP, MA, MT, PA, RO, RR, TO}`
 
 ### Principais fontes de recurso no Brasil em 2023
 
-A ausência de município no complemento concentra-se fortemente por `CD_FONTE_RECURSO`, refletindo a separação do BCB entre crédito rural público/Proagro e recursos livres:
+A ausência de município no complemento concentra-se fortemente por `CD_FONTE_RECURSO`, refletindo a separação do BCB entre crédito rural público/equalizado ou com Proagro e recursos livres/não controlados:
 
-| `CD_FONTE_RECURSO` | Ordens | Valor total (R$) | Com município válido (R$) | Sem complemento (R$) | % sem complemento |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `0430` | 169.517 | 151.753.638.150,24 | 820.355.946,02 | 150.933.282.204,22 | 99,46% |
-| `0201` | 430.273 | 82.003.036.349,08 | 12.736.351.141,50 | 69.266.685.207,58 | 84,47% |
-| `0300` | 279.873 | 38.455.889.351,73 | 38.455.889.351,73 | 0,00 | 0,00% |
-| `0402` | 24.855 | 21.810.415.554,56 | 127.018.880,50 | 21.683.396.674,06 | 99,42% |
-| `0505` | 113.274 | 21.027.954.138,89 | 21.027.954.138,89 | 0,00 | 0,00% |
-| `0502` | 895.427 | 17.476.003.996,54 | 17.476.003.996,54 | 0,00 | 0,00% |
-| `0303` | 33.538 | 17.344.762.503,10 | 814.999.305,04 | 16.529.763.198,06 | 95,30% |
-| `0403` | 73.233 | 15.215.192.449,31 | 15.215.192.449,31 | 0,00 | 0,00% |
+| `CD_FONTE_RECURSO` | Descrição oficial (`FonteRecursos.csv`) | Ordens | Valor total (R$) | Com município válido (R$) | Sem complemento (R$) | % sem complemento |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `0430` | LETRA DE CRÉDITO DO AGRONEGÓCIO (LCA) - DIRECIONADA/NÃO CONTROLADA | 169.517 | 151.753.638.150,24 | 820.355.946,02 | 150.933.282.204,22 | 99,46% |
+| `0201` | OBRIGATÓRIOS - MCR 6.2 - DIRECIONADA/CONTROLADA | 430.273 | 82.003.036.349,08 | 12.736.351.141,50 | 69.266.685.207,58 | 84,47% |
+| `0300` | POUPANÇA RURAL - EQUALIZADA - DIRECIONADA/CONTROLADA | 279.873 | 38.455.889.351,73 | 38.455.889.351,73 | 0,00 | 0,00% |
+| `0402` | RECURSOS LIVRES - LIVRE/NÃO CONTROLADA | 24.855 | 21.810.415.554,56 | 127.018.880,50 | 21.683.396.674,06 | 99,42% |
+| `0505` | BNDES/FINAME - EQUALIZADA - DIRECIONADA/CONTROLADA | 113.274 | 21.027.954.138,89 | 21.027.954.138,89 | 0,00 | 0,00% |
+| `0502` | FUNDO CONSTITUCIONAL DE FINANCIAMENTO DO NORDESTE (FNE) - DIRECIONADA/CONTROLADA | 895.427 | 17.476.003.996,54 | 17.476.003.996,54 | 0,00 | 0,00% |
+| `0303` | POUPANÇA RURAL - DIRECIONADA/NÃO CONTROLADA | 33.538 | 17.344.762.503,10 | 814.999.305,04 | 16.529.763.198,06 | 95,30% |
+| `0403` | RECURSOS LIVRES - EQUALIZADA - LIVRE/CONTROLADA | 73.233 | 15.215.192.449,31 | 15.215.192.449,31 | 0,00 | 0,00% |
+| `0501` | FUNDO CONSTITUCIONAL DE FINANCIAMENTO DO NORTE (FNO) - DIRECIONADA/CONTROLADA | 28.321 | 8.127.015.724,79 | 8.127.015.724,79 | 0,00 | 0,00% |
+| `0431` | LETRA DE CRÉDITO DO AGRONEGÓCIO (LCA) - EQUALIZADA - DIRECIONADA/CONTROLADA | 43.329 | 8.083.942.113,91 | 8.083.942.113,91 | 0,00 | 0,00% |
+| `0503` | FUNDO CONSTITUCIONAL DE FINANCIAMENTO DO CENTRO-OESTE (FCO) - DIRECIONADA/CONTROLADA | 18.258 | 6.583.851.365,52 | 6.583.057.865,52 | 0,00 | 0,00% |
+| `0800` | FUNCAFE - FUNDO DE DEFESA DA ECONOMIA CAFEEIRA - DIRECIONADA/CONTROLADA | 3.436 | 5.791.590.565,40 | 5.791.590.565,40 | 0,00 | 0,00% |
+
+### Viés de cobertura nas 9 UFs da Amazônia Legal em 2023 (por porte e segmento de IF)
+
+Como o complemento municipal cobre integralmente fundos constitucionais/equalizados e deixa de fora a maior parte de LCA não controlada (`0430`), obrigatórios (`0201`), poupança não controlada (`0303`) e recursos livres (`0402`), a perda de localização nas 9 UFs (`68,46%` do valor total) é desigual entre portes de produtor e tipos de instituição:
+
+| Dimensão (9 UFs em 2023) | Ordens totais | Ordens sem complemento | % ordens sem comp. | Valor total (R$) | Valor sem complemento (R$) | % valor sem comp. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Porte — Pequeno (`2222`)** | 168.345 | 20.637 | 12,26% | 9.221.798.895,72 | 2.669.106.259,61 | **28,94%** |
+| **Porte — Médio (`3333`)** | 43.042 | 29.074 | 67,55% | 25.062.492.689,91 | 20.864.669.913,45 | **83,25%** |
+| **Porte — Grande (`4444`)** | 33.795 | 19.708 | 58,32% | 55.121.645.536,36 | 37.677.884.251,71 | **68,35%** |
+| **IF — Banco Cooperativo** | 6.086 | 528 | 8,68% | 2.355.020.551,98 | 731.911.236,87 | **31,08%** |
+| **IF — Soc. Créd., Financ. e Invest.** | 69 | 21 | 30,43% | 70.627.584,10 | 33.184.691,60 | **46,99%** |
+| **IF — Banco Público** | 206.565 | 44.616 | 21,60% | 59.236.010.308,74 | 36.599.357.552,87 | **61,79%** |
+| **IF — Cooperativa de Crédito** | 19.690 | 13.109 | 66,58% | 8.787.727.241,97 | 6.504.893.889,72 | **74,02%** |
+| **IF — Banco Privado** | 12.772 | 11.145 | 87,26% | 18.956.551.435,20 | 17.342.313.053,71 | **91,48%** |
 
 ### Cobertura dos 772 municípios e dos 21 parciais
 
