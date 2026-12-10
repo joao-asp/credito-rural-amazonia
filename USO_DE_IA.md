@@ -25,6 +25,7 @@ Usei ferramentas de IA como apoio de engenharia e pesquisa ao longo deste projet
 - **Descartei a API OData da MDCR:** a primeira sugestão era puxar os dados pela API da MDCR. Quando fomos testar de verdade, vimos que ela não cruza município × porte do produtor × instituição financeira e ainda devolvia erros HTTP 500/504. Cortei essa rota e fui direto para os microdados públicos do Sicor no Banco Central.
 - **Limpei jargão técnico e mexi no layout do painel:** a primeira versão do painel tinha muitos termos internos na cara do usuário (`t-3..t-1`, `REF_BACEN`, `CD_IBGE_MUNICIPIO`, códigos de ADR). Pedi para reorganizar tudo em uma barra lateral recolhível, enxugar para 4 KPIs principais e trocar a linguagem técnica por explicações diretas.
 - **Revisei a apresentação de forma crítica:** nos primeiros rascunhos dos slides, havia gráficos sobrepostos, textos muito densos e percentuais sem deixar claro o denominador ("crédito com município identificado"). Reordenei a narrativa para explicar o recorte e o critério de exposição antes dos resultados e reescrevi os textos para evitar qualquer leitura causal.
+- **Corrigi a exibição dos badges do README:** a sintaxe Markdown anterior mostrava as URLs como texto em vez de renderizar as imagens. Ajustei os badges para o padrão de imagens Markdown, mantendo links para o workflow de CI e para o painel publicado.
 
 ## 5. Dois exemplos concretos de erros da IA que peguei na revisão
 

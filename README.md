@@ -1,10 +1,10 @@
 # Crédito Rural e Desmatamento na Amazônia Legal (2013–2023)
 
-[[https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml/badge.svg]](https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml)
-[https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white]
-[https://img.shields.io/badge/Docker-Reprodut%C3%ADvel-2496ED?logo=docker&logoColor=white]
-[https://img.shields.io/badge/Painel-HTML%2FCSS%2FJS%20%28SVG%20puro%29-2D6A4F?logo=javascript&logoColor=white]
-[[https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1B4332?logo=githubpages&logoColor=white]](https://joao-asp.github.io/credito-rural-amazonia/)
+[![CI](https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Docker reproduzível](https://img.shields.io/badge/Docker-Reprodut%C3%ADvel-2496ED?logo=docker&logoColor=white)
+![Painel HTML, CSS e JavaScript](https://img.shields.io/badge/Painel-HTML%2FCSS%2FJS%20%28SVG%20puro%29-2D6A4F?logo=javascript&logoColor=white)
+[![Demonstração ao vivo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-1B4332?logo=githubpages&logoColor=white)](https://joao-asp.github.io/credito-rural-amazonia/)
 
 
 Pipeline de engenharia de dados, análise descritiva e painel interativo estático que cruzam os microdados públicos de crédito rural do **Banco Central (Sicor)** com os registros anuais de desmatamento do **INPE (Prodes)** nos **772 municípios** da Amazônia Legal (IBGE 2022), entre **2013 e 2023**.

@@ -2,6 +2,7 @@
 
 Leia a [nota analítica](../docs/nota_analitica.md), o [README](../README.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e o [log de preparação T09 e push](../docs/logs/2026-12-10-preparacao-t09-e-push.md).
 
+0. Esta sessão corrige os badges do README; veja o [log da sessão](../docs/logs/2026-12-10-badges-readme.md). Depois do commit, faça o push solicitado e confirme o estado do workflow de CI no GitHub.
 0. **Conclusão de T09 e entrega final (antes de 10/12/2026 às 12h):**
    - Confirmar no GitHub (`Settings → Pages → Source: GitHub Actions`) que o painel publicado responde em `https://joao-asp.github.io/credito-rural-amazonia/`;
    - Revisar a seção 5 de [USO_DE_IA.md](../USO_DE_IA.md) e [docs/limitacoes.md](../docs/limitacoes.md) com o candidato;
