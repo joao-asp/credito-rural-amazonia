@@ -69,6 +69,23 @@ code {
   color: #d8f3dc;
 }
 
+.resumo-ingles {
+  max-width: 760px;
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid #b7d7c2;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f7f2;
+  font-size: 0.78rem;
+}
+
+.resumo-ingles a {
+  color: #d8f3dc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .abas {
   display: flex;
   gap: 0.45rem;

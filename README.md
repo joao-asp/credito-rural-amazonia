@@ -1,4 +1,28 @@
-# Crédito Rural e Desmatamento na Amazônia Legal (2013–2023)
+# Rural Credit and Deforestation in the Legal Amazon (2013–2023)
+
+**A descriptive, non-causal study** of rural credit and recent deforestation (2013–2023), combining Banco Central do Brasil (BCB) Sicor microdata with INPE Prodes Digital across the **772 municipalities** of Brazil's Legal Amazon. It covers approximately **R$ 192.76 billion in nominal credit with a municipality code**.
+
+**Data Gap & Coverage Audit:** In the nine Legal Amazon states, the share of credit value without a municipality code in Sicor rose from **37.68% in 2013 to 68.46% in 2023**. In 2023, **91.48% of private-bank credit value** lacked a municipality code. These structural gaps hide a substantial part of rural credit and create uneven coverage across lenders and producer groups.
+
+**Engineering:** Streaming Python ETL with low memory use (~50 MB RAM), exact `Decimal` arithmetic, hash-based joins, and unit tests.
+
+**Dashboard:** [Open the public interactive dashboard](https://joao-asp.github.io/credito-rural-amazonia/) · [View the source repository](https://github.com/joao-asp/credito-rural-amazonia)
+
+**Reproduce locally** (full ETL requires the source files; `--offline` prevents downloads):
+
+```sh
+python3 pipeline.py --etapa prodes-tabular
+python3 -B pipeline.py --etapa base-analitica --offline
+python3 -m unittest discover -s tests -v
+```
+
+**License:** Project code and documentation are under the MIT License. Original official microdata from Sicor/BCB, Prodes Digital/INPE, and IBGE remain subject to their respective public terms.
+
+<a id="versao-em-portugues"></a>
+
+## Versão em português
+
+### Crédito Rural e Desmatamento na Amazônia Legal (2013–2023)
 
 [![CI](https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/joao-asp/credito-rural-amazonia/actions/workflows/ci-pages.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -10,6 +34,8 @@
 Pipeline de engenharia de dados, análise descritiva e painel interativo estático que cruzam os microdados públicos de crédito rural do **Banco Central (Sicor)** com os registros anuais de desmatamento do **INPE (Prodes)** nos **772 municípios** da Amazônia Legal (IBGE 2022), entre **2013 e 2023**.
 
 > Projeto desenvolvido como case final para Estagiário de Pesquisa e Tecnologia na **Impacta Finanças Sustentáveis** (Trilha Engenharia) por **João Augusto de Souza Paranhos**.
+
+**Licença:** o código e a documentação do projeto estão sob licença MIT. Os microdados oficiais originais do Sicor/BCB, Prodes Digital/INPE e IBGE seguem sob seus respectivos termos públicos.
 
 **Acesso rápido:**
 - **Painel interativo publicado:** <https://joao-asp.github.io/credito-rural-amazonia/>

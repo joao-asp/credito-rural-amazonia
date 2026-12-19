@@ -1,3 +1,9 @@
+# Próximo passo em 17/12/2026
+
+1. Revisar o diff da preparação para avaliação internacional, com atenção ao texto de licença, ao escopo das taxas de cobertura (valor nas 9 UFs da Amazônia Legal) e à redação do resumo bilíngue. O trabalho está registrado no [log](../docs/logs/2026-12-17-preparacao-avaliacao-internacional.md).
+2. Se aprovado, enviar a branch `feat/folio-editorial` ao GitHub e abrir/mesclar uma PR para `main`; o workflow de GitHub Pages publica apenas após `push` em `main`. Não incluir os arquivos não rastreados preexistentes `editorial/` e `src/gerar_editorial.py`.
+3. Antes do envio, confira `git status --short --branch` e `git diff --stat`. Os testes unitários, validador do painel e inspeção local de HTML/console já passaram nesta sessão.
+
 # Próximo passo em 10/12/2026
 
 Leia a [nota analítica](../docs/nota_analitica.md), o [README](../README.md), os gráficos em `docs/figuras/`, o painel em [app/index.html](../app/index.html) e o [log de preparação T09 e push](../docs/logs/2026-12-10-preparacao-t09-e-push.md).
