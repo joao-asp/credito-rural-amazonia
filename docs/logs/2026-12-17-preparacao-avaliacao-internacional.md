@@ -34,4 +34,8 @@ Somente arquivos locais do repositório: README, código Sicor, workflow do GitH
 
 ## Revisão e publicação
 
-A revisão humana do diff e do texto ainda está pendente. Se aprovada, enviar a branch `feat/folio-editorial` ao GitHub e mesclar para `main`; o workflow publica o GitHub Pages em `push` na branch `main`. Não incluir os arquivos locais não rastreados fora do escopo.
+- A pedido do candidato, a branch `feat/folio-editorial` foi enviada ao GitHub e integrada pela [PR #1](https://github.com/joao-asp/credito-rural-amazonia/pull/1).
+- Merge commit: `2ff254a4fd15b7d5dc307e396200e5412f4a36ad`.
+- A execução do workflow [Testes e GitHub Pages](../../.github/workflows/ci-pages.yml), run `50684918805`, concluiu com sucesso nos jobs `test-and-validate` e `deploy`.
+- A página pública <https://joao-asp.github.io/credito-rural-amazonia/> foi consultada após a conclusão e apresentou o resumo em inglês e o link para o repositório.
+- Os arquivos não rastreados `editorial/` e `src/gerar_editorial.py` foram preservados, sem inclusão no push ou na PR.

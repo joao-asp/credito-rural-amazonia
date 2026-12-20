@@ -4,7 +4,7 @@
 - A redação dos percentuais foi conferida em [validação integral do Sicor 2013–2023](../docs/profiling/base-analitica-2013-2023.md) e [cobertura do Sicor em 2023](../docs/profiling/sicor-2023.md): 37,68% sem código municipal nas 9 UFs em 2013, 68,46% em 2023 e 91,48% no crédito de bancos privados em 2023.
 - Verificações locais: 10 testes unitários aprovados, validador do painel íntegro para 772 municípios, parser HTML sem erro e dashboard local carregado com 772 geometrias e sem erros de console/page error.
 - Alterações restritas a licença, documentação e apresentação do cabeçalho do dashboard. ETL, SQL, cálculos, `data/` e `apresentacao.pdf` não foram alterados. Arquivos não rastreados preexistentes `editorial/` e `src/gerar_editorial.py` foram preservados.
-- Próximo passo: revisão humana do diff e, se aprovada, publicação da branch `feat/folio-editorial` via GitHub (ver [handoff](HANDOFF.md) e [log da sessão](../docs/logs/2026-12-17-preparacao-avaliacao-internacional.md)).
+- Publicação concluída por meio da [PR #1](https://github.com/joao-asp/credito-rural-amazonia/pull/1), merge commit `2ff254a4fd15b7d5dc307e396200e5412f4a36ad`; workflow `50684918805` passou nos jobs de testes/validação e deploy. O dashboard público serve o resumo em inglês (ver [log da sessão](../docs/logs/2026-12-17-preparacao-avaliacao-internacional.md)).
 
 # Estado em 09/12/2026
 
