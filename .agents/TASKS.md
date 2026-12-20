@@ -16,6 +16,7 @@ Prazo externo: **10/12/2026, às 12h, horário de Brasília**. As prioridades in
 | T09 | P0 | Em andamento | Consolidados `requirements.txt`, `README.md` (com badges e próximos passos do MVP), `docs/nota_analitica.md` / `app/data/nota_analitica.md`, `USO_DE_IA.md` revisado e `apresentacao.pdf`; `docs/logs/historico_uso_de_ia.md` removido do histórico da `main` e ignorado em `.gitignore` (preservado localmente). Conferência final de `docs/limitacoes.md` antes do envio final. Ver [log de limpeza](../docs/logs/2026-12-10-limpeza-historico-e-mvp.md). |
 | T10 | P2 | Opcional | Aprofundar fonte de recurso, Proagro, concentração ou glebas somente após assegurar os entregáveis centrais. |
 | T11 | P1 | Concluída | Organizar as alterações da investigação em commits temáticos com títulos e descrições em português brasileiro; preservar o conteúdo e verificar o estado final do índice e da árvore de trabalho. |
+| T12 | P0 | Concluída | Preparar o repositório para avaliação internacional: incluir licença MIT, síntese em inglês no topo do README, aviso curto em inglês no dashboard e notas de continuidade; validar testes, painel e HTML sem alterar ETL ou dados. Ver [log da sessão](../docs/logs/2026-12-17-preparacao-avaliacao-internacional.md). |
 
 A confirmação do cadastro do projeto BigQuery, da franquia disponível e do orçamento é necessária antes das consultas. Se uma operação puder gerar cobrança, aguarde autorização humana. A investigação documental pública pode seguir enquanto isso.
 

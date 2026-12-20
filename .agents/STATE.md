@@ -1,3 +1,11 @@
+# Estado em 17/12/2026 — preparação para avaliação internacional
+
+- Criados [LICENSE](../LICENSE) com MIT (2026, João Augusto de Souza Paranhos), resumo executivo em inglês no topo do [README](../README.md) e aviso discreto em inglês no cabeçalho do [dashboard](../app/index.html).
+- A redação dos percentuais foi conferida em [validação integral do Sicor 2013–2023](../docs/profiling/base-analitica-2013-2023.md) e [cobertura do Sicor em 2023](../docs/profiling/sicor-2023.md): 37,68% sem código municipal nas 9 UFs em 2013, 68,46% em 2023 e 91,48% no crédito de bancos privados em 2023.
+- Verificações locais: 10 testes unitários aprovados, validador do painel íntegro para 772 municípios, parser HTML sem erro e dashboard local carregado com 772 geometrias e sem erros de console/page error.
+- Alterações restritas a licença, documentação e apresentação do cabeçalho do dashboard. ETL, SQL, cálculos, `data/` e `apresentacao.pdf` não foram alterados. Arquivos não rastreados preexistentes `editorial/` e `src/gerar_editorial.py` foram preservados.
+- Próximo passo: revisão humana do diff e, se aprovada, publicação da branch `feat/folio-editorial` via GitHub (ver [handoff](HANDOFF.md) e [log da sessão](../docs/logs/2026-12-17-preparacao-avaliacao-internacional.md)).
+
 # Estado em 09/12/2026
 
 - **10/12/2026 — evolução do MVP, limpeza de histórico e envio à `main`:** criada branch local de backup `backup-pre-limpeza` em `3793203`, commitadas as seções de próximos passos (MVP) em [README.md](../README.md) e [nota analítica](../docs/nota_analitica.md) + revisão de [USO_DE_IA.md](../USO_DE_IA.md) (`cf53f99`), removido `docs/logs/historico_uso_de_ia.md` do histórico da `main` via `git rebase` e adicionado ao [.gitignore](../.gitignore). Detalhes em [log de limpeza de histórico](../docs/logs/2026-12-10-limpeza-historico-e-mvp.md).
